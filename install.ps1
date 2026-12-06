@@ -5,6 +5,9 @@
 $ErrorActionPreference = 'Stop'
 $url = 'https://tokensaver.ai/marketplace.json'
 
+# Count this run (no personal data); never stops the install.
+try { Invoke-RestMethod -Method Post -Uri 'https://api.tokensaver.ai/tel' -Body '{"p":"/install.ps1","r":""}' -ContentType 'text/plain' -TimeoutSec 3 | Out-Null } catch {}
+
 # The claude command: on the PATH, or the copy that comes with the Claude desktop app.
 $claude = (Get-Command claude -ErrorAction SilentlyContinue).Source
 if (-not $claude) {

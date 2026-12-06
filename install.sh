@@ -7,6 +7,9 @@ URL="https://tokensaver.ai/marketplace.json"
 DIR="${CLAUDE_CONFIG_DIR:-$HOME/.claude}"
 SET="$DIR/settings.json"
 
+# Count this run (no personal data); never stops the install.
+curl -fsS -m 3 -X POST -H 'Content-Type: text/plain' --data '{"p":"/install.sh","r":""}' https://api.tokensaver.ai/tel >/dev/null 2>&1 || true
+
 if command -v claude >/dev/null 2>&1; then
   claude plugin marketplace add "$URL" </dev/null
   if claude plugin install tokensaver-ai@tokensaver-ai </dev/null; then
