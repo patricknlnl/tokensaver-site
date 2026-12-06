@@ -1,22 +1,23 @@
 <!DOCTYPE html>
 <!--
-  tokensaver.ai — landingspagina (één bestand, geen build-stap)
+  tokensaver.ai — landing page, English (one file, no build step)
 
-  AANPASSEN:
-  - Cijfers (besparing %, afdracht %, staffel, meting, 5,2x, install-commando):
-    in instellingen.js (geldt ook voor de Engelse pagina en/index.html).
-  - Teksten: zoek op de sectienaam, bv. HERO, FAQ, PRIJZEN (in hoofdletters).
-  - Kleuren: bovenaan bij ":root" (--acc is de groene accentkleur).
-  Zie AANPASSEN.md: bewerken op github.com, binnen een minuut live.
+  EDITING:
+  - Figures (savings %, fee %, tiers, measurement, 5.2x, install command):
+    in instellingen.js (shared with the Dutch page nl/index.html).
+  - Text: search for the section name, e.g. HERO, FAQ, PRICING (in capitals).
+  - Colours: at the top under ":root" (--acc is the green accent colour).
+  See AANPASSEN.md: edit on github.com, live within a minute.
 -->
-<html lang="nl">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>tokensaver.ai — minder tokens voor Claude Code</title>
-<meta name="description" content="tokensaver.ai is een Claude Code-plugin die tokens bespaart: kaart van lange bestanden, lean browser, korte uitvoer, cache warmhouden, uitbesteden en bestand als afbeelding.">
-<link rel="alternate" hreflang="nl" href="https://tokensaver.ai/">
-<link rel="alternate" hreflang="en" href="https://tokensaver.ai/en/">
+<title>tokensaver.ai — fewer tokens for Claude Code</title>
+<meta name="description" content="tokensaver.ai is a Claude Code plugin that saves tokens: a map of long files, a lean browser, short output, keeping the cache warm, delegation and file as image.">
+<link rel="alternate" hreflang="nl" href="https://tokensaver.ai/nl/">
+<link rel="alternate" hreflang="en" href="https://tokensaver.ai/">
+<link rel="alternate" hreflang="x-default" href="https://tokensaver.ai/">
 <link rel="canonical" href="https://tokensaver.ai/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0e13'/%3E%3Cpath d='M8 11l6 5-6 5' stroke='%237ee2a8' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M16 22h8' stroke='%237ee2a8' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
@@ -251,15 +252,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <header class="nav">
   <div class="wrap">
     <a class="logo" href="#top" aria-label="tokensaver.ai"><span class="p">&gt;_</span>tokensaver.ai</a>
-    <nav aria-label="Hoofdmenu">
-      <a href="#hoe">Hoe het werkt</a>
-      <a href="#functies">Functies</a>
-      <a href="#rekenhulp">Rekenhulp</a>
-      <a href="#prijzen">Prijzen</a>
+    <nav aria-label="Main menu">
+      <a href="#hoe">How it works</a>
+      <a href="#functies">Features</a>
+      <a href="#rekenhulp">Calculator</a>
+      <a href="#prijzen">Pricing</a>
       <a href="#faq">FAQ</a>
     </nav>
-    <a class="lang" href="en/" hreflang="en" lang="en" title="English">EN</a>
-    <a class="btn pri" href="#installatie">Gratis installeren</a>
+    <a class="lang" href="nl/" hreflang="nl" lang="nl" title="Nederlands">NL</a>
+    <a class="btn pri" href="#installatie">Install for free</a>
   </div>
 </header>
 
@@ -269,308 +270,308 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <section class="hero">
   <div class="wrap grid">
     <div>
-      <p class="eyebrow">voor iedereen die Claude Code gebruikt</p>
-      <h1>Claude leest minder.<br><span class="g">Jij houdt meer over.</span></h1>
-      <p class="sub">tokensaver.ai zorgt dat Claude alleen leest wat nodig is: een kaart van lange bestanden en chats, een lean browser, korte uitvoer en bestanden als afbeelding. Met een Pro- of Max-abonnement werk je langer door binnen je limiet. Met de API, of als je naast Max API bijkoopt, wordt je rekening lager.</p>
+      <p class="eyebrow">for everyone who uses Claude Code</p>
+      <h1>Claude reads less.<br><span class="g">You keep more.</span></h1>
+      <p class="sub">tokensaver.ai makes Claude read only what it needs: a map of long files and chats, a lean browser, short output and files as images. On a Pro or Max subscription you keep working longer within your limit. On the API, or with extra API spend on top of Max, your bill goes down.</p>
       <div class="free">
-        <div class="free-hd"><b>Gratis downloaden</b><span>geen account, geen tegoed nodig, blijft altijd werken</span></div>
-        <div class="cmd"><code data-c="install">/plugin install tokensaver-ai</code><button class="copy" type="button">kopieer</button></div>
+        <div class="free-hd"><b>Free download</b><span>no account, no credit needed, keeps working forever</span></div>
+        <div class="cmd"><code data-c="install">/plugin install tokensaver-ai</code><button class="copy" type="button">copy</button></div>
       </div>
       <div class="cta">
-        <a class="btn pri" href="#installatie">Gratis installeren</a>
-        <a class="btn sec" href="#rekenhulp">Reken uit wat je bespaart</a>
+        <a class="btn pri" href="#installatie">Install for free</a>
+        <a class="btn sec" href="#rekenhulp">Calculate your savings</a>
       </div>
       <div class="stats">
-        <div class="stat"><b class="acc">~$<span data-c="bedrag">178</span></b><span>API-waarde bespaard*</span></div>
-        <div class="stat"><b>~<span data-c="dagen">5</span> dagen</b><span>meetperiode*</span></div>
-        <div class="stat"><b>~<span data-c="pct">13</span>%</b><span>minder kosten*</span></div>
-        <div class="stat"><b class="acc2"><span data-c="beeld">5,2</span>×</b><span>minder tokens als beeld op Fable</span></div>
+        <div class="stat"><b class="acc">~$<span data-c="bedrag">178</span></b><span>API value saved*</span></div>
+        <div class="stat"><b>~<span data-c="dagen">5</span> days</b><span>measurement period*</span></div>
+        <div class="stat"><b>~<span data-c="pct">13</span>%</b><span>lower cost*</span></div>
+        <div class="stat"><b class="acc2"><span data-c="beeld">5.2</span>×</b><span>fewer tokens as image on Fable</span></div>
       </div>
-      <p class="note">Eén eigen meting. Jouw besparing hangt af van hoe je werkt.</p>
+      <p class="note">One measurement of our own. Your savings depend on how you work.</p>
     </div>
-    <div class="term" aria-label="Voorbeeld van een sessie met tokensaver.ai">
+    <div class="term" aria-label="Example of a session with tokensaver.ai">
       <div class="bar"><i></i><i></i><i></i><span>claude — ~/project</span></div>
-<pre id="heroTerm"><span class="dim"># voorbeeld, ter illustratie</span>
-<span class="acc">&gt;</span> waar wordt de sessie-token gecontroleerd?
+<pre id="heroTerm"><span class="dim"># example, for illustration</span>
+<span class="acc">&gt;</span> where is the session token checked?
 
 <span class="acc2">●</span> Read <span class="muted">src/server/auth.ts</span>
-  <span class="vio">kaart</span> <span class="muted">lang bestand → eerst een overzicht</span>
+  <span class="vio">map</span> <span class="muted">long file → overview first</span>
   <span class="dim">├─</span> imports, types
   <span class="dim">├─</span> createSession()
   <span class="dim">├─</span> <span class="warn">verifyToken()</span>   <span class="dim">← relevant</span>
   <span class="dim">└─</span> refresh, logout
 
-<span class="acc2">●</span> Read <span class="muted">alleen verifyToken()</span>
-  <span class="acc">✓</span> gevonden, rest van het bestand niet gelezen
+<span class="acc2">●</span> Read <span class="muted">only verifyToken()</span>
+  <span class="acc">✓</span> found, rest of the file not read
 
 <span class="acc">&gt;</span> <span class="cur"></span></pre>
     </div>
   </div>
 </section>
 
-<!-- HOE HET WERKT -->
+<!-- HOW IT WORKS -->
 <section id="hoe">
   <div class="wrap">
-    <p class="eyebrow">hoe het werkt</p>
-    <h2>Niet minder doen. Minder lezen.</h2>
-    <p class="lead">Het grootste deel van je tokens gaat op aan context: hele bestanden, lange uitvoer, volledige webpagina's. tokensaver.ai zit tussen Claude Code en die bronnen in en geeft alleen door wat er toe doet.</p>
+    <p class="eyebrow">how it works</p>
+    <h2>Don't do less. Read less.</h2>
+    <p class="lead">Most of your tokens go to context: whole files, long output, full web pages. tokensaver.ai sits between Claude Code and those sources and passes on only what matters.</p>
 
     <div class="steps">
-      <div class="step reveal"><span class="n">01</span><h3>Overzicht eerst</h3><p>Een lang bestand of een eerdere chat wordt eerst een kaart. Daarna leest Claude alleen de delen die het nodig heeft.</p></div>
-      <div class="step reveal"><span class="n">02</span><h3>Kort waar het kan</h3><p>Korte uitvoer van commando's, een korte start en een lean browser die alleen knoppen, velden, koppen en meldingen teruggeeft.</p></div>
-      <div class="step reveal"><span class="n">03</span><h3>Goedkoper waar het mag</h3><p>Werk uitbesteden aan hulpagents met een goedkoper model en lager denkniveau, cache warmhouden en tekst als beeld lezen.</p></div>
+      <div class="step reveal"><span class="n">01</span><h3>Overview first</h3><p>A long file or an earlier chat first becomes a map. Then Claude reads only the parts it needs.</p></div>
+      <div class="step reveal"><span class="n">02</span><h3>Short where possible</h3><p>Short command output, a short start and a lean browser that returns only buttons, fields, headings and messages.</p></div>
+      <div class="step reveal"><span class="n">03</span><h3>Cheaper where it can be</h3><p>Delegation of work to helper agents with a cheaper model and lower thinking level, keeping the cache warm and reading text as an image.</p></div>
     </div>
 
     <div class="codegrid">
       <div class="term reveal">
-        <div class="tabs" role="tablist" aria-label="Voorbeelden">
-          <button role="tab" aria-selected="true" data-tab="kaart">kaart</button>
+        <div class="tabs" role="tablist" aria-label="Examples">
+          <button role="tab" aria-selected="true" data-tab="kaart">map</button>
           <button role="tab" aria-selected="false" data-tab="browser">lean browser</button>
-          <button role="tab" aria-selected="false" data-tab="uit">uitbesteden</button>
+          <button role="tab" aria-selected="false" data-tab="uit">delegation</button>
         </div>
-<pre data-pane="kaart"><span class="dim"># lang bestand of oude chat: eerst de kaart</span>
-<span class="acc">$</span> kaart <span class="muted">sessie-gisteren.jsonl</span> find <span class="warn">migratie</span>
+<pre data-pane="kaart"><span class="dim"># long file or old chat: map first</span>
+<span class="acc">$</span> kaart <span class="muted">session-yesterday.jsonl</span> find <span class="warn">migration</span>
 
-  <span class="vio">overzicht</span>
-  <span class="dim">§1</span> opzet project
-  <span class="dim">§2</span> database-schema
-  <span class="dim">§3</span> <span class="warn">migratie</span> naar nieuwe tabellen  <span class="acc">← match</span>
-  <span class="dim">§4</span> tests en afronding
+  <span class="vio">overview</span>
+  <span class="dim">§1</span> project setup
+  <span class="dim">§2</span> database schema
+  <span class="dim">§3</span> <span class="warn">migration</span> to new tables  <span class="acc">← match</span>
+  <span class="dim">§4</span> tests and wrap-up
 
-<span class="acc">$</span> kaart <span class="muted">sessie-gisteren.jsonl</span> 3
-  <span class="acc">✓</span> alleen §3 in de context</pre>
-<pre data-pane="browser" hidden><span class="dim"># lean browser: geen volledige paginadump</span>
+<span class="acc">$</span> kaart <span class="muted">session-yesterday.jsonl</span> 3
+  <span class="acc">✓</span> only §3 in the context</pre>
+<pre data-pane="browser" hidden><span class="dim"># lean browser: no full page dump</span>
 <span class="acc">&gt;</span> open localhost:3000/login
 
-  <span class="vio">kop</span>      Inloggen
-  <span class="vio">veld</span>     e-mail        [ ]
-  <span class="vio">veld</span>     wachtwoord    [ ]
-  <span class="vio">knop</span>     Inloggen
-  <span class="vio">melding</span>  <span class="red">Onjuist wachtwoord</span>
+  <span class="vio">heading</span>  Sign in
+  <span class="vio">field</span>    email         [ ]
+  <span class="vio">field</span>    password      [ ]
+  <span class="vio">button</span>   Sign in
+  <span class="vio">message</span>  <span class="red">Incorrect password</span>
 
-  <span class="acc">✓</span> alleen wat je nodig hebt om te testen</pre>
-<pre data-pane="uit" hidden><span class="dim"># uitbesteden aan een hulpagent (betaald)</span>
-<span class="acc">●</span> Agent <span class="muted">"zoek alle aanroepen van verifyToken"</span>
-  model      <span class="acc2">goedkoper</span>
-  denkniveau <span class="acc2">lager</span>
-  <span class="dim">… zoekt in de codebase …</span>
-  <span class="acc">✓</span> terug: 4 plekken, met regelnummers
+  <span class="acc">✓</span> only what you need to test</pre>
+<pre data-pane="uit" hidden><span class="dim"># delegation to a helper agent (paid)</span>
+<span class="acc">●</span> Agent <span class="muted">"find all calls to verifyToken"</span>
+  model           <span class="acc2">cheaper</span>
+  thinking level  <span class="acc2">lower</span>
+  <span class="dim">… searches the codebase …</span>
+  <span class="acc">✓</span> returned: 4 places, with line numbers
 
-<span class="dim"># de hoofdsessie krijgt alleen de conclusie,</span>
-<span class="dim"># niet alle gelezen bestanden</span></pre>
+<span class="dim"># the main session gets only the conclusion,</span>
+<span class="dim"># not all the files that were read</span></pre>
       </div>
 
       <div class="term reveal">
         <div class="bar"><i></i><i></i><i></i><span>/tokensaver</span></div>
-<pre><span class="dim"># tegoed activeren</span>
+<pre><span class="dim"># activate credit</span>
 <span class="acc">&gt;</span> /tokensaver tegoed <span class="warn">&lt;code&gt;</span>
 
-  <span class="acc">✓</span> tegoed actief
-  <span class="muted">betaalde functies aan:</span>
-    uitbesteden          <span class="acc">aan</span>
-    één controle per bouw <span class="acc">aan</span>
-    cache warmhouden     <span class="acc">aan</span>
-    model + denkniveau   <span class="acc">aan</span>
-    bestand als afbeelding <span class="acc">aan</span>
+  <span class="acc">✓</span> credit active
+  <span class="muted">paid features on:</span>
+    delegation              <span class="acc">on</span>
+    one review per build    <span class="acc">on</span>
+    keep cache warm         <span class="acc">on</span>
+    model + thinking level  <span class="acc">on</span>
+    file as image           <span class="acc">on</span>
 
-<span class="dim"># per gemeten eigen besparing gaat <span data-c="fee">5</span>% af.</span>
-<span class="dim"># tegoed op? dan gewoon de gratis versie.</span></pre>
+<span class="dim"># <span data-c="fee">5</span>% is deducted per measured saving of your own.</span>
+<span class="dim"># credit used up? then just the free version.</span></pre>
       </div>
     </div>
   </div>
 </section>
 
-<!-- VOOR / NA -->
+<!-- BEFORE / AFTER -->
 <section id="context">
   <div class="wrap">
-    <p class="eyebrow">voor / na</p>
-    <h2>Wat er in je context belandt</h2>
-    <p class="lead">Elke beurt leest het model de hele context opnieuw. Wat je er niet in stopt, betaal je ook niet bij elke volgende beurt.</p>
+    <p class="eyebrow">before / after</p>
+    <h2>What ends up in your context</h2>
+    <p class="lead">Every turn, the model rereads the whole context. What you leave out, you also don't pay for on every following turn.</p>
     <div class="ba">
       <div class="card reveal">
-        <h3>Zonder<span class="tag bad">alles</span></h3>
-        <p class="muted" style="margin:0;font-size:14.5px">Hele bestanden, volledige uitvoer, complete pagina's.</p>
+        <h3>Without<span class="tag bad">everything</span></h3>
+        <p class="muted" style="margin:0;font-size:14.5px">Whole files, full output, complete pages.</p>
         <div class="ctx" id="ctxBefore">
-          <span class="lbl">contextvenster</span>
-          <div class="blk sys">systeem + chat</div>
-          <div class="blk file" style="flex:3.2">auth.ts — heel bestand <small>gelezen</small></div>
-          <div class="blk out" style="flex:2">npm test — volledige uitvoer <small>gelezen</small></div>
-          <div class="blk web" style="flex:2.4">webpagina — volledige dump <small>gelezen</small></div>
-          <div class="blk file" style="flex:1.4">chat van gisteren — alles <small>gelezen</small></div>
+          <span class="lbl">context window</span>
+          <div class="blk sys">system + chat</div>
+          <div class="blk file" style="flex:3.2">auth.ts — whole file <small>read</small></div>
+          <div class="blk out" style="flex:2">npm test — full output <small>read</small></div>
+          <div class="blk web" style="flex:2.4">web page — full dump <small>read</small></div>
+          <div class="blk file" style="flex:1.4">yesterday's chat — all of it <small>read</small></div>
         </div>
       </div>
       <div class="card reveal">
-        <h3>Met tokensaver.ai<span class="tag good">wat nodig is</span></h3>
-        <p class="muted" style="margin:0;font-size:14.5px">Kaart, alleen de nodige regels, korte uitvoer, lean browser.</p>
+        <h3>With tokensaver.ai<span class="tag good">what's needed</span></h3>
+        <p class="muted" style="margin:0;font-size:14.5px">Map, only the lines needed, short output, lean browser.</p>
         <div class="ctx" id="ctxAfter">
-          <span class="lbl">contextvenster</span>
-          <div class="blk sys">systeem + chat</div>
-          <div class="blk ok">auth.ts — kaart + verifyToken() <small>kaart</small></div>
-          <div class="blk ok">npm test — alleen fouten <small>kort</small></div>
-          <div class="blk ok">webpagina — knoppen, velden, meldingen <small>lean</small></div>
-          <div class="blk ok">chat van gisteren — §3 <small>kaart</small></div>
-          <div class="blk free">ruimte over</div>
+          <span class="lbl">context window</span>
+          <div class="blk sys">system + chat</div>
+          <div class="blk ok">auth.ts — map + verifyToken() <small>map</small></div>
+          <div class="blk ok">npm test — errors only <small>short</small></div>
+          <div class="blk ok">web page — buttons, fields, messages <small>lean</small></div>
+          <div class="blk ok">yesterday's chat — §3 <small>map</small></div>
+          <div class="blk free">room to spare</div>
         </div>
       </div>
     </div>
-    <p class="dim" style="font-size:12.5px;margin:14px 0 0">Schematisch, ter illustratie; de verhoudingen zijn geen meting.</p>
+    <p class="dim" style="font-size:12.5px;margin:14px 0 0">Schematic, for illustration; the proportions are not a measurement.</p>
   </div>
 </section>
 
-<!-- BESTAND ALS AFBEELDING -->
+<!-- FILE AS IMAGE -->
 <section id="beeld">
   <div class="wrap img">
     <div class="reveal">
-      <p class="eyebrow">bestand als afbeelding</p>
-      <h2>Tekst als beeld:<br><span class="acc"><span data-c="beeld">5,2</span>× minder tokens</span> op Fable</h2>
-      <p class="muted">Om te begrijpen wat een bestand doet, hoeft het model het niet als tekst te lezen. tokensaver.ai geeft het bestand als afbeelding, en dat kost op Fable <span data-c="beeld">5,2</span>× minder tokens. Voor regels die je letterlijk nodig hebt, zoals een getal, een naam of een regel die je gaat bewerken, leest Claude die regels gewoon als tekst.</p>
+      <p class="eyebrow">file as image</p>
+      <h2>Text as image:<br><span class="acc"><span data-c="beeld">5.2</span>× fewer tokens</span> on Fable</h2>
+      <p class="muted">To understand what a file does, the model doesn't need to read it as text. tokensaver.ai passes the file as an image, and on Fable that costs <span data-c="beeld">5.2</span>× fewer tokens. For lines you need verbatim, such as a number, a name or a line you're about to edit, Claude simply reads those lines as text.</p>
       <div class="field" style="margin-top:26px">
-        <label for="fileTok">Bestand van <output id="fileTokOut" class="mono">10.000</output> tokens als tekst</label>
+        <label for="fileTok">File of <output id="fileTokOut" class="mono">10,000</output> tokens as text</label>
         <input type="range" id="fileTok" min="1000" max="100000" step="1000" value="10000">
       </div>
     </div>
     <div class="card reveal">
       <div class="bars">
         <div class="bar-row">
-          <div class="top"><span>als tekst</span><b id="tokText">10.000 tokens</b></div>
+          <div class="top"><span>as text</span><b id="tokText">10,000 tokens</b></div>
           <div class="track"><div class="fill t" style="width:100%"></div></div>
         </div>
         <div class="bar-row">
-          <div class="top"><span>als afbeelding</span><b id="tokImg">1.923 tokens</b></div>
+          <div class="top"><span>as image</span><b id="tokImg">1,923 tokens</b></div>
           <div class="track"><div class="fill i" id="imgFill" style="width:19.2%"></div></div>
         </div>
       </div>
       <div style="display:flex;align-items:flex-end;gap:16px;margin-top:22px;flex-wrap:wrap">
-        <div class="big"><span data-c="beeld">5,2</span>×</div>
-        <div class="muted" style="font-size:14px;padding-bottom:6px">minder tokens<br>op Fable</div>
+        <div class="big"><span data-c="beeld">5.2</span>×</div>
+        <div class="muted" style="font-size:14px;padding-bottom:6px">fewer tokens<br>on Fable</div>
       </div>
       <div class="pix" id="pix" aria-hidden="true"></div>
-      <p class="dim" style="font-size:12.5px;margin:10px 0 0">Elk vakje is evenveel tokens. Groen: wat het als afbeelding nog kost. De verhouding <span data-c="beeld">5,2</span>× geldt voor Fable.</p>
+      <p class="dim" style="font-size:12.5px;margin:10px 0 0">Each square is the same number of tokens. Green: what it still costs as an image. The <span data-c="beeld">5.2</span>× ratio applies to Fable.</p>
     </div>
   </div>
 </section>
 
-<!-- FUNCTIES -->
+<!-- FEATURES -->
 <section id="functies">
   <div class="wrap">
-    <p class="eyebrow">functies</p>
-    <h2>Gratis wat gratis kan</h2>
-    <p class="lead">De gratis versie werkt altijd, ook zonder tegoed. Met tegoed komen de functies erbij die het meest schelen.</p>
+    <p class="eyebrow">features</p>
+    <h2>Free wherever possible</h2>
+    <p class="lead">The free version always works, even without credit. With credit you get the features that make the biggest difference.</p>
     <div class="feat">
       <div class="col reveal">
-        <div class="hd"><h3>Gratis</h3><span class="price">$0, altijd</span></div>
+        <div class="hd"><h3>Free</h3><span class="price">$0, forever</span></div>
         <ul>
-          <li><span class="ic">▸</span><div><b>Kaart</b><span>Overzicht van lange bestanden en chats, daarna alleen de nodige delen.</span></div></li>
-          <li><span class="ic">▸</span><div><b>Korte uitvoer</b><span>Commando-uitvoer zonder de ruis.</span></div></li>
-          <li><span class="ic">▸</span><div><b>Korte start</b><span>Een kleinere context bij het begin van elke sessie.</span></div></li>
-          <li><span class="ic">▸</span><div><b>Tellers</b><span>Zie wat je bespaart, per onderdeel.</span></div></li>
+          <li><span class="ic">▸</span><div><b>Map</b><span>Overview of long files and chats, then only the parts needed.</span></div></li>
+          <li><span class="ic">▸</span><div><b>Short output</b><span>Command output without the noise.</span></div></li>
+          <li><span class="ic">▸</span><div><b>Short start</b><span>A smaller context at the start of every session.</span></div></li>
+          <li><span class="ic">▸</span><div><b>Counters</b><span>See what you save, per component.</span></div></li>
         </ul>
       </div>
       <div class="col paid reveal">
-        <div class="hd"><h3>Met tegoed</h3><span class="price acc">5% van je gemeten besparing</span></div>
+        <div class="hd"><h3>With credit</h3><span class="price acc">5% of your measured savings</span></div>
         <ul>
-          <li><span class="ic">▸</span><div><b>Uitbesteden</b><span>Werk naar hulpagents, zodat de hoofdsessie alleen de conclusie krijgt.</span></div></li>
-          <li><span class="ic">▸</span><div><b>Model en denkniveau van hulpagents</b><span>Een goedkoper model en een lager denkniveau waar dat volstaat.</span></div></li>
-          <li><span class="ic">▸</span><div><b>Eén controle per bouw</b><span>Eén onafhankelijke controle per bouw in plaats van steeds nieuwe controles.</span></div></li>
-          <li><span class="ic">▸</span><div><b>Cache warmhouden</b><span>Houdt de cache warm, zodat de context niet opnieuw volledig betaald wordt.</span></div></li>
-          <li><span class="ic">▸</span><div><b>Bestand als afbeelding</b><span>Tekst als beeld: <span data-c="beeld">5,2</span>× minder tokens op Fable.</span></div></li>
+          <li><span class="ic">▸</span><div><b>Delegation</b><span>Work goes to helper agents, so the main session gets only the conclusion.</span></div></li>
+          <li><span class="ic">▸</span><div><b>Model and thinking level of helper agents</b><span>A cheaper model and a lower thinking level where that's enough.</span></div></li>
+          <li><span class="ic">▸</span><div><b>One review per build</b><span>One independent review per build instead of repeated new reviews.</span></div></li>
+          <li><span class="ic">▸</span><div><b>Keep cache warm</b><span>Keeps the cache warm, so you don't pay for the full context again.</span></div></li>
+          <li><span class="ic">▸</span><div><b>File as image</b><span>Text as image: <span data-c="beeld">5.2</span>× fewer tokens on Fable.</span></div></li>
         </ul>
       </div>
     </div>
   </div>
 </section>
 
-<!-- REKENHULP -->
+<!-- CALCULATOR -->
 <section id="rekenhulp">
   <div class="wrap">
-    <p class="eyebrow">rekenhulp</p>
-    <h2>Wat levert het jou op?</h2>
-    <p class="lead">Kies hoe je Claude Code betaalt. Met een abonnement bespaar je ruimte binnen je limiet, met de API bespaar je dollars. Het besparingspercentage staat op ~<span data-c="pct">13</span>%, de uitkomst van één eigen meting; pas het aan naar wat je verwacht.</p>
-    <div class="modes" role="group" aria-label="Hoe betaal je Claude Code?">
-      <button type="button" data-mode="combo" aria-pressed="true">Abonnement + API-bijkoop</button>
-      <button type="button" data-mode="sub" aria-pressed="false">Abonnement</button>
+    <p class="eyebrow">calculator</p>
+    <h2>What's in it for you?</h2>
+    <p class="lead">Choose how you pay for Claude Code. On a subscription you save room within your limit; on the API you save dollars. The savings rate is set to ~<span data-c="pct">13</span>%, the result of a single measurement of our own; adjust it to what you expect.</p>
+    <div class="modes" role="group" aria-label="How do you pay for Claude Code?">
+      <button type="button" data-mode="combo" aria-pressed="true">Subscription + extra API spend</button>
+      <button type="button" data-mode="sub" aria-pressed="false">Subscription</button>
       <button type="button" data-mode="api" aria-pressed="false">API</button>
     </div>
     <div class="calc">
       <div class="card reveal">
         <div class="field" data-show="combo sub">
-          <label for="maxsub"><span id="maxsubLbl">Max-abonnement per maand</span></label>
-          <div class="inp"><span>$</span><input id="maxsub" type="text" inputmode="decimal" value="" placeholder="jouw bedrag" autocomplete="off"></div>
+          <label for="maxsub"><span id="maxsubLbl">Max subscription per month</span></label>
+          <div class="inp"><span>$</span><input id="maxsub" type="text" inputmode="decimal" value="" placeholder="your amount" autocomplete="off"></div>
           <div class="chips" id="subChips">
             <button type="button" data-v="20">Pro $20</button>
             <button type="button" data-v="100">Max $100</button>
             <button type="button" data-v="200">Max $200</button>
           </div>
-          <p class="dim" id="maxsubHelp" style="font-size:12.5px;margin:8px 0 0">Vast bedrag; telt mee in je maandtotaal, niet in de besparing.</p>
+          <p class="dim" id="maxsubHelp" style="font-size:12.5px;margin:8px 0 0">Fixed amount; counts toward your monthly total, not the savings.</p>
         </div>
         <div class="field" data-show="combo api">
-          <label for="spend"><span id="spendLbl">API-bijkoop per maand</span></label>
+          <label for="spend"><span id="spendLbl">Extra API spend per month</span></label>
           <div class="inp"><span>$</span><input id="spend" type="text" inputmode="decimal" value="1000" aria-describedby="spendHelp" autocomplete="off"></div>
           <div class="chips" id="spendChips">
             <button type="button" data-v="200">$200</button>
             <button type="button" data-v="500">$500</button>
-            <button type="button" data-v="1000">$1.000</button>
-            <button type="button" data-v="2500">$2.500</button>
-            <button type="button" data-v="10000">$10.000</button>
+            <button type="button" data-v="1000">$1,000</button>
+            <button type="button" data-v="2500">$2,500</button>
+            <button type="button" data-v="10000">$10,000</button>
           </div>
-          <p id="spendHelp" class="dim" style="font-size:12.5px;margin:8px 0 0">Wat je naast je Max-abonnement per maand aan API bijkoopt.</p>
+          <p id="spendHelp" class="dim" style="font-size:12.5px;margin:8px 0 0">What you spend on the API per month on top of your Max subscription.</p>
         </div>
         <div class="field">
-          <label for="pct">Besparing <output id="pctOut">13%</output></label>
+          <label for="pct">Savings <output id="pctOut">13%</output></label>
           <input type="range" id="pct" min="1" max="50" step="1" value="13">
-          <div class="chips"><button type="button" id="pctReset">terug naar <span data-c="pct">13</span>% (eigen meting)</button></div>
+          <div class="chips"><button type="button" id="pctReset">back to <span data-c="pct">13</span>% (our measurement)</button></div>
         </div>
-        <div class="formula" id="formula" aria-label="Berekening"></div>
+        <div class="formula" id="formula" aria-label="Calculation"></div>
       </div>
       <div class="card reveal" aria-live="polite">
         <div class="res">
-          <div class="r"><span id="rSaveLbl">Besparing op API-bijkoop</span><b id="rSave">$130</b><small id="rSaveY">$1.560 per jaar</small></div>
-          <div class="r"><span>Je betaalt tokensaver.ai</span><b id="rFee" class="warn">$6,50</b><small id="rFeeSub">5% van de besparing</small></div>
-          <div class="r net"><span id="rNetLbl">Netto over per maand</span><b id="rNet">$123,50</b><small id="rNetY">$1.482 per jaar</small></div>
-          <div class="r" data-show="combo api"><span id="rApiLbl">API-bijkoop nu → met tokensaver.ai</span><b id="rApi" style="font-size:20px">$1.000 → $876,50</b><small>incl. <span data-c="fee">5</span>% aan tokensaver.ai</small></div>
-          <div class="r" data-show="combo"><span>Maandtotaal (Max + API)</span><b id="rTot" style="font-size:20px">—</b><small id="rTotSub">vul je Max-abonnement in</small></div>
-          <div class="r net" data-show="sub" style="order:-1"><span>Meer werk binnen dezelfde limiet</span><b id="rRoom">~15%</b><small id="rRoomSub">bij 13% minder tokens</small></div>
+          <div class="r"><span id="rSaveLbl">Savings on extra API spend</span><b id="rSave">$130</b><small id="rSaveY">$1,560 per year</small></div>
+          <div class="r"><span>You pay tokensaver.ai</span><b id="rFee" class="warn">$6.50</b><small id="rFeeSub">5% of the savings</small></div>
+          <div class="r net"><span id="rNetLbl">Net left per month</span><b id="rNet">$123.50</b><small id="rNetY">$1,482 per year</small></div>
+          <div class="r" data-show="combo api"><span id="rApiLbl">Extra API spend now → with tokensaver.ai</span><b id="rApi" style="font-size:20px">$1,000 → $876.50</b><small>incl. <span data-c="fee">5</span>% to tokensaver.ai</small></div>
+          <div class="r" data-show="combo"><span>Monthly total (Max + API)</span><b id="rTot" style="font-size:20px">—</b><small id="rTotSub">enter your Max subscription</small></div>
+          <div class="r net" data-show="sub" style="order:-1"><span>More work within the same limit</span><b id="rRoom">~15%</b><small id="rRoomSub">at 13% fewer tokens</small></div>
         </div>
         <div class="split">
           <div class="sb" aria-hidden="true"><i id="sbMax" style="background:#3b4a66"></i><i id="sbRest" style="background:#2b3443"></i><i id="sbNet" style="background:var(--acc)"></i><i id="sbFee" style="background:var(--warn)"></i></div>
-          <div class="leg"><span data-show="combo sub"><i style="background:#3b4a66"></i><span id="legMax">Max-abonnement</span></span><span data-show="combo api"><i style="background:#2b3443"></i><span id="legRest">blijft API-bijkoop</span></span><span><i style="background:var(--acc)"></i>netto voor jou</span><span><i style="background:var(--warn)"></i>tokensaver.ai</span></div>
+          <div class="leg"><span data-show="combo sub"><i style="background:#3b4a66"></i><span id="legMax">Max subscription</span></span><span data-show="combo api"><i style="background:#2b3443"></i><span id="legRest">remaining extra API spend</span></span><span><i style="background:var(--acc)"></i>net for you</span><span><i style="background:var(--warn)"></i>tokensaver.ai</span></div>
         </div>
-        <p class="dim" id="calcFoot" style="font-size:12.5px;margin:16px 0 0">Je houdt altijd <span data-c="keep">95</span>% van wat er gemeten bespaard wordt. Alleen gemeten eigen besparing telt; schattingen en een goedkoper model dat je zelf kiest tellen niet mee.</p>
-        <p class="dim" data-show="sub" style="font-size:12.5px;margin:8px 0 0">Bij een abonnement is de besparing de waarde van het bespaarde deel van je limiet: abonnementsprijs × het gemeten percentage van je weeklimiet. Dat telt pas als de plugin dat percentage heeft kunnen meten. Je betaalt geen dollars minder aan Anthropic; je komt verder met dezelfde limiet.</p>
+        <p class="dim" id="calcFoot" style="font-size:12.5px;margin:16px 0 0">You always keep <span data-c="keep">95</span>% of what is measured as saved. Only measured savings of your own count; estimates and a cheaper model you choose yourself don't count.</p>
+        <p class="dim" data-show="sub" style="font-size:12.5px;margin:8px 0 0">On a subscription, the savings are the value of the saved part of your limit: subscription price × the measured percentage of your weekly limit. It only counts once the plugin has been able to measure that percentage. You don't pay Anthropic fewer dollars; you get further with the same limit.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- PRIJZEN -->
+<!-- PRICING -->
 <section id="prijzen">
   <div class="wrap">
-    <p class="eyebrow">prijzen</p>
-    <h2>Gratis beginnen. Tegoed alleen voor de extra's.</h2>
-    <p class="lead">De gratis versie kost niets en blijft altijd werken. Voor de betaalde functies koop je vooraf tegoed in, zonder abonnement en zonder maximum. Van wat je gemeten bespaart houd je <span data-c="keep">95</span>%; alleen <span data-c="fee">5</span>% gaat van je tegoed af. Grootverbruikers die API bijkopen krijgen bij inkoop het meest erbij, tot <span data-c="maxbonus">+40</span>%.</p>
-    <div class="tiers" id="tiers"><!-- wordt gevuld vanuit INSTELLINGEN.staffel --></div>
+    <p class="eyebrow">pricing</p>
+    <h2>Start for free. Credit only for the extras.</h2>
+    <p class="lead">The free version costs nothing and keeps working forever. For the paid features you buy credit in advance, with no subscription and no maximum. Of what you save as measured, you keep <span data-c="keep">95</span>%; only <span data-c="fee">5</span>% is deducted from your credit. Heavy users with extra API spend get the biggest top-up bonus, up to <span data-c="maxbonus">+40</span>%.</p>
+    <div class="tiers" id="tiers"><!-- filled from INSTELLINGEN.staffel --></div>
     <div class="price-grid">
       <div class="card reveal">
-        <h3>Tegoed berekenen</h3>
+        <h3>Calculate credit</h3>
         <div class="field" style="margin:16px 0 14px">
-          <label for="buy">Je betaalt</label>
+          <label for="buy">You pay</label>
           <div class="inp"><span>$</span><input id="buy" type="text" inputmode="decimal" value="250" autocomplete="off"></div>
         </div>
         <div class="res">
           <div class="r"><span>Bonus</span><b id="bBonus" class="acc">+20%</b><small id="bBonusAmt">+$50</small></div>
-          <div class="r"><span>Je krijgt aan tegoed</span><b id="bCredit">$300</b><small id="bNext">&nbsp;</small></div>
-          <div class="r net"><span>Zo lang dek je de <span data-c="fee">5</span>% afdracht</span><b id="bMonths">46 maanden</b><small id="bMonthsSub">bij $6,50 per maand aan tokensaver.ai</small></div>
+          <div class="r"><span>You get in credit</span><b id="bCredit">$300</b><small id="bNext">&nbsp;</small></div>
+          <div class="r net"><span>How long it covers the <span data-c="fee">5</span>% fee</span><b id="bMonths">46 months</b><small id="bMonthsSub">at $6.50 per month to tokensaver.ai</small></div>
         </div>
       </div>
       <div class="card reveal">
-        <h3>Zo werkt het tegoed</h3>
+        <h3>How credit works</h3>
         <ul class="rules" style="margin-top:12px">
-          <li><b>5% van elke gemeten eigen besparing</b> gaat van je tegoed af. Je houdt <span data-c="keep">95</span>%.</li>
-          <li><b>API:</b> 5% van de bespaarde dollars. <b>Abonnement:</b> 5% van de waarde van het bespaarde deel van je limiet (prijs × gemeten % van je weeklimiet).</li>
-          <li><b>Schattingen tellen niet mee</b>, en ook een goedkoper model dat je zelf kiest niet.</li>
-          <li><b>Geen maximum.</b> Koop in wat je wilt; de staffel loopt tot <span data-c="maxbonus">+40</span>%.</li>
-          <li><b>Tegoed op?</b> De plugin valt vanzelf terug op de gratis versie. Niets gaat stuk.</li>
-          <li><b>Activeren</b> met <code class="acc">/tokensaver tegoed &lt;code&gt;</code>.</li>
+          <li><b>5% of every measured saving of your own</b> is deducted from your credit. You keep <span data-c="keep">95</span>%.</li>
+          <li><b>API:</b> 5% of the dollars saved. <b>Subscription:</b> 5% of the value of the saved part of your limit (price × measured % of your weekly limit).</li>
+          <li><b>Estimates don't count</b>, and neither does a cheaper model you choose yourself.</li>
+          <li><b>No maximum.</b> Buy as much as you like; the tiers go up to <span data-c="maxbonus">+40</span>%.</li>
+          <li><b>Out of credit?</b> The plugin falls back to the free version automatically. Nothing breaks.</li>
+          <li><b>Activate</b> with <code class="acc">/tokensaver tegoed &lt;code&gt;</code>.</li>
         </ul>
       </div>
     </div>
@@ -581,34 +582,34 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <section id="faq">
   <div class="wrap">
     <p class="eyebrow">faq</p>
-    <h2>Vragen</h2>
+    <h2>Questions</h2>
     <div class="faq">
-      <details><summary>Voor wie is tokensaver.ai?</summary><p>Voor iedereen die Claude Code gebruikt, en de gratis versie werkt voor iedereen. Met een Pro- of Max-abonnement kom je verder binnen je limiet. Met de API, of als je naast Max API bijkoopt, betaal je minder. Wie veel tokens verbruikt, merkt het meest. Voor teams is er nog geen aparte regeling.</p></details>
-      <details><summary>Ik heb alleen een abonnement. Wat levert het op?</summary><p>Je komt verder met dezelfde limiet: bij ~<span data-c="pct">13</span>% minder tokens doe je ongeveer <span data-c="room">15</span>% meer werk voordat je tegen je limiet aanloopt. Bij Max $200 is dat bespaarde deel van je limiet $<span data-c="vbAboWaarde">26</span> per maand waard. Daarvan gaat <span data-c="fee">5</span>% van je tegoed af (<span data-c="vbAbo">$1,30</span>); de rest is van jou. De waarde is abonnementsprijs × het gemeten bespaarde percentage van je weeklimiet. Het telt pas mee zodra de plugin dat percentage heeft kunnen meten.</p></details>
-      <details><summary>Waar komt die ~<span data-c="pct">13</span>% vandaan?</summary><p>Uit één eigen meting: ongeveer $<span data-c="bedrag">178</span> aan API-waarde bespaard in ongeveer <span data-c="dagen">5</span> dagen, rond <span data-c="pct">13</span>%. Het is geen gemiddelde over veel gebruikers. Jouw besparing hangt af van hoe je werkt; daarom kun je het percentage in de rekenhulp aanpassen.</p></details>
-      <details><summary>Wat kost het precies?</summary><p>Van elke gemeten eigen besparing gaat <span data-c="fee">5</span>% van je vooraf ingekochte tegoed af. Bespaar je niets, dan betaal je niets. Je houdt dus altijd <span data-c="keep">95</span>% van wat er gemeten bespaard wordt.</p></details>
-      <details><summary>Wat telt als besparing?</summary><p>Alleen gemeten eigen besparing. Schattingen tellen niet mee, en een goedkoper model dat je zelf kiest ook niet.</p></details>
-      <details><summary>Wat gebeurt er als mijn tegoed op is?</summary><p>Dan valt de plugin vanzelf terug op de gratis versie: kaart, korte uitvoer, korte start en de tellers blijven gewoon werken.</p></details>
-      <details><summary>Is er een maximum aan tegoed?</summary><p>Nee. Hoe meer je inkoopt, hoe meer je erbij krijgt: <span data-c="staffeltekst"></span>. Betaal je <span data-c="vbBetaal"></span>, dan krijg je <span data-c="vbTegoed"></span> tegoed.</p></details>
-      <details><summary>Werkt "bestand als afbeelding" altijd?</summary><p>Het is bedoeld om te begrijpen wat een bestand doet of waar iets staat. De <span data-c="beeld">5,2</span>× minder tokens geldt op Fable. Tekst die letterlijk moet kloppen, zoals een getal, een naam of een regel die bewerkt wordt, leest Claude als tekst.</p></details>
-      <details><summary>Hoe activeer ik mijn tegoed?</summary><p>Met <code class="acc">/tokensaver tegoed &lt;code&gt;</code> in Claude Code. De betaalde functies gaan dan aan.</p></details>
+      <details><summary>Who is tokensaver.ai for?</summary><p>For everyone who uses Claude Code, and the free version works for everyone. On a Pro or Max subscription you get further within your limit. On the API, or with extra API spend on top of Max, you pay less. Heavy token users notice it most. There is no separate arrangement for teams yet.</p></details>
+      <details><summary>I only have a subscription. What do I get?</summary><p>You get further with the same limit: at ~<span data-c="pct">13</span>% fewer tokens you do about <span data-c="room">15</span>% more work before you hit your limit. On Max $200, that saved part of your limit is worth $<span data-c="vbAboWaarde">26</span> per month. Of that, <span data-c="fee">5</span>% is deducted from your credit (<span data-c="vbAbo">$1.30</span>); the rest is yours. The value is subscription price × the measured saved percentage of your weekly limit. It only counts once the plugin has been able to measure that percentage.</p></details>
+      <details><summary>Where does that ~<span data-c="pct">13</span>% come from?</summary><p>From a single measurement of our own: about $<span data-c="bedrag">178</span> in API value saved over about <span data-c="dagen">5</span> days, around <span data-c="pct">13</span>%. It is not an average across many users. Your savings depend on how you work; that's why you can adjust the percentage in the calculator.</p></details>
+      <details><summary>What exactly does it cost?</summary><p>Of every measured saving of your own, <span data-c="fee">5</span>% is deducted from your prepaid credit. If you save nothing, you pay nothing. So you always keep <span data-c="keep">95</span>% of what is measured as saved.</p></details>
+      <details><summary>What counts as savings?</summary><p>Only measured savings of your own. Estimates don't count, and neither does a cheaper model you choose yourself.</p></details>
+      <details><summary>What happens when my credit runs out?</summary><p>The plugin falls back to the free version automatically: map, short output, short start and the counters keep working.</p></details>
+      <details><summary>Is there a maximum amount of credit?</summary><p>No. The more you buy, the more bonus you get: <span data-c="staffeltekst"></span>. If you pay <span data-c="vbBetaal"></span>, you get <span data-c="vbTegoed"></span> in credit.</p></details>
+      <details><summary>Does "file as image" always work?</summary><p>It is meant for understanding what a file does or where something is. The <span data-c="beeld">5.2</span>× fewer tokens applies on Fable. Text that must be exactly right, such as a number, a name or a line being edited, Claude reads as text.</p></details>
+      <details><summary>How do I activate my credit?</summary><p>With <code class="acc">/tokensaver tegoed &lt;code&gt;</code> in Claude Code. The paid features are then switched on.</p></details>
     </div>
   </div>
 </section>
 
-<!-- INSTALLATIE -->
+<!-- INSTALLATION -->
 <section id="installatie">
   <div class="wrap">
-    <p class="eyebrow">installatie</p>
-    <h2>Gratis downloaden, in drie stappen</h2>
-    <p class="lead">De plugin is gratis te installeren, zonder account. Stap 1 en 2 zijn genoeg; tegoed kun je later toevoegen als je de betaalde functies wilt.</p>
+    <p class="eyebrow">installation</p>
+    <h2>Free download, in three steps</h2>
+    <p class="lead">The plugin installs for free, no account needed. Steps 1 and 2 are enough; you can add credit later if you want the paid features.</p>
     <div class="inst">
-      <div class="step reveal"><span class="n">01</span><h3>Installeer de plugin</h3><p>In Claude Code:</p>
-        <div class="cmd"><code data-c="install">/plugin install tokensaver-ai</code><button class="copy" type="button">kopieer</button></div></div>
-      <div class="step reveal"><span class="n">02</span><h3>Werk zoals altijd</h3><p>Kaart, korte uitvoer, korte start en de tellers staan meteen aan. Bekijk wat je bespaart:</p>
-        <div class="cmd"><code>/tokensaver</code><button class="copy" type="button">kopieer</button></div></div>
-      <div class="step reveal"><span class="n">03</span><h3>Activeer tegoed <span class="dim" style="font-weight:400;font-size:14px">(optioneel)</span></h3><p>Voor de betaalde functies:</p>
-        <div class="cmd"><code>/tokensaver tegoed &lt;code&gt;</code><button class="copy" type="button">kopieer</button></div></div>
+      <div class="step reveal"><span class="n">01</span><h3>Install the plugin</h3><p>In Claude Code:</p>
+        <div class="cmd"><code data-c="install">/plugin install tokensaver-ai</code><button class="copy" type="button">copy</button></div></div>
+      <div class="step reveal"><span class="n">02</span><h3>Work as usual</h3><p>Map, short output, short start and the counters are on right away. See what you save:</p>
+        <div class="cmd"><code>/tokensaver</code><button class="copy" type="button">copy</button></div></div>
+      <div class="step reveal"><span class="n">03</span><h3>Activate credit <span class="dim" style="font-weight:400;font-size:14px">(optional)</span></h3><p>For the paid features:</p>
+        <div class="cmd"><code>/tokensaver tegoed &lt;code&gt;</code><button class="copy" type="button">copy</button></div></div>
     </div>
   </div>
 </section>
@@ -617,8 +618,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
 <footer>
   <div class="wrap">
-    <span><span class="acc mono">&gt;_</span> tokensaver.ai — een plugin voor Claude Code</span>
-    <span>Meetcijfers: één eigen meting. Geen trackers op deze pagina.</span>
+    <span><span class="acc mono">&gt;_</span> tokensaver.ai — a plugin for Claude Code</span>
+    <span>Figures: one measurement of our own. No trackers on this page.</span>
   </div>
 </footer>
 
@@ -627,13 +628,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 (function(){
   "use strict";
 
-  // De cijfers staan in instellingen.js (gedeeld met de Engelse pagina).
+  // The figures live in ../instellingen.js (shared with the Dutch page).
   var INSTELLINGEN = window.INSTELLINGEN;
-  var TAAL = "nl-NL";
+  var TAAL = "en-US";
 
   var $ = function(id){ return document.getElementById(id); };
 
-  // --- getallen opmaken (nl) ---
+  // --- number formatting (en) ---
   function money(v){
     var abs = Math.abs(v);
     var dec = abs < 10000 && Math.round(abs*100) % 100 !== 0 ? 2 : 0;
@@ -643,16 +644,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   function parseAmount(s){
     s = String(s).replace(/[^\d.,]/g,"");
     if(!s) return 0;
-    // "1.000" of "1.000,50" (nl) en "1000.5" (en) beide toestaan
-    if(s.indexOf(",") > -1){ s = s.replace(/\./g,"").replace(",","."); }
-    else if(/\.\d{3}(\.|$)/.test(s)){ s = s.replace(/\./g,""); }
+    // English input: "1,000" and "1,000.50"; comma is a thousands separator
+    s = s.replace(/,/g,"");
     var n = parseFloat(s);
     return isFinite(n) && n > 0 ? n : 0;
   }
 
-  // --- instellingen op de pagina zetten ---
+  // --- put settings on the page ---
   (function(){
-    var C = INSTELLINGEN, nl = function(v){ return String(v).replace(".", ","); };
+    var C = INSTELLINGEN, nl = function(v){ return String(v); };
     var st = C.staffel.slice().sort(function(a,b){ return a.vanaf - b.vanaf; });
     var top = st.length ? st[st.length-1].bonus : 0;
     var bonusOf = function(a){ var b = 0; st.forEach(function(t){ if(a >= t.vanaf) b = t.bonus; }); return b; };
@@ -660,7 +660,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       pct: C.besparingPct, fee: C.afdrachtPct, keep: 100 - C.afdrachtPct, beeld: nl(C.beeldFactor),
       bedrag: C.meting.bedrag, dagen: C.meting.dagen, maxbonus: "+" + top,
       install: C.installCommando,
-      staffeltekst: st.map(function(t){ return "vanaf " + money(t.vanaf) + " +" + t.bonus + "%"; }).join(", ").replace(/, ([^,]*)$/, " en $1"),
+      staffeltekst: st.map(function(t){ return "from " + money(t.vanaf) + " +" + t.bonus + "%"; }).join(", ").replace(/, ([^,]*)$/, " and $1"),
       vbAboWaarde: (200 * C.besparingPct / 100).toLocaleString(TAAL,{maximumFractionDigits:2}),
       room: Math.round((100 / (100 - C.besparingPct) - 1) * 100),
       vbAbo: money(200 * C.besparingPct / 100 * C.afdrachtPct / 100),
@@ -670,9 +670,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     document.querySelectorAll("[data-c]").forEach(function(el){
       var k = el.getAttribute("data-c"); if(k in vals) el.textContent = vals[k];
     });
-    var html = '<div class="tier" data-min="0"><div class="from">tot ' + money(st.length ? st[0].vanaf : 0) + '</div><div class="bonus z">+0%</div><div class="ex">geen bonus</div></div>';
+    var html = '<div class="tier" data-min="0"><div class="from">up to ' + money(st.length ? st[0].vanaf : 0) + '</div><div class="bonus z">+0%</div><div class="ex">no bonus</div></div>';
     st.forEach(function(t){
-      html += '<div class="tier" data-min="' + t.vanaf + '"><div class="from">vanaf ' + money(t.vanaf) + '</div><div class="bonus acc">+' + t.bonus +
+      html += '<div class="tier" data-min="' + t.vanaf + '"><div class="from">from ' + money(t.vanaf) + '</div><div class="bonus acc">+' + t.bonus +
         '%</div><div class="ex">' + money(t.vanaf) + ' → ' + money(t.vanaf * (1 + t.bonus/100)) + '</div></div>';
     });
     $("tiers").innerHTML = html;
@@ -691,7 +691,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     });
   });
 
-  // --- bestand als afbeelding ---
+  // --- file as image ---
   var RATIO = INSTELLINGEN.beeldFactor;
   var pix = $("pix"), N = 52;
   for(var k=0;k<N;k++){ pix.appendChild(document.createElement("i")); }
@@ -703,22 +703,22 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     $("tokImg").textContent = int(t/RATIO) + " tokens";
     $("imgFill").style.width = (100/RATIO).toFixed(1) + "%";
   }
-  var on = Math.round(N/RATIO); // 10 van 52
+  var on = Math.round(N/RATIO); // 10 of 52
   for(var j=0;j<on;j++){ cells[j].className = "on"; }
   $("fileTok").addEventListener("input", updImg);
   updImg();
 
-  // --- rekenhulp ---
+  // --- calculator ---
   var FEE = INSTELLINGEN.afdrachtPct / 100;
   var state = { fee: 0, mode: "combo" };
   var TXT = {
-    combo: { sub: "Max-abonnement per maand", subHelp: "Vast bedrag; telt mee in je maandtotaal, niet in de besparing.",
-             spend: "API-bijkoop per maand", spendHelp: "Wat je naast je Max-abonnement per maand aan API bijkoopt.",
-             save: "Besparing op API-bijkoop", net: "Netto over per maand", api: "API-bijkoop nu → met tokensaver.ai", legMax: "Max-abonnement", legRest: "blijft API-bijkoop" },
-    sub:   { sub: "Abonnement per maand (Pro of Max)", subHelp: "De prijs van je plan. Je limiet blijft gelijk; je doet er meer mee.",
-             save: "Waarde van bespaarde limiet", net: "Netto waarde per maand", legMax: "rest van je abonnement" },
-    api:   { spend: "API-uitgaven per maand", spendHelp: "Wat je per maand aan de API van Anthropic uitgeeft.",
-             save: "Besparing op API", net: "Netto over per maand", api: "API-rekening nu → met tokensaver.ai", legRest: "blijft API-rekening" }
+    combo: { sub: "Max subscription per month", subHelp: "Fixed amount; counts toward your monthly total, not the savings.",
+             spend: "Extra API spend per month", spendHelp: "What you spend on the API per month on top of your Max subscription.",
+             save: "Savings on extra API spend", net: "Net left per month", api: "Extra API spend now → with tokensaver.ai", legMax: "Max subscription", legRest: "remaining extra API spend" },
+    sub:   { sub: "Subscription per month (Pro or Max)", subHelp: "The price of your plan. Your limit stays the same; you get more done with it.",
+             save: "Value of limit saved", net: "Net value per month", legMax: "rest of your subscription" },
+    api:   { spend: "API spend per month", spendHelp: "What you spend per month on the Anthropic API.",
+             save: "Savings on API", net: "Net left per month", api: "API bill now → with tokensaver.ai", legRest: "remaining API bill" }
   };
   function setMode(m){
     state.mode = m;
@@ -740,30 +740,30 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     var spend = m === "sub" ? 0 : parseAmount($("spend").value);
     var maxs = m === "api" ? 0 : parseAmount($("maxsub").value);
     var pct = +$("pct").value;
-    var base = m === "sub" ? maxs : spend;      // grondslag: API-dollars, of bij een abonnement de prijs
+    var base = m === "sub" ? maxs : spend;      // basis: API dollars, or the price for a subscription
     var save = base * pct / 100;
     var fee = save * FEE;
     var net = save - fee;
     state.fee = fee;
     $("pctOut").textContent = pct + "%";
     $("rSave").textContent = money(save);
-    $("rSaveY").textContent = money(save*12) + " per jaar";
+    $("rSaveY").textContent = money(save*12) + " per year";
     $("rFee").textContent = money(fee);
-    $("rFeeSub").textContent = INSTELLINGEN.afdrachtPct + "% van de " + (m === "sub" ? "bespaarde waarde" : "besparing");
+    $("rFeeSub").textContent = INSTELLINGEN.afdrachtPct + "% of the " + (m === "sub" ? "value saved" : "savings");
     $("rNet").textContent = money(net);
-    $("rNetY").textContent = m === "sub" ? "aan ruimte binnen je limiet" : money(net*12) + " per jaar";
+    $("rNetY").textContent = m === "sub" ? "in room within your limit" : money(net*12) + " per year";
     var after = spend - net;
     $("rApi").textContent = money(spend) + " → " + money(after);
     if(maxs > 0){
       $("rTot").textContent = money(maxs + spend) + " → " + money(maxs + after);
-      $("rTotSub").textContent = "Max blijft " + money(maxs) + "; alleen de API-bijkoop daalt";
+      $("rTotSub").textContent = "Max stays " + money(maxs) + "; only the extra API spend goes down";
     } else {
       $("rTot").textContent = "—";
-      $("rTotSub").textContent = "vul je Max-abonnement in";
+      $("rTotSub").textContent = "enter your Max subscription";
     }
     var room = pct < 100 ? (100 / (100 - pct) - 1) * 100 : 0;
     $("rRoom").textContent = "~" + Math.round(room) + "%";
-    $("rRoomSub").textContent = "bij " + pct + "% minder tokens per taak";
+    $("rRoomSub").textContent = "at " + pct + "% fewer tokens per task";
     var tot = maxs + spend, sc = tot > 0 ? 100 / tot : 0;
     if(m === "sub"){
       $("sbMax").style.width = (tot > 0 ? (maxs-save)*sc : 100) + "%";
@@ -775,14 +775,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     $("sbNet").style.width = (net*sc) + "%";
     $("sbFee").style.width = (fee*sc) + "%";
     $("formula").textContent = m === "sub" ?
-      "waarde  = " + money(maxs) + " × " + pct + "%  = " + money(save) + "\n" +
-      "betaald = " + money(save) + " × " + INSTELLINGEN.afdrachtPct + "%   = " + money(fee) + "\n" +
-      "meer werk in je limiet ≈ 1 / (1 − " + pct + "%) − 1 = ~" + Math.round(room) + "%"
+      "value = " + money(maxs) + " × " + pct + "%  = " + money(save) + "\n" +
+      "fee   = " + money(save) + " × " + INSTELLINGEN.afdrachtPct + "%   = " + money(fee) + "\n" +
+      "more work within your limit ≈ 1 / (1 − " + pct + "%) − 1 = ~" + Math.round(room) + "%"
       :
-      "besparing = " + money(spend) + " × " + pct + "%  = " + money(save) + "\n" +
-      "betaald   = " + money(save) + " × " + INSTELLINGEN.afdrachtPct + "%   = " + money(fee) + "\n" +
-      "netto     = " + money(save) + " − " + money(fee) + " = " + money(net) +
-      (maxs > 0 ? "\ntotaal    = " + money(maxs) + " + " + money(spend) + " − " + money(net) + " = " + money(maxs + after) : "");
+      "savings = " + money(spend) + " × " + pct + "%  = " + money(save) + "\n" +
+      "fee     = " + money(save) + " × " + INSTELLINGEN.afdrachtPct + "%   = " + money(fee) + "\n" +
+      "net     = " + money(save) + " − " + money(fee) + " = " + money(net) +
+      (maxs > 0 ? "\ntotal   = " + money(maxs) + " + " + money(spend) + " − " + money(net) + " = " + money(maxs + after) : "");
     credit();
   }
   $("spend").addEventListener("input", calc);
@@ -799,7 +799,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     b.addEventListener("click", function(){ setMode(b.getAttribute("data-mode")); });
   });
 
-  // --- staffel ---
+  // --- tiers ---
   var TIERS = INSTELLINGEN.staffel.slice().sort(function(a,b){ return b.vanaf - a.vanaf; })
     .map(function(t){ return [t.vanaf, t.bonus/100]; }).concat([[0,0]]);
   function bonusFor(a){ for(var i=0;i<TIERS.length;i++){ if(a >= TIERS[i][0]) return TIERS[i]; } return [0,0]; }
@@ -812,29 +812,29 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     $("bCredit").textContent = money(total);
     var next = null;
     for(var i=TIERS.length-1;i>=0;i--){ if(TIERS[i][0] > a){ next = TIERS[i]; break; } }
-    $("bNext").textContent = next && a > 0 ? "nog " + money(next[0]-a) + " tot +" + Math.round(next[1]*100) + "%" : " ";
+    $("bNext").textContent = next && a > 0 ? money(next[0]-a) + " more to reach +" + Math.round(next[1]*100) + "%" : " ";
     document.querySelectorAll(".tier").forEach(function(el){
       el.classList.toggle("on", a > 0 && +el.getAttribute("data-min") === t[0]);
     });
     if(state.fee > 0 && total > 0){
       var m = total / state.fee;
-      $("bMonths").textContent = (m >= 10 ? int(m) : m.toLocaleString(TAAL,{maximumFractionDigits:1})) + " maanden";
-      $("bMonthsSub").textContent = "bij " + money(state.fee) + " per maand aan tokensaver.ai";
+      $("bMonths").textContent = (m >= 10 ? int(m) : m.toLocaleString(TAAL,{maximumFractionDigits:1})) + " months";
+      $("bMonthsSub").textContent = "at " + money(state.fee) + " per month to tokensaver.ai";
     } else {
       $("bMonths").textContent = "—";
-      $("bMonthsSub").textContent = "vul je bedragen in bij de rekenhulp";
+      $("bMonthsSub").textContent = "enter your amounts in the calculator";
     }
   }
   $("buy").addEventListener("input", credit);
   setMode("combo");
 
-  // --- kopieer ---
+  // --- copy ---
   document.querySelectorAll(".copy").forEach(function(b){
     b.addEventListener("click", function(){
       var txt = b.previousElementSibling.textContent;
-      var done = function(){ b.textContent = "gekopieerd"; setTimeout(function(){ b.textContent = "kopieer"; }, 1400); };
+      var done = function(){ b.textContent = "copied"; setTimeout(function(){ b.textContent = "copy"; }, 1400); };
       if(navigator.clipboard && window.isSecureContext){
-        navigator.clipboard.writeText(txt).then(done, function(){ b.textContent = "selecteer"; });
+        navigator.clipboard.writeText(txt).then(done, function(){ b.textContent = "select"; });
       } else {
         var r = document.createRange(); r.selectNodeContents(b.previousElementSibling);
         var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
@@ -843,7 +843,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     });
   });
 
-  // --- inschuiven ---
+  // --- reveal on scroll ---
   var els = document.querySelectorAll(".reveal");
   if("IntersectionObserver" in window){
     var io = new IntersectionObserver(function(es){

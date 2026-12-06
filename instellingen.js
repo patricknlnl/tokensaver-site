@@ -1,6 +1,6 @@
 /* =====================================================================
    INSTELLINGEN voor tokensaver.ai: pas hier de cijfers aan.
-   Geldt voor de Nederlandse (index.html) en de Engelse pagina (en/index.html).
+   Geldt voor de Engelse (index.html) en de Nederlandse pagina (nl/index.html).
    Getallen zonder aanhalingstekens, decimalen met een punt (5.2).
    ===================================================================== */
 window.INSTELLINGEN = {

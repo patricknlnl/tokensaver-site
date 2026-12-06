@@ -1,10 +1,10 @@
 # De website aanpassen
 
-De site **tokensaver.ai** draait op GitHub Pages, vanuit de repo `patricknlnl/tokensaver-site`. De site bestaat uit drie bestanden, zonder build-stap: `index.html` (Nederlands), `en/index.html` (Engels) en `instellingen.js` (de cijfers, voor beide talen). Het domein staat bij GoDaddy en wijst via DNS naar GitHub.
+De site **tokensaver.ai** draait op GitHub Pages, vanuit de repo `patricknlnl/tokensaver-site`. De site bestaat uit drie bestanden, zonder build-stap: `index.html` (Engels, de hoofdpagina), `nl/index.html` (Nederlands) en `instellingen.js` (de cijfers, voor beide talen). Het domein staat bij GoDaddy en wijst via DNS naar GitHub.
 
 ## Iets aanpassen (in de browser)
 
-1. Ga naar https://github.com/patricknlnl/tokensaver-site en klik op het bestand: `index.html` voor Nederlandse tekst, `en/index.html` voor Engelse tekst, `instellingen.js` voor de cijfers.
+1. Ga naar https://github.com/patricknlnl/tokensaver-site en klik op het bestand: `index.html` voor Engelse tekst, `nl/index.html` voor Nederlandse tekst, `instellingen.js` voor de cijfers.
 2. Klik rechtsboven op het **potloodje** (Edit this file).
 3. Druk op Ctrl+F en zoek wat je wilt veranderen:
 
@@ -37,7 +37,7 @@ window.INSTELLINGEN = {
 };
 ```
 
-Hier verander je alleen de getallen. Ze gelden voor de Nederlandse én de Engelse pagina. Rekenhulp, staffelblokken, FAQ en de teksten met deze cijfers passen zich vanzelf aan.
+Hier verander je alleen de getallen. Ze gelden voor de Engelse én de Nederlandse pagina. Rekenhulp, staffelblokken, FAQ en de teksten met deze cijfers passen zich vanzelf aan.
 
 Let op drie regels:
 - Gebruik een punt voor decimalen: `5.2`, niet `5,2`.
@@ -50,3 +50,4 @@ Als de rekenhulp na een wijziging niets meer doet, zit er meestal een typfout in
 
 - Het bestand `CNAME` in de repo (met `tokensaver.ai`). Zonder dat bestand werkt het eigen domein niet meer.
 - De DNS-records bij GoDaddy: vier A-records `@` naar 185.199.108.153, 185.199.109.153, 185.199.110.153 en 185.199.111.153, en de CNAME `www` naar `patricknlnl.github.io`.
+- Het bestand `en/index.html`: dat stuurt het oude adres tokensaver.ai/en/ door naar de hoofdpagina.
