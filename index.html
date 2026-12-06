@@ -524,7 +524,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
           <div class="r net"><span id="rNetLbl">Netto over per maand</span><b id="rNet">$123,50</b><small id="rNetY">$1.482 per jaar</small></div>
           <div class="r" data-show="combo api"><span id="rApiLbl">API-bijkoop nu → met tokensaver.ai</span><b id="rApi" style="font-size:20px">$1.000 → $876,50</b><small>incl. <span data-c="fee">5</span>% aan tokensaver.ai</small></div>
           <div class="r" data-show="combo"><span>Maandtotaal (Max + API)</span><b id="rTot" style="font-size:20px">—</b><small id="rTotSub">vul je Max-abonnement in</small></div>
-          <div class="r" data-show="sub"><span>Meer werk binnen je limiet</span><b id="rRoom" style="font-size:20px">~15%</b><small id="rRoomSub">bij 13% minder tokens</small></div>
+          <div class="r net" data-show="sub" style="order:-1"><span>Meer werk binnen dezelfde limiet</span><b id="rRoom">~15%</b><small id="rRoomSub">bij 13% minder tokens</small></div>
         </div>
         <div class="split">
           <div class="sb" aria-hidden="true"><i id="sbMax" style="background:#3b4a66"></i><i id="sbRest" style="background:#2b3443"></i><i id="sbNet" style="background:var(--acc)"></i><i id="sbFee" style="background:var(--warn)"></i></div>
@@ -542,7 +542,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div class="wrap">
     <p class="eyebrow">prijzen</p>
     <h2>Gratis beginnen. Tegoed alleen voor de extra's.</h2>
-    <p class="lead">De gratis versie kost niets en blijft altijd werken. Voor de betaalde functies koop je vooraf tegoed in, zonder abonnement en zonder maximum. Je betaalt alleen <span data-c="fee">5</span>% van wat je gemeten bespaart. Met alleen een abonnement is dat heel weinig: bij Max $200 en <span data-c="pct">13</span>% ongeveer <span data-c="vbAbo">$1,30</span> per maand. Grootverbruikers die API bijkopen krijgen bij inkoop het meest erbij, tot <span data-c="maxbonus">+40</span>%.</p>
+    <p class="lead">De gratis versie kost niets en blijft altijd werken. Voor de betaalde functies koop je vooraf tegoed in, zonder abonnement en zonder maximum. Van wat je gemeten bespaart houd je <span data-c="keep">95</span>%; alleen <span data-c="fee">5</span>% gaat van je tegoed af. Grootverbruikers die API bijkopen krijgen bij inkoop het meest erbij, tot <span data-c="maxbonus">+40</span>%.</p>
     <div class="tiers" id="tiers"><!-- wordt gevuld vanuit INSTELLINGEN.staffel --></div>
     <div class="price-grid">
       <div class="card reveal">
@@ -579,7 +579,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <h2>Vragen</h2>
     <div class="faq">
       <details><summary>Voor wie is tokensaver.ai?</summary><p>Voor iedereen die Claude Code gebruikt, en de gratis versie werkt voor iedereen. Met een Pro- of Max-abonnement kom je verder binnen je limiet. Met de API, of als je naast Max API bijkoopt, betaal je minder. Wie veel tokens verbruikt, merkt het meest. Voor teams is er nog geen aparte regeling.</p></details>
-      <details><summary>Ik heb alleen een abonnement. Wat kost het dan?</summary><p>Heel weinig. De afdracht is <span data-c="fee">5</span>% van de waarde van het bespaarde deel van je limiet: abonnementsprijs × het gemeten bespaarde percentage van je weeklimiet. Bij Max $200 en <span data-c="pct">13</span>% is dat $<span data-c="vbAboWaarde">26</span> aan waarde, en <span data-c="vbAbo">$1,30</span> per maand van je tegoed. Het telt pas mee zodra de plugin dat percentage heeft kunnen meten.</p></details>
+      <details><summary>Ik heb alleen een abonnement. Wat levert het op?</summary><p>Je komt verder met dezelfde limiet: bij ~<span data-c="pct">13</span>% minder tokens doe je ongeveer <span data-c="room">15</span>% meer werk voordat je tegen je limiet aanloopt. Bij Max $200 is dat bespaarde deel van je limiet $<span data-c="vbAboWaarde">26</span> per maand waard. Daarvan gaat <span data-c="fee">5</span>% van je tegoed af (<span data-c="vbAbo">$1,30</span>); de rest is van jou. De waarde is abonnementsprijs × het gemeten bespaarde percentage van je weeklimiet. Het telt pas mee zodra de plugin dat percentage heeft kunnen meten.</p></details>
       <details><summary>Waar komt die ~<span data-c="pct">13</span>% vandaan?</summary><p>Uit één eigen meting: ongeveer $<span data-c="bedrag">178</span> aan API-waarde bespaard in ongeveer <span data-c="dagen">5</span> dagen, rond <span data-c="pct">13</span>%. Het is geen gemiddelde over veel gebruikers. Jouw besparing hangt af van hoe je werkt; daarom kun je het percentage in de rekenhulp aanpassen.</p></details>
       <details><summary>Wat kost het precies?</summary><p>Van elke gemeten eigen besparing gaat <span data-c="fee">5</span>% van je vooraf ingekochte tegoed af. Bespaar je niets, dan betaal je niets. Je houdt dus altijd <span data-c="keep">95</span>% van wat er gemeten bespaard wordt.</p></details>
       <details><summary>Wat telt als besparing?</summary><p>Alleen gemeten eigen besparing. Schattingen tellen niet mee, en een goedkoper model dat je zelf kiest ook niet.</p></details>
@@ -673,6 +673,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       install: C.installCommando,
       staffeltekst: st.map(function(t){ return "vanaf " + money(t.vanaf) + " +" + t.bonus + "%"; }).join(", ").replace(/, ([^,]*)$/, " en $1"),
       vbAboWaarde: (200 * C.besparingPct / 100).toLocaleString("nl-NL",{maximumFractionDigits:2}),
+      room: Math.round((100 / (100 - C.besparingPct) - 1) * 100),
       vbAbo: money(200 * C.besparingPct / 100 * C.afdrachtPct / 100),
       vbBetaal: money(C.voorbeeldBetaling),
       vbTegoed: money(C.voorbeeldBetaling * (1 + bonusOf(C.voorbeeldBetaling)/100))
