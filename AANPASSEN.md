@@ -1,17 +1,17 @@
 # De website aanpassen
 
-De site **tokensaver.ai** draait op GitHub Pages, vanuit de repo `patricknlnl/tokensaver-site`. De hele site is één bestand, `index.html`, zonder build-stap. Het domein staat bij GoDaddy en wijst via DNS naar GitHub.
+De site **tokensaver.ai** draait op GitHub Pages, vanuit de repo `patricknlnl/tokensaver-site`. De site bestaat uit drie bestanden, zonder build-stap: `index.html` (Nederlands), `en/index.html` (Engels) en `instellingen.js` (de cijfers, voor beide talen). Het domein staat bij GoDaddy en wijst via DNS naar GitHub.
 
 ## Iets aanpassen (in de browser)
 
-1. Ga naar https://github.com/patricknlnl/tokensaver-site en klik op `index.html`.
+1. Ga naar https://github.com/patricknlnl/tokensaver-site en klik op het bestand: `index.html` voor Nederlandse tekst, `en/index.html` voor Engelse tekst, `instellingen.js` voor de cijfers.
 2. Klik rechtsboven op het **potloodje** (Edit this file).
 3. Druk op Ctrl+F en zoek wat je wilt veranderen:
 
 | Wat je wilt aanpassen | Zoek naar |
 |---|---|
-| Besparing %, afdracht %, staffel, meetcijfers, 5,2×, installatiecommando | `INSTELLINGEN` |
-| Teksten van een sectie | `<!-- HERO`, `<!-- HOE HET WERKT`, `<!-- FUNCTIES`, `<!-- REKENHULP`, `<!-- PRIJZEN`, `<!-- FAQ`, `<!-- INSTALLATIE` |
+| Besparing %, afdracht %, staffel, meetcijfers, 5,2×, installatiecommando | het bestand `instellingen.js` |
+| Teksten van een sectie (pas een tekst in beide talen aan) | `<!-- HERO`, `<!-- HOE HET WERKT`, `<!-- FUNCTIES`, `<!-- REKENHULP`, `<!-- PRIJZEN`, `<!-- FAQ`, `<!-- INSTALLATIE` |
 | Kleuren | `:root` (bovenaan; `--acc` is het groen) |
 
 4. Klik op **Commit changes...** en daarna nog eens op **Commit changes**.
@@ -19,10 +19,10 @@ De site **tokensaver.ai** draait op GitHub Pages, vanuit de repo `patricknlnl/to
 
 Ging er iets mis? Open in de repo **History** (het klokje boven het bestand). Daar zie je elke eerdere versie terug en kun je de oude tekst terugzetten.
 
-## Cijfers aanpassen in INSTELLINGEN
+## Cijfers aanpassen in instellingen.js
 
 ```js
-var INSTELLINGEN = {
+window.INSTELLINGEN = {
   besparingPct: 13,
   afdrachtPct: 5,
   beeldFactor: 5.2,
@@ -37,7 +37,7 @@ var INSTELLINGEN = {
 };
 ```
 
-Hier verander je alleen de getallen. Rekenhulp, staffelblokken, FAQ en de teksten met deze cijfers passen zich vanzelf aan.
+Hier verander je alleen de getallen. Ze gelden voor de Nederlandse én de Engelse pagina. Rekenhulp, staffelblokken, FAQ en de teksten met deze cijfers passen zich vanzelf aan.
 
 Let op drie regels:
 - Gebruik een punt voor decimalen: `5.2`, niet `5,2`.
