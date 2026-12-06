@@ -610,7 +610,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <div class="inst">
       <div class="step reveal"><span class="n">01</span><h3>Installeer de plugin</h3><p>In Claude Code:</p>
         <div class="cmd"><code>/plugin marketplace add https://tokensaver.ai/marketplace.json</code><button class="copy" type="button">kopieer</button></div>
-        <div class="cmd"><code data-c="install">/plugin install tokensaver-ai@tokensaver-ai</code><button class="copy" type="button">kopieer</button></div></div>
+        <div class="cmd"><code data-c="install">/plugin install tokensaver-ai@tokensaver-ai</code><button class="copy" type="button">kopieer</button></div>
+        <p style="margin-top:16px"><b>Werk je in de Claude-desktop-app?</b> Plak dan deze zin in een Claude Code-chat daar:</p>
+        <div class="cmd"><code style="white-space:normal">Voeg de tokensaver.ai-plugin toe aan ~/.claude/settings.json: zet onder extraKnownMarketplaces "tokensaver-ai" met source {"source": "url", "url": "https://tokensaver.ai/marketplace.json"}, en zet onder enabledPlugins "tokensaver-ai@tokensaver-ai": true. Laat de rest van het bestand staan.</code><button class="copy" type="button">kopieer</button></div>
+        <p class="dim" style="font-size:14px;margin-top:10px">Start daarna een nieuwe chat. Is de plugin nog niet actief: klik op + naast het berichtvak, kies Add plugins, dan tokensaver-ai, dan Install.</p></div>
       <div class="step reveal"><span class="n">02</span><h3>Zet automatisch bijwerken aan</h3><p>Typ <code>/plugin</code>, open Marketplaces, kies tokensaver-ai en zet auto-update aan. Dan heb je altijd de nieuwste versie.</p></div>
       <div class="step reveal"><span class="n">03</span><h3>Werk zoals altijd</h3><p>Je krijgt eenmalig welkomsttegoed, dus de besparende techniek staat meteen aan. De instellingen, het paneel en de tellers zijn altijd gratis. Bekijk wat je bespaart:</p>
         <div class="cmd"><code>/tokensaver</code><button class="copy" type="button">kopieer</button></div></div>
