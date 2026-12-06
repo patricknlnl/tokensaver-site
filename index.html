@@ -562,6 +562,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
           <div class="r"><span>You get in credit</span><b id="bCredit">$300</b><small id="bNext">&nbsp;</small></div>
           <div class="r net"><span>How long it covers the <span data-c="fee">5</span>% fee</span><b id="bMonths">46 months</b><small id="bMonthsSub">at $6.50 per month to tokensaver.ai</small></div>
         </div>
+        <!-- KOPEN -->
+        <a class="btn pri" id="buyBtn" href="https://api.tokensaver.ai/buy?bedrag=250" style="margin-top:18px">Buy credit</a>
+        <p class="dim" style="font-size:14px;margin-top:10px">Secure payment via Stripe. After paying you get an activation code; enter it in the plugin under Settings → Tegoed.</p>
       </div>
       <div class="card reveal">
         <h3>How credit works</h3>
@@ -810,6 +813,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     $("bBonus").textContent = "+" + Math.round(b*100) + "%";
     $("bBonusAmt").textContent = "+" + money(a*b);
     $("bCredit").textContent = money(total);
+    $("buyBtn").href = "https://api.tokensaver.ai/buy" + (a >= 1 ? "?bedrag=" + Math.round(a) : "");
     var next = null;
     for(var i=TIERS.length-1;i>=0;i--){ if(TIERS[i][0] > a){ next = TIERS[i]; break; } }
     $("bNext").textContent = next && a > 0 ? money(next[0]-a) + " more to reach +" + Math.round(next[1]*100) + "%" : " ";

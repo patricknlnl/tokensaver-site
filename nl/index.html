@@ -562,6 +562,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
           <div class="r"><span>Je krijgt aan tegoed</span><b id="bCredit">$300</b><small id="bNext">&nbsp;</small></div>
           <div class="r net"><span>Zo lang dek je de <span data-c="fee">5</span>% afdracht</span><b id="bMonths">46 maanden</b><small id="bMonthsSub">bij $6,50 per maand aan tokensaver.ai</small></div>
         </div>
+        <!-- KOPEN -->
+        <a class="btn pri" id="buyBtn" href="https://api.tokensaver.ai/buy?bedrag=250" style="margin-top:18px">Tegoed kopen</a>
+        <p class="dim" style="font-size:14px;margin-top:10px">Veilig betalen via Stripe. Na betalen krijg je een activeringscode; die vul je in de plugin in onder Instellingen → Tegoed.</p>
       </div>
       <div class="card reveal">
         <h3>Zo werkt het tegoed</h3>
@@ -811,6 +814,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     $("bBonus").textContent = "+" + Math.round(b*100) + "%";
     $("bBonusAmt").textContent = "+" + money(a*b);
     $("bCredit").textContent = money(total);
+    $("buyBtn").href = "https://api.tokensaver.ai/buy" + (a >= 1 ? "?bedrag=" + Math.round(a) : "");
     var next = null;
     for(var i=TIERS.length-1;i>=0;i--){ if(TIERS[i][0] > a){ next = TIERS[i]; break; } }
     $("bNext").textContent = next && a > 0 ? "nog " + money(next[0]-a) + " tot +" + Math.round(next[1]*100) + "%" : " ";
