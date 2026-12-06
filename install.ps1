@@ -15,13 +15,15 @@ if (-not $claude) {
     Sort-Object LastWriteTime -Descending | Select-Object -First 1 -ExpandProperty FullName
 }
 
+$installed = $false
 if ($claude) {
   & $claude plugin marketplace add $url
   & $claude plugin install tokensaver-ai@tokensaver-ai
-  if ($LASTEXITCODE -eq 0) { Write-Host 'tokensaver.ai is installed. Start a new Claude Code session to use it.'; return }
+  $installed = $LASTEXITCODE -eq 0
 }
 
-# No claude command: add it to Claude Code's settings; Claude Code installs it at the start of the next session.
+# Claude Code's settings: the marketplace with automatic updates on, and the plugin on.
+# Without a claude command Claude Code installs it from this at the start of the next session.
 $dir = if ($env:CLAUDE_CONFIG_DIR) { $env:CLAUDE_CONFIG_DIR } else { Join-Path $HOME '.claude' }
 $file = Join-Path $dir 'settings.json'
 New-Item -ItemType Directory -Force -Path $dir | Out-Null
@@ -32,8 +34,9 @@ $s = $text | ConvertFrom-Json
 foreach ($k in 'extraKnownMarketplaces', 'enabledPlugins') {
   if (-not $s.PSObject.Properties[$k]) { $s | Add-Member -NotePropertyName $k -NotePropertyValue ([pscustomobject]@{}) }
 }
-$s.extraKnownMarketplaces | Add-Member -Force -NotePropertyName 'tokensaver-ai' -NotePropertyValue ([pscustomobject]@{ source = [pscustomobject]@{ source = 'url'; url = $url } })
+$s.extraKnownMarketplaces | Add-Member -Force -NotePropertyName 'tokensaver-ai' -NotePropertyValue ([pscustomobject]@{ source = [pscustomobject]@{ source = 'url'; url = $url }; autoUpdate = $true })
 $s.enabledPlugins | Add-Member -Force -NotePropertyName 'tokensaver-ai@tokensaver-ai' -NotePropertyValue $true
 [IO.File]::WriteAllText($file, ($s | ConvertTo-Json -Depth 50), (New-Object Text.UTF8Encoding $false))
-Write-Host 'tokensaver.ai is added. Restart Claude (or start a new session) and it installs itself.'
+if ($installed) { Write-Host 'tokensaver.ai is installed, with automatic updates. Start a new Claude Code session to use it.' }
+else { Write-Host 'tokensaver.ai is added, with automatic updates. Restart Claude (or start a new session) and it installs itself.' }
 }
