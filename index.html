@@ -625,7 +625,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <footer>
   <div class="wrap">
     <span><span class="acc mono">&gt;_</span> tokensaver.ai — a plugin for Claude Code</span>
-    <span>Figures: one measurement of our own. No trackers on this page.</span>
+    <span>Figures: one measurement of our own. Visitors counted without cookies or personal data.</span>
   </div>
 </footer>
 
@@ -860,5 +860,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   } else { els.forEach(function(e){ e.classList.add("in"); }); }
 })();
 </script>
+<script>try{navigator.sendBeacon('https://api.tokensaver.ai/tel',JSON.stringify({p:location.pathname,r:document.referrer}))}catch(e){}</script>
 </body>
 </html>
