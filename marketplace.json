@@ -4,7 +4,7 @@
   "plugins": [
     {
       "name": "tokensaver-ai",
-      "source": { "source": "github", "repo": "patricknlnl/tokensaver-ai" },
+      "source": { "source": "url", "url": "https://github.com/patricknlnl/tokensaver-ai.git" },
       "description": "tokensaver.ai: fewer tokens for browsing, long files, earlier chats and command output."
     }
   ]
