@@ -275,8 +275,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <p class="sub">tokensaver.ai makes Claude read only what it needs: a map of long files and chats, a lean browser, short output and files as images. On a Pro or Max subscription you keep working longer within your limit. On the API, or with extra API spend on top of Max, your bill goes down.</p>
       <div class="free">
         <div class="free-hd"><b>Free download</b><span>no account, no credit needed, keeps working forever</span></div>
-        <div class="cmd"><code>/plugin marketplace add https://tokensaver.ai/marketplace.json</code><button class="copy" type="button">copy</button></div>
-        <div class="cmd"><code data-c="install">/plugin install tokensaver-ai@tokensaver-ai</code><button class="copy" type="button">copy</button></div>
+        <div class="cmd"><code>irm https://tokensaver.ai/install.ps1 | iex</code><button class="copy" type="button">copy</button></div>
+        <div class="cmd"><code>curl -fsSL https://tokensaver.ai/install.sh | sh</code><button class="copy" type="button">copy</button></div>
       </div>
       <div class="cta">
         <a class="btn pri" href="#installatie">Install for free</a>
@@ -608,12 +608,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <h2>Free download, in four steps</h2>
     <p class="lead">The plugin installs for free, no account needed. Steps 1 to 3 are enough; buy credit when your welcome credit runs out.</p>
     <div class="inst">
-      <div class="step reveal"><span class="n">01</span><h3>Install the plugin</h3><p>In Claude Code:</p>
+      <div class="step reveal"><span class="n">01</span><h3>Install the plugin</h3><p>Windows (PowerShell):</p>
+        <div class="cmd"><code>irm https://tokensaver.ai/install.ps1 | iex</code><button class="copy" type="button">copy</button></div>
+        <p style="margin-top:14px">macOS / Linux (Terminal):</p>
+        <div class="cmd"><code>curl -fsSL https://tokensaver.ai/install.sh | sh</code><button class="copy" type="button">copy</button></div>
+        <p style="margin-top:14px"><b>Then restart Claude. That is all.</b></p>
+        <p class="dim" style="font-size:14px;margin-top:16px">Already in Claude Code in a terminal? Type these instead:</p>
         <div class="cmd"><code>/plugin marketplace add https://tokensaver.ai/marketplace.json</code><button class="copy" type="button">copy</button></div>
-        <div class="cmd"><code data-c="install">/plugin install tokensaver-ai@tokensaver-ai</code><button class="copy" type="button">copy</button></div>
-        <p style="margin-top:16px"><b>Using the Claude desktop app?</b> Paste this sentence into a Claude Code chat there instead:</p>
-        <div class="cmd"><code style="white-space:normal">Add the tokensaver.ai plugin to ~/.claude/settings.json: under extraKnownMarketplaces add "tokensaver-ai" with source {"source": "url", "url": "https://tokensaver.ai/marketplace.json"}, and under enabledPlugins add "tokensaver-ai@tokensaver-ai": true. Keep everything else in the file.</code><button class="copy" type="button">copy</button></div>
-        <p class="dim" style="font-size:14px;margin-top:10px">Then start a new chat. If the plugin is not active yet: click + next to the message box, choose Add plugins, then tokensaver-ai, then Install.</p></div>
+        <div class="cmd"><code data-c="install">/plugin install tokensaver-ai@tokensaver-ai</code><button class="copy" type="button">copy</button></div></div>
       <div class="step reveal"><span class="n">02</span><h3>Turn on automatic updates</h3><p>Type <code>/plugin</code>, open Marketplaces, choose tokensaver-ai and turn on auto-update. You then always get the newest version.</p></div>
       <div class="step reveal"><span class="n">03</span><h3>Work as usual</h3><p>You get a one-time welcome credit, so the token-saving technique is on right away. The settings, the panel and the counters are always free. See what you save:</p>
         <div class="cmd"><code>/tokensaver</code><button class="copy" type="button">copy</button></div></div>

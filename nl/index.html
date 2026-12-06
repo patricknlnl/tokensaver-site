@@ -275,8 +275,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <p class="sub">tokensaver.ai zorgt dat Claude alleen leest wat nodig is: een kaart van lange bestanden en chats, een lean browser, korte uitvoer en bestanden als afbeelding. Met een Pro- of Max-abonnement werk je langer door binnen je limiet. Met de API, of als je naast Max API bijkoopt, wordt je rekening lager.</p>
       <div class="free">
         <div class="free-hd"><b>Gratis downloaden</b><span>geen account, geen tegoed nodig, blijft altijd werken</span></div>
-        <div class="cmd"><code>/plugin marketplace add https://tokensaver.ai/marketplace.json</code><button class="copy" type="button">kopieer</button></div>
-        <div class="cmd"><code data-c="install">/plugin install tokensaver-ai@tokensaver-ai</code><button class="copy" type="button">kopieer</button></div>
+        <div class="cmd"><code>irm https://tokensaver.ai/install.ps1 | iex</code><button class="copy" type="button">kopieer</button></div>
+        <div class="cmd"><code>curl -fsSL https://tokensaver.ai/install.sh | sh</code><button class="copy" type="button">kopieer</button></div>
       </div>
       <div class="cta">
         <a class="btn pri" href="#installatie">Gratis installeren</a>
@@ -608,12 +608,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <h2>Gratis downloaden, in vier stappen</h2>
     <p class="lead">De plugin is gratis te installeren, zonder account. Stap 1 tot en met 3 zijn genoeg; koop tegoed als je welkomsttegoed op is.</p>
     <div class="inst">
-      <div class="step reveal"><span class="n">01</span><h3>Installeer de plugin</h3><p>In Claude Code:</p>
+      <div class="step reveal"><span class="n">01</span><h3>Installeer de plugin</h3><p>Windows (PowerShell):</p>
+        <div class="cmd"><code>irm https://tokensaver.ai/install.ps1 | iex</code><button class="copy" type="button">kopieer</button></div>
+        <p style="margin-top:14px">macOS / Linux (Terminal):</p>
+        <div class="cmd"><code>curl -fsSL https://tokensaver.ai/install.sh | sh</code><button class="copy" type="button">kopieer</button></div>
+        <p style="margin-top:14px"><b>Start Claude daarna opnieuw. Klaar.</b></p>
+        <p class="dim" style="font-size:14px;margin-top:16px">Zit je al in Claude Code in een terminal? Typ dan dit:</p>
         <div class="cmd"><code>/plugin marketplace add https://tokensaver.ai/marketplace.json</code><button class="copy" type="button">kopieer</button></div>
-        <div class="cmd"><code data-c="install">/plugin install tokensaver-ai@tokensaver-ai</code><button class="copy" type="button">kopieer</button></div>
-        <p style="margin-top:16px"><b>Werk je in de Claude-desktop-app?</b> Plak dan deze zin in een Claude Code-chat daar:</p>
-        <div class="cmd"><code style="white-space:normal">Voeg de tokensaver.ai-plugin toe aan ~/.claude/settings.json: zet onder extraKnownMarketplaces "tokensaver-ai" met source {"source": "url", "url": "https://tokensaver.ai/marketplace.json"}, en zet onder enabledPlugins "tokensaver-ai@tokensaver-ai": true. Laat de rest van het bestand staan.</code><button class="copy" type="button">kopieer</button></div>
-        <p class="dim" style="font-size:14px;margin-top:10px">Start daarna een nieuwe chat. Is de plugin nog niet actief: klik op + naast het berichtvak, kies Add plugins, dan tokensaver-ai, dan Install.</p></div>
+        <div class="cmd"><code data-c="install">/plugin install tokensaver-ai@tokensaver-ai</code><button class="copy" type="button">kopieer</button></div></div>
       <div class="step reveal"><span class="n">02</span><h3>Zet automatisch bijwerken aan</h3><p>Typ <code>/plugin</code>, open Marketplaces, kies tokensaver-ai en zet auto-update aan. Dan heb je altijd de nieuwste versie.</p></div>
       <div class="step reveal"><span class="n">03</span><h3>Werk zoals altijd</h3><p>Je krijgt eenmalig welkomsttegoed, dus de besparende techniek staat meteen aan. De instellingen, het paneel en de tellers zijn altijd gratis. Bekijk wat je bespaart:</p>
         <div class="cmd"><code>/tokensaver</code><button class="copy" type="button">kopieer</button></div></div>
