@@ -235,6 +235,18 @@ summary:focus-visible{outline:2px solid var(--acc2);border-radius:10px}
 .cmd code::before{content:"> ";color:var(--acc)}
 .copy{all:unset;cursor:pointer;font:12px var(--mono);color:var(--muted);border:1px solid var(--line2);border-radius:6px;padding:3px 8px;flex:none}
 .copy:hover,.copy:focus-visible{color:var(--text);border-color:var(--acc)}
+kbd{font:12px var(--mono);border:1px solid var(--line2);border-bottom-width:2px;border-radius:5px;padding:1px 6px;background:#0a0d12;color:var(--text)}
+.inst .wide{grid-column:1/-1}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pick button{all:unset;cursor:pointer;border:1px solid var(--line2);border-radius:9px;padding:8px 12px;font-size:14px;color:var(--text);background:#0a0d12}
+.pick button i{font-style:normal;font:11.5px var(--mono);color:var(--acc);margin-left:8px}
+.pick button:hover,.pick button:focus-visible{border-color:var(--acc)}
+.pick button[aria-selected=true]{border-color:var(--acc);background:rgba(126,226,168,.10)}
+.pane ol{margin:16px 0 0;padding-left:22px;color:var(--muted);font-size:15px;max-width:760px}
+.pane li{margin:0 0 10px;padding-left:4px}
+.pane li::marker{color:var(--acc);font-family:var(--mono)}
+.pane li .cmd{margin-top:8px}
+.pane .last{color:var(--text);font-weight:600}
 
 .inst>*,.steps>*,.codegrid>*,.calc>*,.price-grid>*,.ba>*,.img>*,.feat>*,.tiers>*,.hero .grid>*{min-width:0}
 
@@ -608,15 +620,20 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <h2>Free download, in four steps</h2>
     <p class="lead">The plugin installs for free, no account needed. Steps 1 to 3 are enough; buy credit when your welcome credit runs out.</p>
     <div class="inst">
-      <div class="step reveal"><span class="n">01</span><h3>Install the plugin</h3><p>Windows (PowerShell):</p>
-        <div class="cmd"><code>irm https://tokensaver.ai/install.ps1 | iex</code><button class="copy" type="button">copy</button></div>
-        <p style="margin-top:14px">cmd or Win+R:</p>
-        <div class="cmd"><code>powershell -NoExit -c "irm https://tokensaver.ai/install.ps1 | iex"</code><button class="copy" type="button">copy</button></div>
-        <p style="margin-top:14px">macOS / Linux (Terminal):</p>
-        <div class="cmd"><code>curl -fsSL https://tokensaver.ai/install.sh | sh</code><button class="copy" type="button">copy</button></div>
-        <p style="margin-top:14px"><b>Then restart Claude. That is all.</b></p>
-        <p class="dim" style="font-size:14px;margin-top:16px">Have the <code>claude</code> command in a terminal? Then this one line is enough:</p>
-        <div class="cmd"><code data-c="install">claude plugin install tokensaver-ai --marketplace https://tokensaver.ai/marketplace.json</code><button class="copy" type="button">copy</button></div></div>
+      <div class="step wide reveal"><span class="n">01</span><h3>Install the plugin</h3><p>Pick what fits you. We already chose your system.</p>
+        <div class="pick" role="tablist"><button type="button" role="tab" data-k="win" aria-selected="true">Windows<i>easiest</i></button><button type="button" role="tab" data-k="mac" aria-selected="false">Mac<i>easiest</i></button><button type="button" role="tab" data-k="ps" aria-selected="false">Windows, PowerShell already open<i>easy</i></button><button type="button" role="tab" data-k="lin" aria-selected="false">Linux<i>easy</i></button><button type="button" role="tab" data-k="cc" aria-selected="false">Already using Claude Code in a terminal<i>quick</i></button></div>
+        <div class="pane" role="tabpanel" data-k="win"><ol><li>Press <kbd>Win</kbd> + <kbd>R</kbd>. A small box opens.</li><li>Paste this line and press Enter:
+            <div class="cmd"><code>powershell -NoExit -c "irm https://tokensaver.ai/install.ps1 | iex"</code><button class="copy" type="button">copy</button></div></li><li class="last">Restart Claude. Done.</li></ol></div>
+        <div class="pane" role="tabpanel" data-k="mac" hidden><ol><li>Open Terminal: press <kbd>Cmd</kbd> + <kbd>Space</kbd>, type <b>Terminal</b> and press Enter.</li><li>Paste this line and press Enter:
+            <div class="cmd"><code>curl -fsSL https://tokensaver.ai/install.sh | sh</code><button class="copy" type="button">copy</button></div></li><li class="last">Restart Claude. Done.</li></ol></div>
+        <div class="pane" role="tabpanel" data-k="ps" hidden><ol><li>Paste this line in PowerShell or Terminal and press Enter:
+            <div class="cmd"><code>irm https://tokensaver.ai/install.ps1 | iex</code><button class="copy" type="button">copy</button></div></li><li class="last">Restart Claude. Done.</li></ol></div>
+        <div class="pane" role="tabpanel" data-k="lin" hidden><ol><li>Open a terminal.</li><li>Paste this line and press Enter:
+            <div class="cmd"><code>curl -fsSL https://tokensaver.ai/install.sh | sh</code><button class="copy" type="button">copy</button></div></li><li class="last">Restart Claude. Done.</li></ol></div>
+        <div class="pane" role="tabpanel" data-k="cc" hidden><ol><li>Paste this line in your terminal and press Enter:
+            <div class="cmd"><code data-c="install">claude plugin install tokensaver-ai --marketplace https://tokensaver.ai/marketplace.json</code><button class="copy" type="button">copy</button></div></li><li>Or, inside Claude Code, type these two lines one after the other:
+            <div class="cmd"><code>/plugin marketplace add https://tokensaver.ai/marketplace.json</code><button class="copy" type="button">copy</button></div>
+            <div class="cmd"><code>/plugin install tokensaver-ai@tokensaver-ai</code><button class="copy" type="button">copy</button></div></li><li class="last">Restart Claude. Done.</li></ol></div></div>
       <div class="step reveal"><span class="n">02</span><h3>Turn on automatic updates</h3><p>Type <code>/plugin</code>, open Marketplaces, choose tokensaver-ai and turn on auto-update. You then always get the newest version.</p></div>
       <div class="step reveal"><span class="n">03</span><h3>Work as usual</h3><p>You get a one-time welcome credit, so the token-saving technique is on right away. The settings, the panel and the counters are always free. See what you save:</p>
         <div class="cmd"><code>/tokensaver</code><button class="copy" type="button">copy</button></div></div>
@@ -857,6 +874,19 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   });
 
   // --- reveal on scroll ---
+  // --- install chooser ---
+  (function(){
+    var k = "win", u = navigator.userAgent || "", p = ((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "");
+    if (/Android|iPhone|iPad|iPod/i.test(u)) k = "win";
+    else if (/mac/i.test(p) || /Mac OS X|Macintosh/.test(u)) k = "mac";
+    else if (/linux|x11|cros/i.test(p) || /Linux|X11|CrOS/.test(u)) k = "lin";
+    function show(key){
+      document.querySelectorAll(".pick button").forEach(function(b){ b.setAttribute("aria-selected", b.dataset.k === key ? "true" : "false"); });
+      document.querySelectorAll(".pane").forEach(function(x){ x.hidden = x.dataset.k !== key; });
+    }
+    document.querySelectorAll(".pick button").forEach(function(b){ b.addEventListener("click", function(){ show(b.dataset.k); }); });
+    show(k);
+  })();
   var els = document.querySelectorAll(".reveal");
   if("IntersectionObserver" in window){
     var io = new IntersectionObserver(function(es){

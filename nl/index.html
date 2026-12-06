@@ -235,6 +235,18 @@ summary:focus-visible{outline:2px solid var(--acc2);border-radius:10px}
 .cmd code::before{content:"> ";color:var(--acc)}
 .copy{all:unset;cursor:pointer;font:12px var(--mono);color:var(--muted);border:1px solid var(--line2);border-radius:6px;padding:3px 8px;flex:none}
 .copy:hover,.copy:focus-visible{color:var(--text);border-color:var(--acc)}
+kbd{font:12px var(--mono);border:1px solid var(--line2);border-bottom-width:2px;border-radius:5px;padding:1px 6px;background:#0a0d12;color:var(--text)}
+.inst .wide{grid-column:1/-1}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pick button{all:unset;cursor:pointer;border:1px solid var(--line2);border-radius:9px;padding:8px 12px;font-size:14px;color:var(--text);background:#0a0d12}
+.pick button i{font-style:normal;font:11.5px var(--mono);color:var(--acc);margin-left:8px}
+.pick button:hover,.pick button:focus-visible{border-color:var(--acc)}
+.pick button[aria-selected=true]{border-color:var(--acc);background:rgba(126,226,168,.10)}
+.pane ol{margin:16px 0 0;padding-left:22px;color:var(--muted);font-size:15px;max-width:760px}
+.pane li{margin:0 0 10px;padding-left:4px}
+.pane li::marker{color:var(--acc);font-family:var(--mono)}
+.pane li .cmd{margin-top:8px}
+.pane .last{color:var(--text);font-weight:600}
 
 .inst>*,.steps>*,.codegrid>*,.calc>*,.price-grid>*,.ba>*,.img>*,.feat>*,.tiers>*,.hero .grid>*{min-width:0}
 
@@ -608,15 +620,20 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <h2>Gratis downloaden, in vier stappen</h2>
     <p class="lead">De plugin is gratis te installeren, zonder account. Stap 1 tot en met 3 zijn genoeg; koop tegoed als je welkomsttegoed op is.</p>
     <div class="inst">
-      <div class="step reveal"><span class="n">01</span><h3>Installeer de plugin</h3><p>Windows (PowerShell):</p>
-        <div class="cmd"><code>irm https://tokensaver.ai/install.ps1 | iex</code><button class="copy" type="button">kopieer</button></div>
-        <p style="margin-top:14px">cmd of Win+R:</p>
-        <div class="cmd"><code>powershell -NoExit -c "irm https://tokensaver.ai/install.ps1 | iex"</code><button class="copy" type="button">kopieer</button></div>
-        <p style="margin-top:14px">macOS / Linux (Terminal):</p>
-        <div class="cmd"><code>curl -fsSL https://tokensaver.ai/install.sh | sh</code><button class="copy" type="button">kopieer</button></div>
-        <p style="margin-top:14px"><b>Start Claude daarna opnieuw. Klaar.</b></p>
-        <p class="dim" style="font-size:14px;margin-top:16px">Heb je het commando <code>claude</code> in een terminal? Dan is deze ene regel genoeg:</p>
-        <div class="cmd"><code data-c="install">claude plugin install tokensaver-ai --marketplace https://tokensaver.ai/marketplace.json</code><button class="copy" type="button">kopieer</button></div></div>
+      <div class="step wide reveal"><span class="n">01</span><h3>Installeer de plugin</h3><p>Kies wat bij je past. Je systeem staat al gekozen.</p>
+        <div class="pick" role="tablist"><button type="button" role="tab" data-k="win" aria-selected="true">Windows<i>makkelijkst</i></button><button type="button" role="tab" data-k="mac" aria-selected="false">Mac<i>makkelijkst</i></button><button type="button" role="tab" data-k="ps" aria-selected="false">Windows, PowerShell staat al open<i>makkelijk</i></button><button type="button" role="tab" data-k="lin" aria-selected="false">Linux<i>makkelijk</i></button><button type="button" role="tab" data-k="cc" aria-selected="false">Je gebruikt Claude Code al in een terminal<i>snel</i></button></div>
+        <div class="pane" role="tabpanel" data-k="win"><ol><li>Druk op <kbd>Win</kbd> + <kbd>R</kbd>. Er opent een klein venster.</li><li>Plak deze regel en druk op Enter:
+            <div class="cmd"><code>powershell -NoExit -c "irm https://tokensaver.ai/install.ps1 | iex"</code><button class="copy" type="button">kopieer</button></div></li><li class="last">Start Claude opnieuw. Klaar.</li></ol></div>
+        <div class="pane" role="tabpanel" data-k="mac" hidden><ol><li>Open Terminal: druk op <kbd>Cmd</kbd> + <kbd>Spatie</kbd>, typ <b>Terminal</b> en druk op Enter.</li><li>Plak deze regel en druk op Enter:
+            <div class="cmd"><code>curl -fsSL https://tokensaver.ai/install.sh | sh</code><button class="copy" type="button">kopieer</button></div></li><li class="last">Start Claude opnieuw. Klaar.</li></ol></div>
+        <div class="pane" role="tabpanel" data-k="ps" hidden><ol><li>Plak deze regel in PowerShell of Terminal en druk op Enter:
+            <div class="cmd"><code>irm https://tokensaver.ai/install.ps1 | iex</code><button class="copy" type="button">kopieer</button></div></li><li class="last">Start Claude opnieuw. Klaar.</li></ol></div>
+        <div class="pane" role="tabpanel" data-k="lin" hidden><ol><li>Open een terminal.</li><li>Plak deze regel en druk op Enter:
+            <div class="cmd"><code>curl -fsSL https://tokensaver.ai/install.sh | sh</code><button class="copy" type="button">kopieer</button></div></li><li class="last">Start Claude opnieuw. Klaar.</li></ol></div>
+        <div class="pane" role="tabpanel" data-k="cc" hidden><ol><li>Plak deze regel in je terminal en druk op Enter:
+            <div class="cmd"><code data-c="install">claude plugin install tokensaver-ai --marketplace https://tokensaver.ai/marketplace.json</code><button class="copy" type="button">kopieer</button></div></li><li>Of typ in Claude Code deze twee regels, na elkaar:
+            <div class="cmd"><code>/plugin marketplace add https://tokensaver.ai/marketplace.json</code><button class="copy" type="button">kopieer</button></div>
+            <div class="cmd"><code>/plugin install tokensaver-ai@tokensaver-ai</code><button class="copy" type="button">kopieer</button></div></li><li class="last">Start Claude opnieuw. Klaar.</li></ol></div></div>
       <div class="step reveal"><span class="n">02</span><h3>Zet automatisch bijwerken aan</h3><p>Typ <code>/plugin</code>, open Marketplaces, kies tokensaver-ai en zet auto-update aan. Dan heb je altijd de nieuwste versie.</p></div>
       <div class="step reveal"><span class="n">03</span><h3>Werk zoals altijd</h3><p>Je krijgt eenmalig welkomsttegoed, dus de besparende techniek staat meteen aan. De instellingen, het paneel en de tellers zijn altijd gratis. Bekijk wat je bespaart:</p>
         <div class="cmd"><code>/tokensaver</code><button class="copy" type="button">kopieer</button></div></div>
@@ -858,6 +875,19 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   });
 
   // --- inschuiven ---
+  // --- install chooser ---
+  (function(){
+    var k = "win", u = navigator.userAgent || "", p = ((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "");
+    if (/Android|iPhone|iPad|iPod/i.test(u)) k = "win";
+    else if (/mac/i.test(p) || /Mac OS X|Macintosh/.test(u)) k = "mac";
+    else if (/linux|x11|cros/i.test(p) || /Linux|X11|CrOS/.test(u)) k = "lin";
+    function show(key){
+      document.querySelectorAll(".pick button").forEach(function(b){ b.setAttribute("aria-selected", b.dataset.k === key ? "true" : "false"); });
+      document.querySelectorAll(".pane").forEach(function(x){ x.hidden = x.dataset.k !== key; });
+    }
+    document.querySelectorAll(".pick button").forEach(function(b){ b.addEventListener("click", function(){ show(b.dataset.k); }); });
+    show(k);
+  })();
   var els = document.querySelectorAll(".reveal");
   if("IntersectionObserver" in window){
     var io = new IntersectionObserver(function(es){
