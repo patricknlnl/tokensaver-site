@@ -235,6 +235,26 @@ summary:focus-visible{outline:2px solid var(--acc2);border-radius:10px}
 .cmd code::before{content:"> ";color:var(--acc)}
 .copy{all:unset;cursor:pointer;font:12px var(--mono);color:var(--muted);border:1px solid var(--line2);border-radius:6px;padding:3px 8px;flex:none}
 .copy:hover,.copy:focus-visible{color:var(--text);border-color:var(--acc)}
+.bench .pick{margin:0 0 22px}
+.bm{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.bm .card{padding:20px}
+.bm h3{font-size:15px;color:var(--muted);font-weight:600;margin:0 0 4px}
+.bm .big{font:700 30px var(--sans);letter-spacing:-.02em;color:var(--acc);margin:0 0 14px}
+.bm .big small{font-size:14px;font-weight:600;color:var(--muted);margin-left:6px}
+.bm .row{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;font-size:12.5px;color:var(--muted);margin-top:8px}
+.bm .bar{grid-column:1/-1;height:10px;border-radius:5px;background:var(--line)}
+.bm .bar i{display:block;height:100%;border-radius:5px;background:var(--dim)}
+.bm .row.m .bar i{background:linear-gradient(90deg,var(--acc),var(--acc2))}
+.bm .row b{color:var(--text);font:600 12.5px var(--mono)}
+.spread{margin-top:16px}
+.spread .hd{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 18px;align-items:baseline}
+.spread .hd span{font:12.5px var(--mono);color:var(--acc)}
+.spread svg{display:block;width:100%;height:auto;margin-top:14px}
+.bench .why{color:var(--muted);font-size:15px;max-width:760px;margin:18px 0 0}
+.bench .note{font-size:12.5px;margin:10px 0 0}
+.bench .note a{color:var(--acc)}
+@media (max-width:900px){.bm{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.bm{grid-template-columns:1fr}}
 kbd{font:12px var(--mono);border:1px solid var(--line2);border-bottom-width:2px;border-radius:5px;padding:1px 6px;background:#0a0d12;color:var(--text)}
 .inst .wide{grid-column:1/-1}
 .pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
@@ -266,6 +286,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <a class="logo" href="#top" aria-label="tokensaver.ai"><span class="p">&gt;_</span>tokensaver.ai</a>
     <nav aria-label="Main menu">
       <a href="#hoe">How it works</a>
+      <a href="#test">Test</a>
       <a href="#functies">Features</a>
       <a href="#rekenhulp">Calculator</a>
       <a href="#prijzen">Pricing</a>
@@ -430,6 +451,23 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <p class="dim" style="font-size:12.5px;margin:14px 0 0">Schematic, for illustration; the proportions are not a measurement.</p>
   </div>
 </section>
+
+<!-- BENCHMARK -->
+<section id="test" class="bench">
+  <div class="wrap">
+    <p class="eyebrow">measured</p>
+    <h2>SWE mini: same score, lower cost</h2>
+    <p class="lead">We ran Claude Code on SWE mini: 50 real bugs from django and sphinx. Every bug twice, the same model and the same tools: once with tokensaver.ai, once without. Result: the same number of bugs solved (36 of 49), for 20% less money. One run per side, no repeats.</p>
+    <div class="pick" role="tablist" id="benchPick" hidden></div>
+    <div class="bm" id="benchCards"></div>
+    <div class="card spread reveal"><div class="hd"><h3>Cost, added up over 50 bugs</h3><span id="benchMed"></span></div>
+      <p class="muted" style="margin:4px 0 0;font-size:14px">Green: with tokensaver.ai. Grey: without. The gap keeps growing, bug after bug. 1 run per side (with and without), 50 bugs, no repeats.</p>
+      <div id="benchSpread"></div></div>
+    <p class="why">Where it comes from: every request resends the start of the chat. With the plugin that start is about 9,000 tokens smaller. The answers the model writes cost the same.</p>
+    <p class="dim note"><span id="benchNote"></span> <a id="benchRaw" href="#">Raw data per bug (JSON)</a></p>
+  </div>
+</section>
+<script>var BENCH=[{"name":"Haiku 5.5","version":"0.59.8","date":"2026-12-06","usd":[0.367,0.459],"tok":[11401296,16518672],"ok":[36,36,49],"start":[20351.0,29160.5],"sec":[25.5,25.0],"data":"/bench/haiku-5-5.json","bugs":[["django__django-11790",0.004629,0.004457],["django__django-11815",0.003378,0.006332],["django__django-11848",0.004896,0.004713],["django__django-11880",0.003036,0.003665],["django__django-11885",0.008984,0.014713],["django__django-11951",0.002991,0.003972],["django__django-11964",0.004917,0.009348],["django__django-11999",0.004222,0.004451],["django__django-12039",0.006868,0.007753],["django__django-12050",0.002713,0.004152],["django__django-12143",0.003072,0.003423],["django__django-12155",0.002882,0.004163],["django__django-12193",0.004181,0.005544],["django__django-12209",0.00806,0.007091],["django__django-12262",0.00391,0.007975],["django__django-12273",0.006847,0.013155],["django__django-12276",0.003411,0.004493],["django__django-12304",0.003537,0.006825],["django__django-12308",0.004666,0.008147],["django__django-12325",0.007402,0.007379],["django__django-12406",0.007428,0.008671],["django__django-12708",0.003245,0.004785],["django__django-12713",0.00342,0.005751],["django__django-12774",0.00528,0.004913],["django__django-9296",0.00281,0.00361],["sphinx-doc__sphinx-10323",0.007757,0.007833],["sphinx-doc__sphinx-10435",0.004981,0.007386],["sphinx-doc__sphinx-10466",0.00446,0.004598],["sphinx-doc__sphinx-10673",0.028717,0.026841],["sphinx-doc__sphinx-11510",0.017517,0.017545],["sphinx-doc__sphinx-7590",0.012638,0.017559],["sphinx-doc__sphinx-7748",0.014111,0.017066],["sphinx-doc__sphinx-7757",0.006994,0.008152],["sphinx-doc__sphinx-7985",0.007171,0.013625],["sphinx-doc__sphinx-8035",0.009474,0.009329],["sphinx-doc__sphinx-8056",0.008135,0.010647],["sphinx-doc__sphinx-8265",0.008263,0.012564],["sphinx-doc__sphinx-8269",0.003154,0.004254],["sphinx-doc__sphinx-8475",0.003104,0.004861],["sphinx-doc__sphinx-8548",0.012984,0.015247],["sphinx-doc__sphinx-8551",0.014786,0.012381],["sphinx-doc__sphinx-8638",0.016608,0.026054],["sphinx-doc__sphinx-8721",0.004443,0.005895],["sphinx-doc__sphinx-9229",0.025223,0.030729],["sphinx-doc__sphinx-9230",0.004197,0.005465],["sphinx-doc__sphinx-9281",0.004709,0.005567],["sphinx-doc__sphinx-9320",0.004202,0.006113],["sphinx-doc__sphinx-9367",0.003897,0.004704],["sphinx-doc__sphinx-9461",0.01944,0.021378],["sphinx-doc__sphinx-9698",0.002843,0.004199]]}],BT={"eyebrow": "measured", "h2": "SWE mini: same score, lower cost", "lead": "We ran Claude Code on SWE mini: 50 real bugs from django and sphinx. Every bug twice, the same model and the same tools: once with tokensaver.ai, once without. Result: the same number of bugs solved (36 of 49), for 20% less money. One run per side, no repeats.", "with_": "With tokensaver.ai", "without": "Without", "m_usd": "Cost", "m_tok": "Tokens processed", "m_ok": "Bugs solved", "m_start": "Start of every chat", "cheaper": "cheaper", "fewer": "fewer", "same": "same score", "smaller": "smaller", "spread": "Cost, added up over 50 bugs", "spread_sub": "Green: with tokensaver.ai. Grey: without. The gap keeps growing, bug after bug. 1 run per side (with and without), 50 bugs, no repeats.", "cheaper_at": "cheaper at {n} of {t} bugs", "median": "median {p}%", "why": "Where it comes from: every request resends the start of the chat. With the plugin that start is about 9,000 tokens smaller. The answers the model writes cost the same.", "note": "Checked locally with the SWE-bench tests (Windows); not an official SWE-bench score. {m}, 1 run per side, list prices.", "raw": "Raw data per bug (JSON)", "of": "of", "mln": "M", "k": "k"};</script>
 
 <!-- FILE AS IMAGE -->
 <section id="beeld">
@@ -886,6 +924,56 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     }
     document.querySelectorAll(".pick button").forEach(function(b){ b.addEventListener("click", function(){ show(b.dataset.k); }); });
     show(k);
+  })();
+  // --- benchmark charts ---
+  (function(){
+    if (!window.BENCH || !document.getElementById("benchCards")) return;
+    var NL = document.documentElement.lang === "nl";
+    function nf(x, dec){ return x.toLocaleString(NL ? "nl-NL" : "en-US", {minimumFractionDigits:dec, maximumFractionDigits:dec}); }
+    function pct(a, b){ return Math.round(100 * (1 - a / b)); }
+    function med(a){ var s = a.slice().sort(function(x,y){return x-y;}), n = s.length; return n % 2 ? s[(n-1)/2] : (s[n/2-1] + s[n/2]) / 2; }
+    function card(title, big, sub, a, b, fa, fb, max){
+      max = max || Math.max(a, b);
+      return '<div class="card reveal in"><h3>' + title + '</h3><p class="big">' + big + '<small>' + sub + '</small></p>' +
+        '<div class="row m"><span>' + BT.with_ + '</span><b>' + fa + '</b><div class="bar"><i style="width:' + (100*a/max).toFixed(1) + '%"></i></div></div>' +
+        '<div class="row"><span>' + BT.without + '</span><b>' + fb + '</b><div class="bar"><i style="width:' + (100*b/max).toFixed(1) + '%"></i></div></div></div>';
+    }
+    function spread(bugs){
+      var W = 1000, H = 280, L = 56, R = 110, T = 14, B = 26, n = bugs.length, cm = [0], cz = [0];
+      bugs.forEach(function(x){ cm.push(cm[cm.length-1] + x[1]); cz.push(cz[cz.length-1] + x[2]); });
+      var top = Math.ceil(cz[n] * 10) / 10, X = function(i){ return L + i / n * (W - L - R); }, Y = function(v){ return T + (1 - v / top) * (H - T - B); };
+      var mono = 'font-family="ui-monospace,Consolas,monospace"', s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + BT.spread + '">';
+      for (var g = 0; g <= top + 1e-9; g += 0.1) s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(g) + '" y2="' + Y(g) + '" stroke="#252d3a"/><text x="' + (L - 8) + '" y="' + (Y(g) + 4) + '" fill="#8b96a8" font-size="12" text-anchor="end" ' + mono + '>$' + nf(g, 1) + '</text>';
+      [0, 10, 20, 30, 40, 50].forEach(function(i){ if (i <= n) s += '<text x="' + X(i) + '" y="' + (H - 6) + '" fill="#5f6a7c" font-size="12" text-anchor="middle" ' + mono + '>' + i + '</text>'; });
+      function path(c){ return c.map(function(v, i){ return (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(v).toFixed(1); }).join(''); }
+      var poly = cz.map(function(v, i){ return X(i).toFixed(1) + ',' + Y(v).toFixed(1); }).concat(cm.map(function(v, i){ return X(i).toFixed(1) + ',' + Y(v).toFixed(1); }).reverse()).join(' ');
+      s += '<polygon points="' + poly + '" fill="rgba(126,226,168,.10)"/>';
+      s += '<path d="' + path(cz) + '" fill="none" stroke="#8b96a8" stroke-width="2.5"/><path d="' + path(cm) + '" fill="none" stroke="#7ee2a8" stroke-width="3"/>';
+      s += '<text x="' + (X(n) + 8) + '" y="' + (Y(cz[n]) + 4) + '" fill="#8b96a8" font-size="13" ' + mono + '>' + BT.without + ' $' + nf(cz[n], 2) + '</text>';
+      s += '<text x="' + (X(n) + 8) + '" y="' + (Y(cm[n]) + 4) + '" fill="#7ee2a8" font-size="13" ' + mono + '>$' + nf(cm[n], 2) + '</text></svg>';
+      return s;
+    }
+    function show(i){
+      var b = BENCH[i];
+      document.getElementById("benchCards").innerHTML =
+        card(BT.m_usd, pct(b.usd[0], b.usd[1]) + "%", BT.cheaper, b.usd[0], b.usd[1], "$" + nf(b.usd[0], 3), "$" + nf(b.usd[1], 3)) +
+        card(BT.m_tok, pct(b.tok[0], b.tok[1]) + "%", BT.fewer, b.tok[0], b.tok[1], nf(b.tok[0] / 1e6, 1) + BT.mln, nf(b.tok[1] / 1e6, 1) + BT.mln) +
+        card(BT.m_ok, b.ok[0] + " " + BT.of + " " + b.ok[2], BT.same, b.ok[0], b.ok[1], b.ok[0] + " / " + b.ok[2], b.ok[1] + " / " + b.ok[2], b.ok[2]) +
+        card(BT.m_start, pct(b.start[0], b.start[1]) + "%", BT.smaller, b.start[0], b.start[1], nf(b.start[0] / 1e3, 1) + BT.k, nf(b.start[1] / 1e3, 1) + BT.k);
+      document.getElementById("benchSpread").innerHTML = spread(b.bugs);
+      var n = b.bugs.filter(function(x){ return x[1] < x[2]; }).length;
+      document.getElementById("benchMed").textContent = BT.cheaper_at.replace("{n}", n).replace("{t}", b.bugs.length);
+      document.getElementById("benchNote").textContent = BT.note.replace("{m}", b.name + " (tokensaver.ai " + b.version + ")");
+      document.getElementById("benchRaw").href = b.data;
+      document.querySelectorAll("#benchPick button").forEach(function(x, k){ x.setAttribute("aria-selected", k === i ? "true" : "false"); });
+    }
+    if (BENCH.length > 1) {
+      var p = document.getElementById("benchPick");
+      p.innerHTML = BENCH.map(function(b, k){ return '<button type="button" role="tab" aria-selected="false">' + b.name + '</button>'; }).join("");
+      p.hidden = false;
+      p.querySelectorAll("button").forEach(function(x, k){ x.addEventListener("click", function(){ show(k); }); });
+    }
+    show(0);
   })();
   var els = document.querySelectorAll(".reveal");
   if("IntersectionObserver" in window){
