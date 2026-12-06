@@ -26,7 +26,7 @@ window.INSTELLINGEN = {
   besparingPct: 13,
   afdrachtPct: 5,
   beeldFactor: 5.2,
-  meting: { bedrag: 178, dagen: 5 },
+  meting: { bedrag: 82, dagen: 5 },
   staffel: [
     { vanaf: 50,   bonus: 10 },
     { vanaf: 200,  bonus: 20 },

@@ -7,7 +7,7 @@ window.INSTELLINGEN = {
   besparingPct: 13,      // standaard besparing in de rekenhulp en in de teksten (%)
   afdrachtPct: 5,        // deel van de gemeten besparing dat van het tegoed af gaat (%)
   beeldFactor: 5.2,      // "bestand als afbeelding": zoveel keer minder tokens op Fable
-  meting: { bedrag: 178, dagen: 5 },   // eigen meting: ~$ bespaard in ~dagen
+  meting: { bedrag: 82, dagen: 5 },   // eigen meting: ~$ bespaard in ~dagen
   staffel: [             // vanaf dit bedrag ($) krijg je zoveel % tegoed extra
     { vanaf: 50,   bonus: 10 },
     { vanaf: 200,  bonus: 20 },
