@@ -75,7 +75,17 @@ h3{font-size:19px;margin-bottom:6px}
 .cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:30px}
 .stats{display:flex;gap:28px;flex-wrap:wrap}
 .stat b{display:block;font-family:var(--mono);font-size:26px;color:var(--text)}
-.stat span{font-size:13px;color:var(--muted)}
+.stat>span{font-size:13px;color:var(--muted)}
+.free{border:1px solid rgba(126,226,168,.45);background:rgba(126,226,168,.06);border-radius:12px;padding:14px 16px;margin:0 0 22px;max-width:560px}
+.free-hd{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.free-hd b{color:var(--acc);font-size:16px}
+.free-hd span{color:var(--muted);font-size:13.5px}
+.free .cmd{margin-top:10px}
+.modes{display:inline-flex;flex-wrap:wrap;gap:4px;padding:5px;background:var(--panel);border:1px solid var(--line);border-radius:10px;margin:0 0 18px}
+.modes button{all:unset;cursor:pointer;font:13.5px var(--mono);color:var(--muted);padding:7px 12px;border-radius:7px}
+.modes button[aria-pressed="true"]{background:var(--panel2);color:var(--text);box-shadow:inset 0 -2px 0 var(--acc)}
+.modes button:focus-visible{outline:2px solid var(--acc2)}
+[hidden]{display:none!important}
 .note{font-size:12.5px;color:var(--dim);margin-top:12px}
 .note::before{content:"* ";color:var(--warn)}
 @media (max-width:920px){.hero .grid{grid-template-columns:1fr}}
@@ -173,7 +183,7 @@ input[type=range]:focus-visible{box-shadow:0 0 0 3px rgba(92,200,255,.4)}
 .chips button:hover,.chips button:focus-visible{border-color:var(--acc);color:var(--text)}
 .res{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .res .r{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:16px}
-.res .r span{font-size:13px;color:var(--muted);display:block}
+.res .r>span{font-size:13px;color:var(--muted);display:block}
 .res .r b{font:700 26px var(--mono);display:block;margin-top:4px;word-break:break-all}
 .res .r small{font:12px var(--mono);color:var(--dim)}
 .res .r.net{grid-column:1/-1;border-color:rgba(126,226,168,.4);background:rgba(126,226,168,.06)}
@@ -244,7 +254,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <a href="#prijzen">Prijzen</a>
       <a href="#faq">FAQ</a>
     </nav>
-    <a class="btn pri" href="#installatie">Installeren</a>
+    <a class="btn pri" href="#installatie">Gratis installeren</a>
   </div>
 </header>
 
@@ -254,12 +264,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <section class="hero">
   <div class="wrap grid">
     <div>
-      <p class="eyebrow">voor Max-gebruikers die API bijkopen</p>
-      <h1>Je Max is op.<br><span class="g">Je API-rekening hoeft niet mee te groeien.</span></h1>
-      <p class="sub">Voor grootverbruikers van Claude Code die naast hun Max-abonnement elke maand API bijkopen. tokensaver.ai zorgt dat Claude alleen leest wat nodig is: een kaart van lange bestanden en chats, een lean browser, korte uitvoer en bestanden als afbeelding. Minder tokens, dus minder bijkoop.</p>
+      <p class="eyebrow">voor iedereen die Claude Code gebruikt</p>
+      <h1>Claude leest minder.<br><span class="g">Jij houdt meer over.</span></h1>
+      <p class="sub">tokensaver.ai zorgt dat Claude alleen leest wat nodig is: een kaart van lange bestanden en chats, een lean browser, korte uitvoer en bestanden als afbeelding. Met een Pro- of Max-abonnement werk je langer door binnen je limiet. Met de API, of als je naast Max API bijkoopt, wordt je rekening lager.</p>
+      <div class="free">
+        <div class="free-hd"><b>Gratis downloaden</b><span>geen account, geen tegoed nodig, blijft altijd werken</span></div>
+        <div class="cmd"><code data-c="install">/plugin install tokensaver-ai</code><button class="copy" type="button">kopieer</button></div>
+      </div>
       <div class="cta">
         <a class="btn pri" href="#installatie">Gratis installeren</a>
-        <a class="btn sec" href="#rekenhulp">Reken je API-besparing uit</a>
+        <a class="btn sec" href="#rekenhulp">Reken uit wat je bespaart</a>
       </div>
       <div class="stats">
         <div class="stat"><b class="acc">~$<span data-c="bedrag">178</span></b><span>API-waarde bespaard*</span></div>
@@ -465,17 +479,27 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <section id="rekenhulp">
   <div class="wrap">
     <p class="eyebrow">rekenhulp</p>
-    <h2>Wat bespaar je op je API-bijkoop?</h2>
-    <p class="lead">Vul je Max-abonnement en je API-bijkoop per maand apart in. Het abonnement blijft gelijk; de rekenhulp laat zien wat je op de bijkoop bespaart. Het besparingspercentage staat op ~<span data-c="pct">13</span>%, de uitkomst van één eigen meting; pas het aan naar wat je verwacht.</p>
+    <h2>Wat levert het jou op?</h2>
+    <p class="lead">Kies hoe je Claude Code betaalt. Met een abonnement bespaar je ruimte binnen je limiet, met de API bespaar je dollars. Het besparingspercentage staat op ~<span data-c="pct">13</span>%, de uitkomst van één eigen meting; pas het aan naar wat je verwacht.</p>
+    <div class="modes" role="group" aria-label="Hoe betaal je Claude Code?">
+      <button type="button" data-mode="combo" aria-pressed="true">Abonnement + API-bijkoop</button>
+      <button type="button" data-mode="sub" aria-pressed="false">Abonnement</button>
+      <button type="button" data-mode="api" aria-pressed="false">API</button>
+    </div>
     <div class="calc">
       <div class="card reveal">
-        <div class="field">
-          <label for="maxsub">Max-abonnement per maand</label>
+        <div class="field" data-show="combo sub">
+          <label for="maxsub"><span id="maxsubLbl">Max-abonnement per maand</span></label>
           <div class="inp"><span>$</span><input id="maxsub" type="text" inputmode="decimal" value="" placeholder="jouw bedrag" autocomplete="off"></div>
-          <p class="dim" style="font-size:12.5px;margin:8px 0 0">Vast bedrag; telt mee in je maandtotaal, niet in de besparing.</p>
+          <div class="chips" id="subChips">
+            <button type="button" data-v="20">Pro $20</button>
+            <button type="button" data-v="100">Max $100</button>
+            <button type="button" data-v="200">Max $200</button>
+          </div>
+          <p class="dim" id="maxsubHelp" style="font-size:12.5px;margin:8px 0 0">Vast bedrag; telt mee in je maandtotaal, niet in de besparing.</p>
         </div>
-        <div class="field">
-          <label for="spend">API-bijkoop per maand</label>
+        <div class="field" data-show="combo api">
+          <label for="spend"><span id="spendLbl">API-bijkoop per maand</span></label>
           <div class="inp"><span>$</span><input id="spend" type="text" inputmode="decimal" value="1000" aria-describedby="spendHelp" autocomplete="off"></div>
           <div class="chips" id="spendChips">
             <button type="button" data-v="200">$200</button>
@@ -495,17 +519,19 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       </div>
       <div class="card reveal" aria-live="polite">
         <div class="res">
-          <div class="r"><span>Besparing op API-bijkoop</span><b id="rSave">$130</b><small id="rSaveY">$1.560 per jaar</small></div>
-          <div class="r"><span>Je betaalt tokensaver.ai</span><b id="rFee" class="warn">$6,50</b><small>5% van de besparing</small></div>
-          <div class="r net"><span>Netto over per maand</span><b id="rNet">$123,50</b><small id="rNetY">$1.482 per jaar</small></div>
-          <div class="r"><span>API-bijkoop nu → met tokensaver.ai</span><b id="rApi" style="font-size:20px">$1.000 → $876,50</b><small>incl. <span data-c="fee">5</span>% aan tokensaver.ai</small></div>
-          <div class="r"><span>Maandtotaal (Max + API)</span><b id="rTot" style="font-size:20px">—</b><small id="rTotSub">vul je Max-abonnement in</small></div>
+          <div class="r"><span id="rSaveLbl">Besparing op API-bijkoop</span><b id="rSave">$130</b><small id="rSaveY">$1.560 per jaar</small></div>
+          <div class="r"><span>Je betaalt tokensaver.ai</span><b id="rFee" class="warn">$6,50</b><small id="rFeeSub">5% van de besparing</small></div>
+          <div class="r net"><span id="rNetLbl">Netto over per maand</span><b id="rNet">$123,50</b><small id="rNetY">$1.482 per jaar</small></div>
+          <div class="r" data-show="combo api"><span id="rApiLbl">API-bijkoop nu → met tokensaver.ai</span><b id="rApi" style="font-size:20px">$1.000 → $876,50</b><small>incl. <span data-c="fee">5</span>% aan tokensaver.ai</small></div>
+          <div class="r" data-show="combo"><span>Maandtotaal (Max + API)</span><b id="rTot" style="font-size:20px">—</b><small id="rTotSub">vul je Max-abonnement in</small></div>
+          <div class="r" data-show="sub"><span>Meer werk binnen je limiet</span><b id="rRoom" style="font-size:20px">~15%</b><small id="rRoomSub">bij 13% minder tokens</small></div>
         </div>
         <div class="split">
           <div class="sb" aria-hidden="true"><i id="sbMax" style="background:#3b4a66"></i><i id="sbRest" style="background:#2b3443"></i><i id="sbNet" style="background:var(--acc)"></i><i id="sbFee" style="background:var(--warn)"></i></div>
-          <div class="leg"><span><i style="background:#3b4a66"></i>Max-abonnement</span><span><i style="background:#2b3443"></i>blijft API-bijkoop</span><span><i style="background:var(--acc)"></i>netto voor jou</span><span><i style="background:var(--warn)"></i>tokensaver.ai</span></div>
+          <div class="leg"><span data-show="combo sub"><i style="background:#3b4a66"></i><span id="legMax">Max-abonnement</span></span><span data-show="combo api"><i style="background:#2b3443"></i><span id="legRest">blijft API-bijkoop</span></span><span><i style="background:var(--acc)"></i>netto voor jou</span><span><i style="background:var(--warn)"></i>tokensaver.ai</span></div>
         </div>
-        <p class="dim" style="font-size:12.5px;margin:16px 0 0">Je houdt altijd <span data-c="keep">95</span>% van wat er gemeten bespaard wordt. Alleen gemeten eigen besparing telt; schattingen en een goedkoper model dat je zelf kiest tellen niet mee.</p>
+        <p class="dim" id="calcFoot" style="font-size:12.5px;margin:16px 0 0">Je houdt altijd <span data-c="keep">95</span>% van wat er gemeten bespaard wordt. Alleen gemeten eigen besparing telt; schattingen en een goedkoper model dat je zelf kiest tellen niet mee.</p>
+        <p class="dim" data-show="sub" style="font-size:12.5px;margin:8px 0 0">Bij een abonnement is de besparing de waarde van het bespaarde deel van je limiet: abonnementsprijs × het gemeten percentage van je weeklimiet. Dat telt pas als de plugin dat percentage heeft kunnen meten. Je betaalt geen dollars minder aan Anthropic; je komt verder met dezelfde limiet.</p>
       </div>
     </div>
   </div>
@@ -515,8 +541,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <section id="prijzen">
   <div class="wrap">
     <p class="eyebrow">prijzen</p>
-    <h2>Vooraf tegoed, gemaakt voor grootverbruik</h2>
-    <p class="lead">Geen tweede abonnement naast je Max: je koopt tegoed in, zonder maximum. Hoe meer je inkoopt, hoe meer je erbij krijgt, tot <span data-c="maxbonus">+40</span>%. Je betaalt alleen <span data-c="fee">5</span>% van wat je gemeten bespaart.</p>
+    <h2>Gratis beginnen. Tegoed alleen voor de extra's.</h2>
+    <p class="lead">De gratis versie kost niets en blijft altijd werken. Voor de betaalde functies koop je vooraf tegoed in, zonder abonnement en zonder maximum. Je betaalt alleen <span data-c="fee">5</span>% van wat je gemeten bespaart. Met alleen een abonnement is dat heel weinig: bij Max $200 en <span data-c="pct">13</span>% ongeveer <span data-c="vbAbo">$1,30</span> per maand. Grootverbruikers die API bijkopen krijgen bij inkoop het meest erbij, tot <span data-c="maxbonus">+40</span>%.</p>
     <div class="tiers" id="tiers"><!-- wordt gevuld vanuit INSTELLINGEN.staffel --></div>
     <div class="price-grid">
       <div class="card reveal">
@@ -528,13 +554,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         <div class="res">
           <div class="r"><span>Bonus</span><b id="bBonus" class="acc">+20%</b><small id="bBonusAmt">+$50</small></div>
           <div class="r"><span>Je krijgt aan tegoed</span><b id="bCredit">$300</b><small id="bNext">&nbsp;</small></div>
-          <div class="r net"><span>Zo lang dek je de <span data-c="fee">5</span>% over je API-besparing</span><b id="bMonths">46 maanden</b><small id="bMonthsSub">bij $6,50 per maand aan tokensaver.ai</small></div>
+          <div class="r net"><span>Zo lang dek je de <span data-c="fee">5</span>% afdracht</span><b id="bMonths">46 maanden</b><small id="bMonthsSub">bij $6,50 per maand aan tokensaver.ai</small></div>
         </div>
       </div>
       <div class="card reveal">
         <h3>Zo werkt het tegoed</h3>
         <ul class="rules" style="margin-top:12px">
           <li><b>5% van elke gemeten eigen besparing</b> gaat van je tegoed af. Je houdt <span data-c="keep">95</span>%.</li>
+          <li><b>API:</b> 5% van de bespaarde dollars. <b>Abonnement:</b> 5% van de waarde van het bespaarde deel van je limiet (prijs × gemeten % van je weeklimiet).</li>
           <li><b>Schattingen tellen niet mee</b>, en ook een goedkoper model dat je zelf kiest niet.</li>
           <li><b>Geen maximum.</b> Koop in wat je wilt; de staffel loopt tot <span data-c="maxbonus">+40</span>%.</li>
           <li><b>Tegoed op?</b> De plugin valt vanzelf terug op de gratis versie. Niets gaat stuk.</li>
@@ -551,7 +578,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <p class="eyebrow">faq</p>
     <h2>Vragen</h2>
     <div class="faq">
-      <details><summary>Voor wie is tokensaver.ai?</summary><p>Vooral voor grootverbruikers die naast hun Max-abonnement API bijkopen, en voor andere zware gebruikers en API-gebruikers van Claude Code: wie veel tokens verbruikt, merkt het meest van een kleinere context.</p></details>
+      <details><summary>Voor wie is tokensaver.ai?</summary><p>Voor iedereen die Claude Code gebruikt, en de gratis versie werkt voor iedereen. Met een Pro- of Max-abonnement kom je verder binnen je limiet. Met de API, of als je naast Max API bijkoopt, betaal je minder. Wie veel tokens verbruikt, merkt het meest. Voor teams is er nog geen aparte regeling.</p></details>
+      <details><summary>Ik heb alleen een abonnement. Wat kost het dan?</summary><p>Heel weinig. De afdracht is <span data-c="fee">5</span>% van de waarde van het bespaarde deel van je limiet: abonnementsprijs × het gemeten bespaarde percentage van je weeklimiet. Bij Max $200 en <span data-c="pct">13</span>% is dat $<span data-c="vbAboWaarde">26</span> aan waarde, en <span data-c="vbAbo">$1,30</span> per maand van je tegoed. Het telt pas mee zodra de plugin dat percentage heeft kunnen meten.</p></details>
       <details><summary>Waar komt die ~<span data-c="pct">13</span>% vandaan?</summary><p>Uit één eigen meting: ongeveer $<span data-c="bedrag">178</span> aan API-waarde bespaard in ongeveer <span data-c="dagen">5</span> dagen, rond <span data-c="pct">13</span>%. Het is geen gemiddelde over veel gebruikers. Jouw besparing hangt af van hoe je werkt; daarom kun je het percentage in de rekenhulp aanpassen.</p></details>
       <details><summary>Wat kost het precies?</summary><p>Van elke gemeten eigen besparing gaat <span data-c="fee">5</span>% van je vooraf ingekochte tegoed af. Bespaar je niets, dan betaal je niets. Je houdt dus altijd <span data-c="keep">95</span>% van wat er gemeten bespaard wordt.</p></details>
       <details><summary>Wat telt als besparing?</summary><p>Alleen gemeten eigen besparing. Schattingen tellen niet mee, en een goedkoper model dat je zelf kiest ook niet.</p></details>
@@ -567,14 +595,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <section id="installatie">
   <div class="wrap">
     <p class="eyebrow">installatie</p>
-    <h2>In drie stappen</h2>
-    <p class="lead">Begin gratis. Tegoed kun je later toevoegen.</p>
+    <h2>Gratis downloaden, in drie stappen</h2>
+    <p class="lead">De plugin is gratis te installeren, zonder account. Stap 1 en 2 zijn genoeg; tegoed kun je later toevoegen als je de betaalde functies wilt.</p>
     <div class="inst">
       <div class="step reveal"><span class="n">01</span><h3>Installeer de plugin</h3><p>In Claude Code:</p>
         <div class="cmd"><code data-c="install">/plugin install tokensaver-ai</code><button class="copy" type="button">kopieer</button></div></div>
       <div class="step reveal"><span class="n">02</span><h3>Werk zoals altijd</h3><p>Kaart, korte uitvoer, korte start en de tellers staan meteen aan. Bekijk wat je bespaart:</p>
         <div class="cmd"><code>/tokensaver</code><button class="copy" type="button">kopieer</button></div></div>
-      <div class="step reveal"><span class="n">03</span><h3>Activeer tegoed</h3><p>Voor de betaalde functies:</p>
+      <div class="step reveal"><span class="n">03</span><h3>Activeer tegoed <span class="dim" style="font-weight:400;font-size:14px">(optioneel)</span></h3><p>Voor de betaalde functies:</p>
         <div class="cmd"><code>/tokensaver tegoed &lt;code&gt;</code><button class="copy" type="button">kopieer</button></div></div>
     </div>
   </div>
@@ -644,6 +672,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       bedrag: C.meting.bedrag, dagen: C.meting.dagen, maxbonus: "+" + top,
       install: C.installCommando,
       staffeltekst: st.map(function(t){ return "vanaf " + money(t.vanaf) + " +" + t.bonus + "%"; }).join(", ").replace(/, ([^,]*)$/, " en $1"),
+      vbAboWaarde: (200 * C.besparingPct / 100).toLocaleString("nl-NL",{maximumFractionDigits:2}),
+      vbAbo: money(200 * C.besparingPct / 100 * C.afdrachtPct / 100),
       vbBetaal: money(C.voorbeeldBetaling),
       vbTegoed: money(C.voorbeeldBetaling * (1 + bonusOf(C.voorbeeldBetaling)/100))
     };
@@ -690,12 +720,38 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
   // --- rekenhulp ---
   var FEE = INSTELLINGEN.afdrachtPct / 100;
-  var state = { fee: 0 };
+  var state = { fee: 0, mode: "combo" };
+  var TXT = {
+    combo: { sub: "Max-abonnement per maand", subHelp: "Vast bedrag; telt mee in je maandtotaal, niet in de besparing.",
+             spend: "API-bijkoop per maand", spendHelp: "Wat je naast je Max-abonnement per maand aan API bijkoopt.",
+             save: "Besparing op API-bijkoop", net: "Netto over per maand", api: "API-bijkoop nu → met tokensaver.ai", legMax: "Max-abonnement", legRest: "blijft API-bijkoop" },
+    sub:   { sub: "Abonnement per maand (Pro of Max)", subHelp: "De prijs van je plan. Je limiet blijft gelijk; je doet er meer mee.",
+             save: "Waarde van bespaarde limiet", net: "Netto waarde per maand", legMax: "rest van je abonnement" },
+    api:   { spend: "API-uitgaven per maand", spendHelp: "Wat je per maand aan de API van Anthropic uitgeeft.",
+             save: "Besparing op API", net: "Netto over per maand", api: "API-rekening nu → met tokensaver.ai", legRest: "blijft API-rekening" }
+  };
+  function setMode(m){
+    state.mode = m;
+    document.querySelectorAll("[data-mode]").forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-mode") === m ? "true" : "false"); });
+    document.querySelectorAll("#rekenhulp [data-show]").forEach(function(el){ el.hidden = el.getAttribute("data-show").split(" ").indexOf(m) < 0; });
+    var t = TXT[m];
+    if(t.sub){ $("maxsubLbl").textContent = t.sub; $("maxsubHelp").textContent = t.subHelp; }
+    if(t.spend){ $("spendLbl").textContent = t.spend; $("spendHelp").textContent = t.spendHelp; }
+    if(t.api) $("rApiLbl").textContent = t.api;
+    if(t.legMax) $("legMax").textContent = t.legMax;
+    if(t.legRest) $("legRest").textContent = t.legRest;
+    $("rSaveLbl").textContent = t.save;
+    $("rNetLbl").textContent = t.net;
+    if(m === "sub" && !parseAmount($("maxsub").value)) $("maxsub").value = 200;
+    calc();
+  }
   function calc(){
-    var spend = parseAmount($("spend").value);
-    var maxs = parseAmount($("maxsub").value);
+    var m = state.mode;
+    var spend = m === "sub" ? 0 : parseAmount($("spend").value);
+    var maxs = m === "api" ? 0 : parseAmount($("maxsub").value);
     var pct = +$("pct").value;
-    var save = spend * pct / 100;
+    var base = m === "sub" ? maxs : spend;      // grondslag: API-dollars, of bij een abonnement de prijs
+    var save = base * pct / 100;
     var fee = save * FEE;
     var net = save - fee;
     state.fee = fee;
@@ -703,8 +759,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     $("rSave").textContent = money(save);
     $("rSaveY").textContent = money(save*12) + " per jaar";
     $("rFee").textContent = money(fee);
+    $("rFeeSub").textContent = INSTELLINGEN.afdrachtPct + "% van de " + (m === "sub" ? "bespaarde waarde" : "besparing");
     $("rNet").textContent = money(net);
-    $("rNetY").textContent = money(net*12) + " per jaar";
+    $("rNetY").textContent = m === "sub" ? "aan ruimte binnen je limiet" : money(net*12) + " per jaar";
     var after = spend - net;
     $("rApi").textContent = money(spend) + " → " + money(after);
     if(maxs > 0){
@@ -714,12 +771,24 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       $("rTot").textContent = "—";
       $("rTotSub").textContent = "vul je Max-abonnement in";
     }
+    var room = pct < 100 ? (100 / (100 - pct) - 1) * 100 : 0;
+    $("rRoom").textContent = "~" + Math.round(room) + "%";
+    $("rRoomSub").textContent = "bij " + pct + "% minder tokens per taak";
     var tot = maxs + spend, sc = tot > 0 ? 100 / tot : 0;
-    $("sbMax").style.width = (maxs*sc) + "%";
-    $("sbRest").style.width = (tot > 0 ? (spend-save)*sc : 100) + "%";
+    if(m === "sub"){
+      $("sbMax").style.width = (tot > 0 ? (maxs-save)*sc : 100) + "%";
+      $("sbRest").style.width = "0%";
+    } else {
+      $("sbMax").style.width = (maxs*sc) + "%";
+      $("sbRest").style.width = (tot > 0 ? (spend-save)*sc : 100) + "%";
+    }
     $("sbNet").style.width = (net*sc) + "%";
     $("sbFee").style.width = (fee*sc) + "%";
-    $("formula").textContent =
+    $("formula").textContent = m === "sub" ?
+      "waarde  = " + money(maxs) + " × " + pct + "%  = " + money(save) + "\n" +
+      "betaald = " + money(save) + " × " + INSTELLINGEN.afdrachtPct + "%   = " + money(fee) + "\n" +
+      "meer werk in je limiet ≈ 1 / (1 − " + pct + "%) − 1 = ~" + Math.round(room) + "%"
+      :
       "besparing = " + money(spend) + " × " + pct + "%  = " + money(save) + "\n" +
       "betaald   = " + money(save) + " × " + INSTELLINGEN.afdrachtPct + "%   = " + money(fee) + "\n" +
       "netto     = " + money(save) + " − " + money(fee) + " = " + money(net) +
@@ -732,6 +801,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   $("pctReset").addEventListener("click", function(){ $("pct").value = INSTELLINGEN.besparingPct; calc(); });
   document.querySelectorAll("#spendChips button").forEach(function(b){
     b.addEventListener("click", function(){ $("spend").value = b.getAttribute("data-v"); calc(); });
+  });
+  document.querySelectorAll("#subChips button").forEach(function(b){
+    b.addEventListener("click", function(){ $("maxsub").value = b.getAttribute("data-v"); calc(); });
+  });
+  document.querySelectorAll("[data-mode]").forEach(function(b){
+    b.addEventListener("click", function(){ setMode(b.getAttribute("data-mode")); });
   });
 
   // --- staffel ---
@@ -757,11 +832,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       $("bMonthsSub").textContent = "bij " + money(state.fee) + " per maand aan tokensaver.ai";
     } else {
       $("bMonths").textContent = "—";
-      $("bMonthsSub").textContent = "vul je API-uitgaven in bij de rekenhulp";
+      $("bMonthsSub").textContent = "vul je bedragen in bij de rekenhulp";
     }
   }
   $("buy").addEventListener("input", credit);
-  calc();
+  setMode("combo");
 
   // --- kopieer ---
   document.querySelectorAll(".copy").forEach(function(b){
