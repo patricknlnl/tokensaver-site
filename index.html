@@ -275,7 +275,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <p class="sub">tokensaver.ai makes Claude read only what it needs: a map of long files and chats, a lean browser, short output and files as images. On a Pro or Max subscription you keep working longer within your limit. On the API, or with extra API spend on top of Max, your bill goes down.</p>
       <div class="free">
         <div class="free-hd"><b>Free download</b><span>no account, no credit needed, keeps working forever</span></div>
-        <div class="cmd"><code data-c="install">/plugin install tokensaver-ai</code><button class="copy" type="button">copy</button></div>
+        <div class="cmd"><code>/plugin marketplace add patricknlnl/tokensaver-ai</code><button class="copy" type="button">copy</button></div>
+        <div class="cmd"><code data-c="install">/plugin install tokensaver-ai@tokensaver-ai</code><button class="copy" type="button">copy</button></div>
       </div>
       <div class="cta">
         <a class="btn pri" href="#installatie">Install for free</a>
@@ -564,7 +565,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         </div>
         <!-- KOPEN -->
         <a class="btn pri" id="buyBtn" href="https://api.tokensaver.ai/buy?bedrag=250" style="margin-top:18px">Buy credit</a>
-        <p class="dim" style="font-size:14px;margin-top:10px">Secure payment via Stripe. After paying you get an activation code; enter it in the plugin under Settings → Tegoed.</p>
+        <p class="dim" style="font-size:14px;margin-top:10px">Secure payment via Stripe. After paying you get an activation code; enter it in Claude Code with <code>/tokensaver tegoed &lt;code&gt;</code>.</p>
       </div>
       <div class="card reveal">
         <h3>How credit works</h3>
@@ -604,14 +605,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <section id="installatie">
   <div class="wrap">
     <p class="eyebrow">installation</p>
-    <h2>Free download, in three steps</h2>
-    <p class="lead">The plugin installs for free, no account needed. Steps 1 and 2 are enough; you can add credit later if you want the paid features.</p>
+    <h2>Free download, in four steps</h2>
+    <p class="lead">The plugin installs for free, no account needed. Steps 1 to 3 are enough; buy credit when your welcome credit runs out.</p>
     <div class="inst">
       <div class="step reveal"><span class="n">01</span><h3>Install the plugin</h3><p>In Claude Code:</p>
-        <div class="cmd"><code data-c="install">/plugin install tokensaver-ai</code><button class="copy" type="button">copy</button></div></div>
-      <div class="step reveal"><span class="n">02</span><h3>Work as usual</h3><p>Map, short output, short start and the counters are on right away. See what you save:</p>
+        <div class="cmd"><code>/plugin marketplace add patricknlnl/tokensaver-ai</code><button class="copy" type="button">copy</button></div>
+        <div class="cmd"><code data-c="install">/plugin install tokensaver-ai@tokensaver-ai</code><button class="copy" type="button">copy</button></div></div>
+      <div class="step reveal"><span class="n">02</span><h3>Turn on automatic updates</h3><p>Type <code>/plugin</code>, open Marketplaces, choose tokensaver-ai and turn on auto-update. You then always get the newest version.</p></div>
+      <div class="step reveal"><span class="n">03</span><h3>Work as usual</h3><p>You get a one-time welcome credit, so the token-saving technique is on right away. The settings, the panel and the counters are always free. See what you save:</p>
         <div class="cmd"><code>/tokensaver</code><button class="copy" type="button">copy</button></div></div>
-      <div class="step reveal"><span class="n">03</span><h3>Activate credit <span class="dim" style="font-weight:400;font-size:14px">(optional)</span></h3><p>For the paid features:</p>
+      <div class="step reveal"><span class="n">04</span><h3>Activate credit <span class="dim" style="font-weight:400;font-size:14px">(optional)</span></h3><p>After buying credit, enter your activation code:</p>
         <div class="cmd"><code>/tokensaver tegoed &lt;code&gt;</code><button class="copy" type="button">copy</button></div></div>
     </div>
   </div>

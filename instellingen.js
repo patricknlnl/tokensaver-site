@@ -16,5 +16,5 @@ window.INSTELLINGEN = {
   ],
   voorbeeldBetaling: 250, // voorbeeld in de FAQ en startwaarde bij "Je betaalt"
   standaardApi: 1000,     // startwaarde API-bijkoop per maand in de rekenhulp
-  installCommando: "/plugin install tokensaver-ai"
+  installCommando: "/plugin install tokensaver-ai@tokensaver-ai"
 };

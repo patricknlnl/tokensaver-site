@@ -275,7 +275,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <p class="sub">tokensaver.ai zorgt dat Claude alleen leest wat nodig is: een kaart van lange bestanden en chats, een lean browser, korte uitvoer en bestanden als afbeelding. Met een Pro- of Max-abonnement werk je langer door binnen je limiet. Met de API, of als je naast Max API bijkoopt, wordt je rekening lager.</p>
       <div class="free">
         <div class="free-hd"><b>Gratis downloaden</b><span>geen account, geen tegoed nodig, blijft altijd werken</span></div>
-        <div class="cmd"><code data-c="install">/plugin install tokensaver-ai</code><button class="copy" type="button">kopieer</button></div>
+        <div class="cmd"><code>/plugin marketplace add patricknlnl/tokensaver-ai</code><button class="copy" type="button">kopieer</button></div>
+        <div class="cmd"><code data-c="install">/plugin install tokensaver-ai@tokensaver-ai</code><button class="copy" type="button">kopieer</button></div>
       </div>
       <div class="cta">
         <a class="btn pri" href="#installatie">Gratis installeren</a>
@@ -564,7 +565,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         </div>
         <!-- KOPEN -->
         <a class="btn pri" id="buyBtn" href="https://api.tokensaver.ai/buy?bedrag=250" style="margin-top:18px">Tegoed kopen</a>
-        <p class="dim" style="font-size:14px;margin-top:10px">Veilig betalen via Stripe. Na betalen krijg je een activeringscode; die vul je in de plugin in onder Instellingen → Tegoed.</p>
+        <p class="dim" style="font-size:14px;margin-top:10px">Veilig betalen via Stripe. Na betalen krijg je een activeringscode; die vul je in Claude Code in met <code>/tokensaver tegoed &lt;code&gt;</code>.</p>
       </div>
       <div class="card reveal">
         <h3>Zo werkt het tegoed</h3>
@@ -604,14 +605,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <section id="installatie">
   <div class="wrap">
     <p class="eyebrow">installatie</p>
-    <h2>Gratis downloaden, in drie stappen</h2>
-    <p class="lead">De plugin is gratis te installeren, zonder account. Stap 1 en 2 zijn genoeg; tegoed kun je later toevoegen als je de betaalde functies wilt.</p>
+    <h2>Gratis downloaden, in vier stappen</h2>
+    <p class="lead">De plugin is gratis te installeren, zonder account. Stap 1 tot en met 3 zijn genoeg; koop tegoed als je welkomsttegoed op is.</p>
     <div class="inst">
       <div class="step reveal"><span class="n">01</span><h3>Installeer de plugin</h3><p>In Claude Code:</p>
-        <div class="cmd"><code data-c="install">/plugin install tokensaver-ai</code><button class="copy" type="button">kopieer</button></div></div>
-      <div class="step reveal"><span class="n">02</span><h3>Werk zoals altijd</h3><p>Kaart, korte uitvoer, korte start en de tellers staan meteen aan. Bekijk wat je bespaart:</p>
+        <div class="cmd"><code>/plugin marketplace add patricknlnl/tokensaver-ai</code><button class="copy" type="button">kopieer</button></div>
+        <div class="cmd"><code data-c="install">/plugin install tokensaver-ai@tokensaver-ai</code><button class="copy" type="button">kopieer</button></div></div>
+      <div class="step reveal"><span class="n">02</span><h3>Zet automatisch bijwerken aan</h3><p>Typ <code>/plugin</code>, open Marketplaces, kies tokensaver-ai en zet auto-update aan. Dan heb je altijd de nieuwste versie.</p></div>
+      <div class="step reveal"><span class="n">03</span><h3>Werk zoals altijd</h3><p>Je krijgt eenmalig welkomsttegoed, dus de besparende techniek staat meteen aan. De instellingen, het paneel en de tellers zijn altijd gratis. Bekijk wat je bespaart:</p>
         <div class="cmd"><code>/tokensaver</code><button class="copy" type="button">kopieer</button></div></div>
-      <div class="step reveal"><span class="n">03</span><h3>Activeer tegoed <span class="dim" style="font-weight:400;font-size:14px">(optioneel)</span></h3><p>Voor de betaalde functies:</p>
+      <div class="step reveal"><span class="n">04</span><h3>Activeer tegoed <span class="dim" style="font-weight:400;font-size:14px">(optioneel)</span></h3><p>Na het kopen van tegoed vul je je activeringscode in:</p>
         <div class="cmd"><code>/tokensaver tegoed &lt;code&gt;</code><button class="copy" type="button">kopieer</button></div></div>
     </div>
   </div>
