@@ -331,7 +331,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <div>
       <p class="eyebrow">Claude Code plugin &middot; free to install</p>
       <h1>Claude works more efficiently.<br><span class="g">Same quality, lower cost.</span></h1>
-      <p class="sub">Same Claude, same result, a fraction of the tokens. tokensaver.ai lets Claude Code read only what matters: a map instead of the whole file, a lean browser, short output, files as images. On Pro or Max you work longer within your limit. On the API your bill drops.</p>
+      <p class="sub">On Pro or Max you work longer within your limit. On the API your bill drops. tokensaver.ai works inside Claude Code and does what you cannot do by hand: it reads files as images, turns a long file into a map first, and keeps the cache warm while you pause. Same Claude, same result.</p>
       <p class="tops-hd">Proven on real work</p>
       <div class="tops">
         <a class="top" href="#test"><span class="k">Measured &middot; SWE mini</span><b>&minus;61%</b><span class="h">Same result, 61% cheaper</span><span class="l">Opus 5.5 at max: 50 of 50 bugs solved, $98 &rarr; $38, 58% less time*</span><i>See the test</i></a>
@@ -373,12 +373,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div class="wrap">
     <p class="eyebrow">how it works</p>
     <h2>Same work. Less waste.</h2>
-    <p class="lead">Most of your tokens go to context: whole files, long output, full web pages. tokensaver.ai sits between Claude Code and those sources and passes on only what matters.</p>
+    <p class="lead">Most of your tokens go to context: whole files, long output, full web pages. tokensaver.ai sits between Claude Code and those sources and passes on only what matters. At every step, without you working any differently.</p>
 
     <div class="steps">
-      <div class="step reveal"><span class="n">01</span><h3>Overview first</h3><p>A long file or an earlier chat first becomes a map. Then Claude reads only the parts it needs.</p></div>
-      <div class="step reveal"><span class="n">02</span><h3>Short where possible</h3><p>Short command output, a short start and a lean browser that returns only buttons, fields, headings and messages.</p></div>
-      <div class="step reveal"><span class="n">03</span><h3>Cheaper where it can be</h3><p>Delegation of work to helper agents with a cheaper model and lower thinking level, keeping the cache warm and reading text as an image.</p></div>
+      <div class="step reveal"><span class="n">01</span><h3>Text read as an image</h3><p>Claude reads a long file as a picture instead of as text. On Fable that takes 5.2&times; fewer tokens for the same answer. You cannot do that by hand.</p></div>
+      <div class="step reveal"><span class="n">02</span><h3>A map instead of the whole file</h3><p>Every long file and every earlier chat becomes a map by itself. Claude then reads only the part it needs. You do not have to point anything out.</p></div>
+      <div class="step reveal"><span class="n">03</span><h3>Lean at every step, by itself</h3><p>It works inside Claude Code: short output, a cache kept warm while you pause, side work on a cheaper model. <a href="#test">In our test</a>: 50 of 50 bugs solved, 61% cheaper.</p></div>
     </div>
 
     <div class="codegrid">
@@ -532,7 +532,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <section id="functies">
   <div class="wrap">
     <p class="eyebrow">features</p>
-    <h2>Free wherever possible</h2>
+    <h2>What you get for free, and what credit adds</h2>
     <p class="lead">The free version always works, even without credit. With credit you get the features that make the biggest difference.</p>
     <div class="feat">
       <div class="col reveal">
@@ -665,6 +665,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <p class="eyebrow">faq</p>
     <h2>Questions</h2>
     <div class="faq">
+      <details><summary>Can't I set this up myself?</summary><p>Partly. You can ask Claude to read less, or pick a cheaper model yourself. What you cannot do by hand: have a file read as an image, get a map of every long file before Claude reads it, keep the cache warm while you pause, and see measured what it saved. The plugin does that at every step, without you thinking about it.</p></details>
       <details><summary>Who is tokensaver.ai for?</summary><p>For everyone who uses Claude Code, and the free version works for everyone. On a Pro or Max subscription you get further within your limit. On the API, or with extra API spend on top of Max, you pay less. Heavy token users notice it most. There is no separate arrangement for teams yet.</p></details>
       <details><summary>I only have a subscription. What do I get?</summary><p>You get further with the same limit: at <span data-c="pct">61</span>% fewer tokens you do about <span data-c="room">15</span>% more work before you hit your limit. On Max $200, that saved part of your limit is worth $<span data-c="vbAboWaarde">26</span> per month. Of that, <span data-c="fee">5</span>% is deducted from your credit (<span data-c="vbAbo">$1.30</span>); the rest is yours. The value is subscription price × the measured saved percentage of your weekly limit. It only counts once the plugin has been able to measure that percentage.</p></details>
       <details><summary>Where do these figures come from?</summary><p>From the plugin's own savings log, for one user on a Max subscription over about <span data-c="dagen">5</span> days (1–6 December 2026), at API list prices: about $<span data-c="bedrag">82</span> in total. Of that, $64.76 the plugin saved itself and $17.72 came from the setting that runs helper agents on a cheaper model (calculated from measured tokens; no fee is charged on it). The <span data-c="pct">61</span>% comes from our SWE mini test: Opus 5.5 at thinking level max solved the same 50 of 50 bugs for 61% less money ($37.97 against $98.26), with plugin 0.60.5 and the lean instruction at thinking level max, which since 0.60.12 is one of the paid features (credit or licence). Without that instruction it was 13% cheaper; an earlier measurement across 58 helper agents gave 12 to 13% fewer tokens. And across all of this user's chats, a request cost 42% less on average since the plugin ($0.068 against $0.118 in the three weeks before, at API list prices). That is a correlation, not proof: the kind of work may have differed. It is not an average across many users. Your savings depend on how you work; that's why you can adjust the percentage in the calculator.</p></details>
