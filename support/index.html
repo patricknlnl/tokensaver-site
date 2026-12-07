@@ -9,7 +9,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Support — tokensaver.ai</title>
-<meta name="description" content="Ask a question about the tokensaver.ai plugin for Claude Code. Most questions are answered straight away; the rest by a person, by e-mail.">
+<meta name="description" content="Ask a question about the tokensaver.ai plugin for Claude Code. You get the answer by e-mail; a person reads every answer before it is sent.">
 <link rel="alternate" hreflang="nl" href="https://tokensaver.ai/nl/support/">
 <link rel="alternate" hreflang="en" href="https://tokensaver.ai/support/">
 <link rel="alternate" hreflang="x-default" href="https://tokensaver.ai/support/">
@@ -111,7 +111,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div class="wrap box">
     <p class="eyebrow">support</p>
     <h1>Ask your question</h1>
-    <p class="lead">Ask your question about tokensaver.ai here. Most questions are answered straight away by an AI assistant that knows the plugin's documentation. Anything it cannot answer, and everything about payments, codes or your account, goes to a person who answers by e-mail.</p>
+    <p class="lead">Ask your question about tokensaver.ai here. You get the answer by e-mail. An AI assistant that knows the plugin's documentation writes a first version; a person reads it and changes it where needed before it is sent to you.</p>
     <p>Maybe your answer is already here: <a href="../#faq">the FAQ</a>.</p>
 
     <form id="form" novalidate>
@@ -140,7 +140,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
       </div>
       <button class="btn pri" id="knop" type="submit">Send question</button>
-      <p class="privacy">Your e-mail address is used only to answer this question. Your message is read by an AI model (Google Gemini on Google Cloud, EU region) to write the answer, and by a person where needed. Do not paste codes, passwords or keys into your message.</p>
+      <p class="privacy">Your e-mail address is used only to answer this question. Your message is read by an AI model (Google Gemini on Google Cloud, EU region) that writes a draft answer, and by a person who checks and sends the answer. Do not paste codes, passwords or keys into your message.</p>
     </form>
 
     <div id="uitslag" aria-live="polite" tabindex="-1"></div>
@@ -158,7 +158,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
 <script>
 (function(){
-var T={"taal": "en", "mens": "[human] ", "chars": " characters", "e_email": "Enter a valid e-mail address.", "e_onderwerp": "Enter a subject (at most 150 characters).", "e_bericht": "Write your question in 10 to 5000 characters.", "wacht": "One moment, your question is being read… This can take up to a minute.", "bezig": "Sending…", "nummer": "Ticket ", "beantwoord": "Answer", "kopie": "A copy has been sent to your e-mail address.", "mensKnop": "Not helped? Send it to a person", "doorgezet": "Your question has been passed on to a person, who will answer by e-mail.", "doorgezetT": "Received", "tevel": "You have sent several questions today. Please try again tomorrow.", "mislukt": "It did not work. Please try again in a moment; your text has been kept.", "foutT": "Not sent"};
+var T={"taal": "en", "mens": "[human] ", "chars": " characters", "e_email": "Enter a valid e-mail address.", "e_onderwerp": "Enter a subject (at most 150 characters).", "e_bericht": "Write your question in 10 to 5000 characters.", "wacht": "One moment, your question is being sent… This can take half a minute.", "bezig": "Sending…", "nummer": "Ticket ", "beantwoord": "Answer", "kopie": "A copy has been sent to your e-mail address.", "mensKnop": "Not helped? Send it to a person", "doorgezet": "Thank you, your question has been received. You will get the answer by e-mail.", "doorgezetT": "Received", "tevel": "You have sent several questions today. Please try again tomorrow.", "mislukt": "It did not work. Please try again in a moment; your text has been kept.", "foutT": "Not sent"};
 var API=(location.hostname==="127.0.0.1"||location.hostname==="localhost")?"http://127.0.0.1:8787":"https://api.tokensaver.ai";
 var f=document.getElementById("form"),knop=document.getElementById("knop"),uit=document.getElementById("uitslag");
 var el={email:f.email,onderwerp:f.onderwerp,bericht:f.bericht};

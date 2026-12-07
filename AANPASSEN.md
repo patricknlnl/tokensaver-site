@@ -54,7 +54,7 @@ Als de rekenhulp na een wijziging niets meer doet, zit er meestal een typfout in
 
 ## Supportpagina's
 
-De supportpagina staat in `support/index.html` (Engels, tokensaver.ai/support/) en `nl/support/index.html` (Nederlands, tokensaver.ai/nl/support/). Bezoekers stellen daar een vraag via een formulier; het antwoord komt van de server `api.tokensaver.ai`.
+De supportpagina staat in `support/index.html` (Engels, tokensaver.ai/support/) en `nl/support/index.html` (Nederlands, tokensaver.ai/nl/support/). Bezoekers stellen daar een vraag via een formulier; de server `api.tokensaver.ai` neemt hem aan. De bezoeker ziet alleen "ontvangen" en krijgt het antwoord per e-mail, nadat jij het op de beheerpagina hebt goedgekeurd.
 
 Wat je mag aanpassen (doe het in beide talen):
 - De koptekst, de inleiding en de privacyregel onder het formulier: zoek op `<!-- SUPPORT`.
