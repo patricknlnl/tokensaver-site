@@ -51,3 +51,15 @@ Als de rekenhulp na een wijziging niets meer doet, zit er meestal een typfout in
 - Het bestand `CNAME` in de repo (met `tokensaver.ai`). Zonder dat bestand werkt het eigen domein niet meer.
 - De DNS-records bij GoDaddy: vier A-records `@` naar 185.199.108.153, 185.199.109.153, 185.199.110.153 en 185.199.111.153, en de CNAME `www` naar `patricknlnl.github.io`.
 - Het bestand `en/index.html`: dat stuurt het oude adres tokensaver.ai/en/ door naar de hoofdpagina.
+
+## Supportpagina's
+
+De supportpagina staat in `support/index.html` (Engels, tokensaver.ai/support/) en `nl/support/index.html` (Nederlands, tokensaver.ai/nl/support/). Bezoekers stellen daar een vraag via een formulier; het antwoord komt van de server `api.tokensaver.ai`.
+
+Wat je mag aanpassen (doe het in beide talen):
+- De koptekst, de inleiding en de privacyregel onder het formulier: zoek op `<!-- SUPPORT`.
+- De meldingen die na het versturen verschijnen (wachten, antwoord, foutmeldingen): zoek op `var T=` onderaan. Verander alleen de tekst tussen de aanhalingstekens.
+
+Niet veranderen: de namen van de velden (`email`, `onderwerp`, `bericht`, `versie`, `website`) en het adres `/support`. Daar rekent de server op. Het veld `website` is een onzichtbare valstrik voor spamrobots; laat het staan.
+
+De links naar de supportpagina staan in de voettekst en onder de FAQ van `index.html` en `nl/index.html`.
