@@ -336,7 +336,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         <a class="top" href="#test"><span class="k">Gemeten &middot; SWE mini</span><b>&minus;61%</b><span class="h">Zelfde resultaat, 61% goedkoper</span><span class="l">Opus 5.5 op max: 50 van 50 bugs opgelost, $98 &rarr; $38, 58% minder tijd*</span><i>Bekijk de test</i></a>
         <a class="top b" href="#beeld"><span class="k">Gemeten &middot; Fable</span><b><span data-c="beeld">5,2</span>&times;</b><span class="h">Leest bestanden als plaatje, niet als tekst</span><span class="l">Op Fable kost dat 5,2&times; minder tokens om het bestand te begrijpen. Zelfde antwoord, een vijfde van de prijs.</span><i>Zo werkt het</i></a>
       </div>
-      <p class="note">Lokaal nagekeken met de tests van SWE-bench (Windows); geen officiële SWE-bench-score.</p>
+      <p class="note">Lokaal nagekeken met de tests van SWE-bench (Windows); geen officiële SWE-bench-score. De 61% is met de zuinige instructie op denkniveau max (betaalde functie); de gratis versie gaf 13%.</p>
       <div class="free">
         <div class="free-hd"><b>Gratis downloaden</b><span>geen account, geen tegoed nodig, blijft altijd werken</span></div>
         <div class="cmd"><code>irm https://tokensaver.ai/install.ps1 | iex</code><button class="copy" type="button">kopieer</button></div>
@@ -431,6 +431,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     cache warmhouden     <span class="acc">aan</span>
     model + denkniveau   <span class="acc">aan</span>
     bestand als afbeelding <span class="acc">aan</span>
+    zuinige instructie op max <span class="acc">aan</span>
 
 <span class="dim"># per gemeten eigen besparing gaat <span data-c="fee">5</span>% af.</span>
 <span class="dim"># tegoed op? dan gewoon de gratis versie.</span></pre>
@@ -550,6 +551,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
           <li><span class="ic">▸</span><div><b>Eén controle per bouw</b><span>Eén onafhankelijke controle per bouw in plaats van steeds nieuwe controles.</span></div></li>
           <li><span class="ic">▸</span><div><b>Cache warmhouden</b><span>Houdt de cache warm, zodat de context niet opnieuw volledig betaald wordt.</span></div></li>
           <li><span class="ic">▸</span><div><b>Bestand als afbeelding</b><span>Tekst als beeld: <span data-c="beeld">5,2</span>× minder tokens op Fable.</span></div></li>
+          <li><span class="ic">▸</span><div><b>Zuinige instructie op denkniveau max</b><span>Eén korte werkinstructie als Claude op max denkt: op SWE mini 61% goedkoper bij dezelfde uitkomst.</span></div></li>
         </ul>
       </div>
     </div>
@@ -561,7 +563,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div class="wrap">
     <p class="eyebrow">rekenhulp</p>
     <h2>Wat levert het jou op?</h2>
-    <p class="lead">Kies hoe je Claude Code betaalt. Met een abonnement bespaar je ruimte binnen je limiet, met de API bespaar je dollars. Het besparingspercentage staat op <span data-c="pct">61</span>%: gemeten op SWE mini, Opus 5.5 op denkniveau max, 50 echte bugs. Pas het aan naar wat je verwacht.</p>
+    <p class="lead">Kies hoe je Claude Code betaalt. Met een abonnement bespaar je ruimte binnen je limiet, met de API bespaar je dollars. Het besparingspercentage staat op <span data-c="pct">61</span>%: gemeten op SWE mini, Opus 5.5 op denkniveau max met de betaalde zuinige instructie, 50 echte bugs. Pas het aan naar wat je verwacht.</p>
     <div class="modes" role="group" aria-label="Hoe betaal je Claude Code?">
       <button type="button" data-mode="combo" aria-pressed="true">Abonnement + API-bijkoop</button>
       <button type="button" data-mode="sub" aria-pressed="false">Abonnement</button>
@@ -664,10 +666,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <div class="faq">
       <details><summary>Voor wie is tokensaver.ai?</summary><p>Voor iedereen die Claude Code gebruikt, en de gratis versie werkt voor iedereen. Met een Pro- of Max-abonnement kom je verder binnen je limiet. Met de API, of als je naast Max API bijkoopt, betaal je minder. Wie veel tokens verbruikt, merkt het meest. Voor teams is er nog geen aparte regeling.</p></details>
       <details><summary>Ik heb alleen een abonnement. Wat levert het op?</summary><p>Je komt verder met dezelfde limiet: bij <span data-c="pct">61</span>% minder tokens doe je ongeveer <span data-c="room">15</span>% meer werk voordat je tegen je limiet aanloopt. Bij Max $200 is dat bespaarde deel van je limiet $<span data-c="vbAboWaarde">26</span> per maand waard. Daarvan gaat <span data-c="fee">5</span>% van je tegoed af (<span data-c="vbAbo">$1,30</span>); de rest is van jou. De waarde is abonnementsprijs × het gemeten bespaarde percentage van je weeklimiet. Het telt pas mee zodra de plugin dat percentage heeft kunnen meten.</p></details>
-      <details><summary>Waar komen deze cijfers vandaan?</summary><p>Uit het besparingslogboek van de plugin, bij één gebruiker met een Max-abonnement, over ongeveer <span data-c="dagen">5</span> dagen (1 t/m 6 december 2026), tegen API-lijstprijs: samen ongeveer $<span data-c="bedrag">82</span>. Daarvan bespaarde de plugin zelf $64,76 en kwam $17,72 van de instelling die hulpagents op een goedkoper model laat werken (berekend uit gemeten tokens; daarover betaal je geen afdracht). De <span data-c="pct">61</span>% komt uit onze SWE mini-test: Opus 5.5 op denkniveau max loste dezelfde 50 van 50 bugs op voor 61% minder geld ($37,97 tegen $98,26), met plugin 0.60.5 en de max-instructie die sinds 0.60.11 in de plugin zit. Zonder die instructie was het 13% goedkoper; een eerdere meting over 58 hulpagents gaf 12 tot 13% minder tokens. En over alle chats van deze gebruiker kostte een verzoek sinds de plugin gemiddeld 42% minder ($0,068 tegen $0,118 in de drie weken ervoor, tegen API-lijstprijs). Dat is een samenhang, geen bewijs: het soort werk kan verschild hebben. Het is geen gemiddelde over veel gebruikers. Jouw besparing hangt af van hoe je werkt; daarom kun je het percentage in de rekenhulp aanpassen.</p></details>
+      <details><summary>Waar komen deze cijfers vandaan?</summary><p>Uit het besparingslogboek van de plugin, bij één gebruiker met een Max-abonnement, over ongeveer <span data-c="dagen">5</span> dagen (1 t/m 6 december 2026), tegen API-lijstprijs: samen ongeveer $<span data-c="bedrag">82</span>. Daarvan bespaarde de plugin zelf $64,76 en kwam $17,72 van de instelling die hulpagents op een goedkoper model laat werken (berekend uit gemeten tokens; daarover betaal je geen afdracht). De <span data-c="pct">61</span>% komt uit onze SWE mini-test: Opus 5.5 op denkniveau max loste dezelfde 50 van 50 bugs op voor 61% minder geld ($37,97 tegen $98,26), met plugin 0.60.5 en de zuinige instructie op denkniveau max, die sinds 0.60.12 bij de betaalde functies hoort (tegoed of licentie). Zonder die instructie was het 13% goedkoper; een eerdere meting over 58 hulpagents gaf 12 tot 13% minder tokens. En over alle chats van deze gebruiker kostte een verzoek sinds de plugin gemiddeld 42% minder ($0,068 tegen $0,118 in de drie weken ervoor, tegen API-lijstprijs). Dat is een samenhang, geen bewijs: het soort werk kan verschild hebben. Het is geen gemiddelde over veel gebruikers. Jouw besparing hangt af van hoe je werkt; daarom kun je het percentage in de rekenhulp aanpassen.</p></details>
       <details><summary>Wat kost het precies?</summary><p>Van elke gemeten eigen besparing gaat <span data-c="fee">5</span>% van je vooraf ingekochte tegoed af. Bespaar je niets, dan betaal je niets. Je houdt dus altijd <span data-c="keep">95</span>% van wat er gemeten bespaard wordt.</p></details>
       <details><summary>Wat telt als besparing?</summary><p>Alleen gemeten eigen besparing. Schattingen tellen niet mee, en een goedkoper model dat je zelf kiest ook niet.</p></details>
-      <details><summary>Wat gebeurt er als mijn tegoed op is?</summary><p>Dan valt de plugin vanzelf terug op de gratis versie: kaart, korte uitvoer, korte start en de tellers blijven gewoon werken.</p></details>
+      <details><summary>Wat gebeurt er als mijn tegoed op is?</summary><p>Dan valt de plugin vanzelf terug op de gratis versie: kaart, korte uitvoer, korte start en de tellers blijven gewoon werken. De betaalde onderdelen, waaronder de zuinige instructie op denkniveau max, gaan uit tot je weer tegoed hebt.</p></details>
       <details><summary>Is er een maximum aan tegoed?</summary><p>Nee. Hoe meer je inkoopt, hoe meer je erbij krijgt: <span data-c="staffeltekst"></span>. Betaal je <span data-c="vbBetaal"></span>, dan krijg je <span data-c="vbTegoed"></span> tegoed.</p></details>
       <details><summary>Werkt "bestand als afbeelding" altijd?</summary><p>Het is bedoeld om te begrijpen wat een bestand doet of waar iets staat. De <span data-c="beeld">5,2</span>× minder tokens geldt op Fable. Tekst die letterlijk moet kloppen, zoals een getal, een naam of een regel die bewerkt wordt, leest Claude als tekst.</p></details>
       <details><summary>Hoe activeer ik mijn tegoed?</summary><p>Met <code class="acc">/tokensaver tegoed &lt;code&gt;</code> in Claude Code. De betaalde functies gaan dan aan.</p></details>

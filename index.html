@@ -336,7 +336,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         <a class="top" href="#test"><span class="k">Measured &middot; SWE mini</span><b>&minus;61%</b><span class="h">Same result, 61% cheaper</span><span class="l">Opus 5.5 at max: 50 of 50 bugs solved, $98 &rarr; $38, 58% less time*</span><i>See the test</i></a>
         <a class="top b" href="#beeld"><span class="k">Measured &middot; Fable</span><b><span data-c="beeld">5.2</span>&times;</b><span class="h">Reads files as a picture, not as text</span><span class="l">On Fable that takes 5.2&times; fewer tokens to understand the file. Same answer, a fifth of the price.</span><i>How it works</i></a>
       </div>
-      <p class="note">Checked locally with the SWE-bench tests (Windows); not an official SWE-bench score.</p>
+      <p class="note">Checked locally with the SWE-bench tests (Windows); not an official SWE-bench score. The 61% is with the lean instruction at thinking level max (paid feature); the free version gave 13%.</p>
       <div class="free">
         <div class="free-hd"><b>Free download</b><span>no account, no credit needed, keeps working forever</span></div>
         <div class="cmd"><code>irm https://tokensaver.ai/install.ps1 | iex</code><button class="copy" type="button">copy</button></div>
@@ -431,6 +431,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     keep cache warm         <span class="acc">on</span>
     model + thinking level  <span class="acc">on</span>
     file as image           <span class="acc">on</span>
+    lean instruction at max <span class="acc">on</span>
 
 <span class="dim"># <span data-c="fee">5</span>% is deducted per measured saving of your own.</span>
 <span class="dim"># credit used up? then just the free version.</span></pre>
@@ -550,6 +551,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
           <li><span class="ic">▸</span><div><b>One review per build</b><span>One independent review per build instead of repeated new reviews.</span></div></li>
           <li><span class="ic">▸</span><div><b>Keep cache warm</b><span>Keeps the cache warm, so you don't pay for the full context again.</span></div></li>
           <li><span class="ic">▸</span><div><b>File as image</b><span>Text as image: <span data-c="beeld">5.2</span>× fewer tokens on Fable.</span></div></li>
+          <li><span class="ic">▸</span><div><b>Lean instruction at thinking level max</b><span>One short working instruction when Claude thinks at max: 61% cheaper on SWE mini with the same outcome.</span></div></li>
         </ul>
       </div>
     </div>
@@ -561,7 +563,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div class="wrap">
     <p class="eyebrow">calculator</p>
     <h2>What's in it for you?</h2>
-    <p class="lead">Choose how you pay for Claude Code. On a subscription you save room within your limit; on the API you save dollars. The savings rate is set to <span data-c="pct">61</span>%: measured on SWE mini, Opus 5.5 at thinking level max, 50 real bugs. Adjust it to what you expect.</p>
+    <p class="lead">Choose how you pay for Claude Code. On a subscription you save room within your limit; on the API you save dollars. The savings rate is set to <span data-c="pct">61</span>%: measured on SWE mini, Opus 5.5 at thinking level max with the paid lean instruction, 50 real bugs. Adjust it to what you expect.</p>
     <div class="modes" role="group" aria-label="How do you pay for Claude Code?">
       <button type="button" data-mode="combo" aria-pressed="true">Subscription + extra API spend</button>
       <button type="button" data-mode="sub" aria-pressed="false">Subscription</button>
@@ -664,10 +666,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <div class="faq">
       <details><summary>Who is tokensaver.ai for?</summary><p>For everyone who uses Claude Code, and the free version works for everyone. On a Pro or Max subscription you get further within your limit. On the API, or with extra API spend on top of Max, you pay less. Heavy token users notice it most. There is no separate arrangement for teams yet.</p></details>
       <details><summary>I only have a subscription. What do I get?</summary><p>You get further with the same limit: at <span data-c="pct">61</span>% fewer tokens you do about <span data-c="room">15</span>% more work before you hit your limit. On Max $200, that saved part of your limit is worth $<span data-c="vbAboWaarde">26</span> per month. Of that, <span data-c="fee">5</span>% is deducted from your credit (<span data-c="vbAbo">$1.30</span>); the rest is yours. The value is subscription price × the measured saved percentage of your weekly limit. It only counts once the plugin has been able to measure that percentage.</p></details>
-      <details><summary>Where do these figures come from?</summary><p>From the plugin's own savings log, for one user on a Max subscription over about <span data-c="dagen">5</span> days (1–6 December 2026), at API list prices: about $<span data-c="bedrag">82</span> in total. Of that, $64.76 the plugin saved itself and $17.72 came from the setting that runs helper agents on a cheaper model (calculated from measured tokens; no fee is charged on it). The <span data-c="pct">61</span>% comes from our SWE mini test: Opus 5.5 at thinking level max solved the same 50 of 50 bugs for 61% less money ($37.97 against $98.26), with plugin 0.60.5 and the max instruction that is built into the plugin since 0.60.11. Without that instruction it was 13% cheaper; an earlier measurement across 58 helper agents gave 12 to 13% fewer tokens. And across all of this user's chats, a request cost 42% less on average since the plugin ($0.068 against $0.118 in the three weeks before, at API list prices). That is a correlation, not proof: the kind of work may have differed. It is not an average across many users. Your savings depend on how you work; that's why you can adjust the percentage in the calculator.</p></details>
+      <details><summary>Where do these figures come from?</summary><p>From the plugin's own savings log, for one user on a Max subscription over about <span data-c="dagen">5</span> days (1–6 December 2026), at API list prices: about $<span data-c="bedrag">82</span> in total. Of that, $64.76 the plugin saved itself and $17.72 came from the setting that runs helper agents on a cheaper model (calculated from measured tokens; no fee is charged on it). The <span data-c="pct">61</span>% comes from our SWE mini test: Opus 5.5 at thinking level max solved the same 50 of 50 bugs for 61% less money ($37.97 against $98.26), with plugin 0.60.5 and the lean instruction at thinking level max, which since 0.60.12 is one of the paid features (credit or licence). Without that instruction it was 13% cheaper; an earlier measurement across 58 helper agents gave 12 to 13% fewer tokens. And across all of this user's chats, a request cost 42% less on average since the plugin ($0.068 against $0.118 in the three weeks before, at API list prices). That is a correlation, not proof: the kind of work may have differed. It is not an average across many users. Your savings depend on how you work; that's why you can adjust the percentage in the calculator.</p></details>
       <details><summary>What exactly does it cost?</summary><p>Of every measured saving of your own, <span data-c="fee">5</span>% is deducted from your prepaid credit. If you save nothing, you pay nothing. So you always keep <span data-c="keep">95</span>% of what is measured as saved.</p></details>
       <details><summary>What counts as savings?</summary><p>Only measured savings of your own. Estimates don't count, and neither does a cheaper model you choose yourself.</p></details>
-      <details><summary>What happens when my credit runs out?</summary><p>The plugin falls back to the free version automatically: map, short output, short start and the counters keep working.</p></details>
+      <details><summary>What happens when my credit runs out?</summary><p>The plugin falls back to the free version automatically: map, short output, short start and the counters keep working. The paid parts, including the lean instruction at thinking level max, switch off until you have credit again.</p></details>
       <details><summary>Is there a maximum amount of credit?</summary><p>No. The more you buy, the more bonus you get: <span data-c="staffeltekst"></span>. If you pay <span data-c="vbBetaal"></span>, you get <span data-c="vbTegoed"></span> in credit.</p></details>
       <details><summary>Does "file as image" always work?</summary><p>It is meant for understanding what a file does or where something is. The <span data-c="beeld">5.2</span>× fewer tokens applies on Fable. Text that must be exactly right, such as a number, a name or a line being edited, Claude reads as text.</p></details>
       <details><summary>How do I activate my credit?</summary><p>With <code class="acc">/tokensaver credit &lt;code&gt;</code> in Claude Code. The paid features are then switched on.</p></details>
