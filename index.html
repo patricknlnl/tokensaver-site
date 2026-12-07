@@ -78,19 +78,27 @@ h3{font-size:19px;margin-bottom:6px}
 .hero h1 .g{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p.sub{font-size:19px;color:var(--muted);margin:0 0 28px;max-width:560px}
 .cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:30px}
-.tops{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:560px}
-.top{display:flex;flex-direction:column;padding:16px 18px 14px;border:1px solid rgba(126,226,168,.28);border-radius:14px;background:linear-gradient(160deg,rgba(126,226,168,.12),rgba(126,226,168,.015) 65%);text-decoration:none;color:var(--muted);transition:border-color .2s,transform .2s}
-.top.b{border-color:rgba(92,200,255,.28);background:linear-gradient(160deg,rgba(92,200,255,.12),rgba(92,200,255,.015) 65%)}
-.top:hover,.top:focus-visible{border-color:var(--acc);transform:translateY(-2px)}
-.top.b:hover,.top.b:focus-visible{border-color:var(--acc2)}
-.top .k{font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
-.top b{font:700 42px/1 var(--mono);margin:10px 0 8px;color:var(--acc)}
-.top.b b{color:var(--acc2)}
-.top .l{font-size:13.5px;line-height:1.45}
-.top .l em{font-style:normal;color:var(--text)}
-.top i{font-style:normal;font-size:12.5px;color:var(--acc);margin-top:auto;padding-top:10px}
+.tops-hd{display:flex;align-items:center;gap:12px;max-width:600px;margin:0 0 10px;font:600 11.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.tops-hd::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line2),transparent)}
+.tops{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:600px}
+.top{position:relative;display:flex;flex-direction:column;gap:6px;padding:18px 20px 16px;border:1px solid rgba(126,226,168,.3);border-radius:16px;background:linear-gradient(165deg,rgba(126,226,168,.14),rgba(126,226,168,.02) 60%),var(--panel);box-shadow:0 10px 30px -18px rgba(126,226,168,.45);text-decoration:none;color:var(--muted);transition:border-color .2s,transform .2s,box-shadow .2s}
+.top.b{border-color:rgba(92,200,255,.3);background:linear-gradient(165deg,rgba(92,200,255,.14),rgba(92,200,255,.02) 60%),var(--panel);box-shadow:0 10px 30px -18px rgba(92,200,255,.45)}
+.top:hover,.top:focus-visible{border-color:var(--acc);transform:translateY(-3px);box-shadow:0 18px 40px -18px rgba(126,226,168,.6);text-decoration:none}
+.top.b:hover,.top.b:focus-visible{border-color:var(--acc2);box-shadow:0 18px 40px -18px rgba(92,200,255,.6)}
+.top .k{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;padding:3px 9px;border-radius:99px;border:1px solid rgba(126,226,168,.35);background:rgba(126,226,168,.1);font:600 10.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--acc)}
+.top .k::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--acc);box-shadow:0 0 8px var(--acc)}
+.top.b .k{border-color:rgba(92,200,255,.35);background:rgba(92,200,255,.1);color:var(--acc2)}
+.top.b .k::before{background:var(--acc2);box-shadow:0 0 8px var(--acc2)}
+.top b{font:800 46px/1 var(--mono);letter-spacing:-.02em;margin:8px 0 2px;background:linear-gradient(90deg,var(--acc),#c7f5db);-webkit-background-clip:text;background-clip:text;color:transparent}
+.top.b b{background:linear-gradient(90deg,var(--acc2),#cfeeff);-webkit-background-clip:text;background-clip:text}
+.top .h{font-size:15.5px;font-weight:600;line-height:1.3;color:var(--text)}
+.top .l{font-size:13px;line-height:1.45;color:var(--muted)}
+.top i{font-style:normal;font-size:13px;font-weight:600;color:var(--acc);margin-top:auto;padding-top:10px}
+.top i::after{content:" →";transition:margin .2s}
+.top:hover i::after{margin-left:4px}
 .top.b i{color:var(--acc2)}
-@media (max-width:520px){.tops{grid-template-columns:1fr}}
+.tops+.note{margin:10px 0 26px}
+@media (max-width:520px){.tops{grid-template-columns:1fr}.top b{font-size:40px}}
 .free{border:1px solid rgba(126,226,168,.45);background:rgba(126,226,168,.06);border-radius:12px;padding:14px 16px;margin:0 0 22px;max-width:560px}
 .free-hd{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
 .free-hd b{color:var(--acc);font-size:16px}
@@ -320,9 +328,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <section class="hero">
   <div class="wrap grid">
     <div>
-      <p class="eyebrow">for everyone who uses Claude Code</p>
+      <p class="eyebrow">Claude Code plugin &middot; free to install</p>
       <h1>Claude reads less.<br><span class="g">You keep more.</span></h1>
-      <p class="sub">tokensaver.ai makes Claude read only what it needs: a map of long files and chats, a lean browser, short output and files as images. On a Pro or Max subscription you keep working longer within your limit. On the API, or with extra API spend on top of Max, your bill goes down.</p>
+      <p class="sub">Same Claude, same result, a fraction of the tokens. tokensaver.ai lets Claude Code read only what matters: a map instead of the whole file, a lean browser, short output, files as images. On Pro or Max you work longer within your limit. On the API your bill drops.</p>
+      <p class="tops-hd">Proven on real work</p>
+      <div class="tops">
+        <a class="top" href="#test"><span class="k">Measured &middot; SWE mini</span><b>&minus;61%</b><span class="h">Same result, 61% cheaper</span><span class="l">Opus 5.5 at max: 50 of 50 bugs solved, $98 &rarr; $38, 58% less time*</span><i>See the test</i></a>
+        <a class="top b" href="#beeld"><span class="k">Measured &middot; Fable</span><b><span data-c="beeld">5.2</span>&times;</b><span class="h">Reads files as a picture, not as text</span><span class="l">On Fable that takes 5.2&times; fewer tokens to understand the file. Same answer, a fifth of the price.</span><i>How it works</i></a>
+      </div>
+      <p class="note">Checked locally with the SWE-bench tests (Windows); not an official SWE-bench score.</p>
       <div class="free">
         <div class="free-hd"><b>Free download</b><span>no account, no credit needed, keeps working forever</span></div>
         <div class="cmd"><code>irm https://tokensaver.ai/install.ps1 | iex</code><button class="copy" type="button">copy</button></div>
@@ -332,11 +346,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         <a class="btn pri" href="#installatie">Install for free</a>
         <a class="btn sec" href="#rekenhulp">Calculate your savings</a>
       </div>
-      <div class="tops">
-        <a class="top" href="#test"><span class="k">SWE mini &middot; Opus 5.5 max</span><b>&minus;61%</b><span class="l">lower cost, <em>50 of 50 bugs solved</em>, in 58% less time*</span><i>See the test &darr;</i></a>
-        <a class="top b" href="#beeld"><span class="k">Text as image &middot; Fable</span><b><span data-c="beeld">5.2</span>&times;</b><span class="l">fewer tokens to understand a file</span><i>How it works &darr;</i></a>
-      </div>
-      <p class="note">Checked locally with the SWE-bench tests (Windows); not an official SWE-bench score.</p>
     </div>
     <div class="term" aria-label="Example of a session with tokensaver.ai">
       <div class="bar"><i></i><i></i><i></i><span>claude — ~/project</span></div>
