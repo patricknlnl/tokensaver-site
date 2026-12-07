@@ -561,7 +561,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div class="wrap">
     <p class="eyebrow">rekenhulp</p>
     <h2>Wat levert het jou op?</h2>
-    <p class="lead">Kies hoe je Claude Code betaalt. Met een abonnement bespaar je ruimte binnen je limiet, met de API bespaar je dollars. Het besparingspercentage staat op ~<span data-c="pct">13</span>%, de uitkomst van één eigen meting; pas het aan naar wat je verwacht.</p>
+    <p class="lead">Kies hoe je Claude Code betaalt. Met een abonnement bespaar je ruimte binnen je limiet, met de API bespaar je dollars. Het besparingspercentage staat op <span data-c="pct">61</span>%: gemeten op SWE mini, Opus 5.5 op denkniveau max, 50 echte bugs. Pas het aan naar wat je verwacht.</p>
     <div class="modes" role="group" aria-label="Hoe betaal je Claude Code?">
       <button type="button" data-mode="combo" aria-pressed="true">Abonnement + API-bijkoop</button>
       <button type="button" data-mode="sub" aria-pressed="false">Abonnement</button>
@@ -592,9 +592,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
           <p id="spendHelp" class="dim" style="font-size:12.5px;margin:8px 0 0">Wat je naast je Max-abonnement per maand aan API bijkoopt.</p>
         </div>
         <div class="field">
-          <label for="pct">Besparing <output id="pctOut">13%</output></label>
-          <input type="range" id="pct" min="1" max="50" step="1" value="13">
-          <div class="chips"><button type="button" id="pctReset">terug naar <span data-c="pct">13</span>% (eigen meting)</button></div>
+          <label for="pct">Besparing <output id="pctOut">61%</output></label>
+          <input type="range" id="pct" min="1" max="90" step="1" value="61">
+          <div class="chips"><button type="button" id="pctReset">terug naar <span data-c="pct">61</span>% (SWE mini)</button></div>
         </div>
         <div class="formula" id="formula" aria-label="Berekening"></div>
       </div>
@@ -605,7 +605,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
           <div class="r net"><span id="rNetLbl">Netto over per maand</span><b id="rNet">$123,50</b><small id="rNetY">$1.482 per jaar</small></div>
           <div class="r" data-show="combo api"><span id="rApiLbl">API-bijkoop nu → met tokensaver.ai</span><b id="rApi" style="font-size:20px">$1.000 → $876,50</b><small>incl. <span data-c="fee">5</span>% aan tokensaver.ai</small></div>
           <div class="r" data-show="combo"><span>Maandtotaal (Max + API)</span><b id="rTot" style="font-size:20px">—</b><small id="rTotSub">vul je Max-abonnement in</small></div>
-          <div class="r net" data-show="sub" style="order:-1"><span>Meer werk binnen dezelfde limiet</span><b id="rRoom">~15%</b><small id="rRoomSub">bij 13% minder tokens</small></div>
+          <div class="r net" data-show="sub" style="order:-1"><span>Meer werk binnen dezelfde limiet</span><b id="rRoom">~156%</b><small id="rRoomSub">bij 61% minder tokens</small></div>
         </div>
         <div class="split">
           <div class="sb" aria-hidden="true"><i id="sbMax" style="background:#3b4a66"></i><i id="sbRest" style="background:#2b3443"></i><i id="sbNet" style="background:var(--acc)"></i><i id="sbFee" style="background:var(--warn)"></i></div>
@@ -663,8 +663,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <h2>Vragen</h2>
     <div class="faq">
       <details><summary>Voor wie is tokensaver.ai?</summary><p>Voor iedereen die Claude Code gebruikt, en de gratis versie werkt voor iedereen. Met een Pro- of Max-abonnement kom je verder binnen je limiet. Met de API, of als je naast Max API bijkoopt, betaal je minder. Wie veel tokens verbruikt, merkt het meest. Voor teams is er nog geen aparte regeling.</p></details>
-      <details><summary>Ik heb alleen een abonnement. Wat levert het op?</summary><p>Je komt verder met dezelfde limiet: bij ~<span data-c="pct">13</span>% minder tokens doe je ongeveer <span data-c="room">15</span>% meer werk voordat je tegen je limiet aanloopt. Bij Max $200 is dat bespaarde deel van je limiet $<span data-c="vbAboWaarde">26</span> per maand waard. Daarvan gaat <span data-c="fee">5</span>% van je tegoed af (<span data-c="vbAbo">$1,30</span>); de rest is van jou. De waarde is abonnementsprijs × het gemeten bespaarde percentage van je weeklimiet. Het telt pas mee zodra de plugin dat percentage heeft kunnen meten.</p></details>
-      <details><summary>Waar komen deze cijfers vandaan?</summary><p>Uit het besparingslogboek van de plugin, bij één gebruiker met een Max-abonnement, over ongeveer <span data-c="dagen">5</span> dagen (1 t/m 6 december 2026), tegen API-lijstprijs: samen ongeveer $<span data-c="bedrag">82</span>. Daarvan bespaarde de plugin zelf $64,76 en kwam $17,72 van de instelling die hulpagents op een goedkoper model laat werken (berekend uit gemeten tokens; daarover betaal je geen afdracht). De ~<span data-c="pct">13</span>% komt uit een aparte meting: 12 tot 13% minder tokens over 58 hulpagents. En over alle chats van deze gebruiker kostte een verzoek sinds de plugin gemiddeld 42% minder ($0,068 tegen $0,118 in de drie weken ervoor, tegen API-lijstprijs). Dat is een samenhang, geen bewijs: het soort werk kan verschild hebben. Het is geen gemiddelde over veel gebruikers. Jouw besparing hangt af van hoe je werkt; daarom kun je het percentage in de rekenhulp aanpassen.</p></details>
+      <details><summary>Ik heb alleen een abonnement. Wat levert het op?</summary><p>Je komt verder met dezelfde limiet: bij <span data-c="pct">61</span>% minder tokens doe je ongeveer <span data-c="room">15</span>% meer werk voordat je tegen je limiet aanloopt. Bij Max $200 is dat bespaarde deel van je limiet $<span data-c="vbAboWaarde">26</span> per maand waard. Daarvan gaat <span data-c="fee">5</span>% van je tegoed af (<span data-c="vbAbo">$1,30</span>); de rest is van jou. De waarde is abonnementsprijs × het gemeten bespaarde percentage van je weeklimiet. Het telt pas mee zodra de plugin dat percentage heeft kunnen meten.</p></details>
+      <details><summary>Waar komen deze cijfers vandaan?</summary><p>Uit het besparingslogboek van de plugin, bij één gebruiker met een Max-abonnement, over ongeveer <span data-c="dagen">5</span> dagen (1 t/m 6 december 2026), tegen API-lijstprijs: samen ongeveer $<span data-c="bedrag">82</span>. Daarvan bespaarde de plugin zelf $64,76 en kwam $17,72 van de instelling die hulpagents op een goedkoper model laat werken (berekend uit gemeten tokens; daarover betaal je geen afdracht). De <span data-c="pct">61</span>% komt uit onze SWE mini-test: Opus 5.5 op denkniveau max loste dezelfde 50 van 50 bugs op voor 61% minder geld ($37,97 tegen $98,26), met plugin 0.60.5 en de max-instructie die sinds 0.60.11 in de plugin zit. Zonder die instructie was het 13% goedkoper; een eerdere meting over 58 hulpagents gaf 12 tot 13% minder tokens. En over alle chats van deze gebruiker kostte een verzoek sinds de plugin gemiddeld 42% minder ($0,068 tegen $0,118 in de drie weken ervoor, tegen API-lijstprijs). Dat is een samenhang, geen bewijs: het soort werk kan verschild hebben. Het is geen gemiddelde over veel gebruikers. Jouw besparing hangt af van hoe je werkt; daarom kun je het percentage in de rekenhulp aanpassen.</p></details>
       <details><summary>Wat kost het precies?</summary><p>Van elke gemeten eigen besparing gaat <span data-c="fee">5</span>% van je vooraf ingekochte tegoed af. Bespaar je niets, dan betaal je niets. Je houdt dus altijd <span data-c="keep">95</span>% van wat er gemeten bespaard wordt.</p></details>
       <details><summary>Wat telt als besparing?</summary><p>Alleen gemeten eigen besparing. Schattingen tellen niet mee, en een goedkoper model dat je zelf kiest ook niet.</p></details>
       <details><summary>Wat gebeurt er als mijn tegoed op is?</summary><p>Dan valt de plugin vanzelf terug op de gratis versie: kaart, korte uitvoer, korte start en de tellers blijven gewoon werken.</p></details>
@@ -710,7 +710,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <footer>
   <div class="wrap">
     <span><span class="acc mono">&gt;_</span> tokensaver.ai — een plugin voor Claude Code</span>
-    <span>Meetcijfers: één eigen meting. Bezoekers geteld zonder cookies of persoonsgegevens.</span>
+    <span>Meetcijfers: eigen metingen, geen officiële benchmark. Bezoekers geteld zonder cookies of persoonsgegevens.</span>
   </div>
 </footer>
 

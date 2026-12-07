@@ -561,7 +561,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div class="wrap">
     <p class="eyebrow">calculator</p>
     <h2>What's in it for you?</h2>
-    <p class="lead">Choose how you pay for Claude Code. On a subscription you save room within your limit; on the API you save dollars. The savings rate is set to ~<span data-c="pct">13</span>%, the result of a single measurement of our own; adjust it to what you expect.</p>
+    <p class="lead">Choose how you pay for Claude Code. On a subscription you save room within your limit; on the API you save dollars. The savings rate is set to <span data-c="pct">61</span>%: measured on SWE mini, Opus 5.5 at thinking level max, 50 real bugs. Adjust it to what you expect.</p>
     <div class="modes" role="group" aria-label="How do you pay for Claude Code?">
       <button type="button" data-mode="combo" aria-pressed="true">Subscription + extra API spend</button>
       <button type="button" data-mode="sub" aria-pressed="false">Subscription</button>
@@ -592,9 +592,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
           <p id="spendHelp" class="dim" style="font-size:12.5px;margin:8px 0 0">What you spend on the API per month on top of your Max subscription.</p>
         </div>
         <div class="field">
-          <label for="pct">Savings <output id="pctOut">13%</output></label>
-          <input type="range" id="pct" min="1" max="50" step="1" value="13">
-          <div class="chips"><button type="button" id="pctReset">back to <span data-c="pct">13</span>% (our measurement)</button></div>
+          <label for="pct">Savings <output id="pctOut">61%</output></label>
+          <input type="range" id="pct" min="1" max="90" step="1" value="61">
+          <div class="chips"><button type="button" id="pctReset">back to <span data-c="pct">61</span>% (SWE mini)</button></div>
         </div>
         <div class="formula" id="formula" aria-label="Calculation"></div>
       </div>
@@ -605,7 +605,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
           <div class="r net"><span id="rNetLbl">Net left per month</span><b id="rNet">$123.50</b><small id="rNetY">$1,482 per year</small></div>
           <div class="r" data-show="combo api"><span id="rApiLbl">Extra API spend now → with tokensaver.ai</span><b id="rApi" style="font-size:20px">$1,000 → $876.50</b><small>incl. <span data-c="fee">5</span>% to tokensaver.ai</small></div>
           <div class="r" data-show="combo"><span>Monthly total (Max + API)</span><b id="rTot" style="font-size:20px">—</b><small id="rTotSub">enter your Max subscription</small></div>
-          <div class="r net" data-show="sub" style="order:-1"><span>More work within the same limit</span><b id="rRoom">~15%</b><small id="rRoomSub">at 13% fewer tokens</small></div>
+          <div class="r net" data-show="sub" style="order:-1"><span>More work within the same limit</span><b id="rRoom">~156%</b><small id="rRoomSub">at 61% fewer tokens</small></div>
         </div>
         <div class="split">
           <div class="sb" aria-hidden="true"><i id="sbMax" style="background:#3b4a66"></i><i id="sbRest" style="background:#2b3443"></i><i id="sbNet" style="background:var(--acc)"></i><i id="sbFee" style="background:var(--warn)"></i></div>
@@ -663,8 +663,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <h2>Questions</h2>
     <div class="faq">
       <details><summary>Who is tokensaver.ai for?</summary><p>For everyone who uses Claude Code, and the free version works for everyone. On a Pro or Max subscription you get further within your limit. On the API, or with extra API spend on top of Max, you pay less. Heavy token users notice it most. There is no separate arrangement for teams yet.</p></details>
-      <details><summary>I only have a subscription. What do I get?</summary><p>You get further with the same limit: at ~<span data-c="pct">13</span>% fewer tokens you do about <span data-c="room">15</span>% more work before you hit your limit. On Max $200, that saved part of your limit is worth $<span data-c="vbAboWaarde">26</span> per month. Of that, <span data-c="fee">5</span>% is deducted from your credit (<span data-c="vbAbo">$1.30</span>); the rest is yours. The value is subscription price × the measured saved percentage of your weekly limit. It only counts once the plugin has been able to measure that percentage.</p></details>
-      <details><summary>Where do these figures come from?</summary><p>From the plugin's own savings log, for one user on a Max subscription over about <span data-c="dagen">5</span> days (1–6 December 2026), at API list prices: about $<span data-c="bedrag">82</span> in total. Of that, $64.76 the plugin saved itself and $17.72 came from the setting that runs helper agents on a cheaper model (calculated from measured tokens; no fee is charged on it). The ~<span data-c="pct">13</span>% comes from a separate measurement: 12 to 13% fewer tokens across 58 helper agents. And across all of this user's chats, a request cost 42% less on average since the plugin ($0.068 against $0.118 in the three weeks before, at API list prices). That is a correlation, not proof: the kind of work may have differed. It is not an average across many users. Your savings depend on how you work; that's why you can adjust the percentage in the calculator.</p></details>
+      <details><summary>I only have a subscription. What do I get?</summary><p>You get further with the same limit: at <span data-c="pct">61</span>% fewer tokens you do about <span data-c="room">15</span>% more work before you hit your limit. On Max $200, that saved part of your limit is worth $<span data-c="vbAboWaarde">26</span> per month. Of that, <span data-c="fee">5</span>% is deducted from your credit (<span data-c="vbAbo">$1.30</span>); the rest is yours. The value is subscription price × the measured saved percentage of your weekly limit. It only counts once the plugin has been able to measure that percentage.</p></details>
+      <details><summary>Where do these figures come from?</summary><p>From the plugin's own savings log, for one user on a Max subscription over about <span data-c="dagen">5</span> days (1–6 December 2026), at API list prices: about $<span data-c="bedrag">82</span> in total. Of that, $64.76 the plugin saved itself and $17.72 came from the setting that runs helper agents on a cheaper model (calculated from measured tokens; no fee is charged on it). The <span data-c="pct">61</span>% comes from our SWE mini test: Opus 5.5 at thinking level max solved the same 50 of 50 bugs for 61% less money ($37.97 against $98.26), with plugin 0.60.5 and the max instruction that is built into the plugin since 0.60.11. Without that instruction it was 13% cheaper; an earlier measurement across 58 helper agents gave 12 to 13% fewer tokens. And across all of this user's chats, a request cost 42% less on average since the plugin ($0.068 against $0.118 in the three weeks before, at API list prices). That is a correlation, not proof: the kind of work may have differed. It is not an average across many users. Your savings depend on how you work; that's why you can adjust the percentage in the calculator.</p></details>
       <details><summary>What exactly does it cost?</summary><p>Of every measured saving of your own, <span data-c="fee">5</span>% is deducted from your prepaid credit. If you save nothing, you pay nothing. So you always keep <span data-c="keep">95</span>% of what is measured as saved.</p></details>
       <details><summary>What counts as savings?</summary><p>Only measured savings of your own. Estimates don't count, and neither does a cheaper model you choose yourself.</p></details>
       <details><summary>What happens when my credit runs out?</summary><p>The plugin falls back to the free version automatically: map, short output, short start and the counters keep working.</p></details>
@@ -710,7 +710,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <footer>
   <div class="wrap">
     <span><span class="acc mono">&gt;_</span> tokensaver.ai — a plugin for Claude Code</span>
-    <span>Figures: one measurement of our own. Visitors counted without cookies or personal data.</span>
+    <span>Figures: our own measurements, not an official benchmark. Visitors counted without cookies or personal data.</span>
   </div>
 </footer>
 
