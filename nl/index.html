@@ -78,9 +78,19 @@ h3{font-size:19px;margin-bottom:6px}
 .hero h1 .g{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p.sub{font-size:19px;color:var(--muted);margin:0 0 28px;max-width:560px}
 .cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:30px}
-.stats{display:flex;gap:28px;flex-wrap:wrap}
-.stat b{display:block;font-family:var(--mono);font-size:26px;color:var(--text)}
-.stat>span{font-size:13px;color:var(--muted)}
+.tops{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:560px}
+.top{display:flex;flex-direction:column;padding:16px 18px 14px;border:1px solid rgba(126,226,168,.28);border-radius:14px;background:linear-gradient(160deg,rgba(126,226,168,.12),rgba(126,226,168,.015) 65%);text-decoration:none;color:var(--muted);transition:border-color .2s,transform .2s}
+.top.b{border-color:rgba(92,200,255,.28);background:linear-gradient(160deg,rgba(92,200,255,.12),rgba(92,200,255,.015) 65%)}
+.top:hover,.top:focus-visible{border-color:var(--acc);transform:translateY(-2px)}
+.top.b:hover,.top.b:focus-visible{border-color:var(--acc2)}
+.top .k{font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+.top b{font:700 42px/1 var(--mono);margin:10px 0 8px;color:var(--acc)}
+.top.b b{color:var(--acc2)}
+.top .l{font-size:13.5px;line-height:1.45}
+.top .l em{font-style:normal;color:var(--text)}
+.top i{font-style:normal;font-size:12.5px;color:var(--acc);margin-top:auto;padding-top:10px}
+.top.b i{color:var(--acc2)}
+@media (max-width:520px){.tops{grid-template-columns:1fr}}
 .free{border:1px solid rgba(126,226,168,.45);background:rgba(126,226,168,.06);border-radius:12px;padding:14px 16px;margin:0 0 22px;max-width:560px}
 .free-hd{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
 .free-hd b{color:var(--acc);font-size:16px}
@@ -322,13 +332,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         <a class="btn pri" href="#installatie">Gratis installeren</a>
         <a class="btn sec" href="#rekenhulp">Reken uit wat je bespaart</a>
       </div>
-      <div class="stats">
-        <div class="stat"><b class="acc">~$<span data-c="bedrag">82</span></b><span>API-waarde bespaard*</span></div>
-        <div class="stat"><b>~<span data-c="dagen">5</span> dagen</b><span>meetperiode*</span></div>
-        <div class="stat"><b>~<span data-c="pct">13</span>%</b><span>minder tokens*</span></div>
-        <div class="stat"><b class="acc2"><span data-c="beeld">5,2</span>×</b><span>minder tokens als beeld op Fable</span></div>
+      <div class="tops">
+        <a class="top" href="#test"><span class="k">SWE mini &middot; Opus 5.5 max</span><b>&minus;61%</b><span class="l">kosten, <em>50 van 50 bugs opgelost</em>, in 58% minder tijd*</span><i>Bekijk de test &darr;</i></a>
+        <a class="top b" href="#beeld"><span class="k">Tekst als beeld &middot; Fable</span><b><span data-c="beeld">5,2</span>&times;</b><span class="l">minder tokens om een bestand te begrijpen</span><i>Zo werkt het &darr;</i></a>
       </div>
-      <p class="note">Eén eigen meting. Jouw besparing hangt af van hoe je werkt.</p>
+      <p class="note">Lokaal nagekeken met de tests van SWE-bench (Windows); geen officiële SWE-bench-score.</p>
     </div>
     <div class="term" aria-label="Voorbeeld van een sessie met tokensaver.ai">
       <div class="bar"><i></i><i></i><i></i><span>claude — ~/project</span></div>
