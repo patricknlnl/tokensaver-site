@@ -11,13 +11,18 @@ SET="$DIR/settings.json"
 # campaign (TS_C), the count says which campaign. The label (a campaign's name, never a person's) is kept in one small file,
 # LeanMap/campagne, so the plugin can send it along when it asks for the welcome credit.
 C="${TS_C:-}"
+# After a click on a Google ad the command also carries Google's click id (TS_G): it is sent once, with the count at the end, so
+# Google Ads can be told the click led to an install. It is not kept on this computer.
+G="${TS_G:-}"
+case "$G" in *[!A-Za-z0-9_-]*) G="" ;; esac
+{ [ "${#G}" -ge 10 ] && [ "${#G}" -le 200 ]; } || G=""
 case "$C" in *[!a-z0-9_-]*|[_-]*) C="" ;; esac
 [ "${#C}" -le 24 ] || C=""
 if [ -n "$C" ]; then
   case "$(uname -s)" in Darwin) LM="$HOME/Library/Application Support/LeanMap" ;; *) LM="$HOME/.local/share/LeanMap" ;; esac
   { mkdir -p "$LM" && printf '%s' "$C" > "$LM/campagne"; } 2>/dev/null || true
 fi
-tel() { curl -fsS -m 3 -X POST -H 'Content-Type: text/plain' --data "{\"p\":\"$1\",\"r\":\"\",\"c\":\"$C\"}" https://api.tokensaver.ai/tel >/dev/null 2>&1 || true; }
+tel() { curl -fsS -m 3 -X POST -H 'Content-Type: text/plain' --data "{\"p\":\"$1\",\"r\":\"\",\"c\":\"$C\",\"g\":\"${2:-}\"}" https://api.tokensaver.ai/tel >/dev/null 2>&1 || true; }
 tel /install.sh
 
 INSTALLED=0
@@ -56,6 +61,6 @@ else
   echo "Could not change $SET (needs python3 or node). In Claude Code, run: /plugin marketplace add $URL" >&2
   return 1
 fi
-tel /install.sh/klaar
+tel /install.sh/klaar "$G"
 }
 tokensaver_install

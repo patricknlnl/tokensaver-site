@@ -715,7 +715,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <footer>
   <div class="wrap">
     <span><span class="acc mono">&gt;_</span> tokensaver.ai — a plugin for Claude Code</span>
-    <span>Figures: our own measurements, not an official benchmark. Visitors counted without cookies or personal data.</span>
+    <span>Figures: our own measurements, not an official benchmark. Visitors counted without cookies or personal data. After a click on a Google ad, that ad's click ID is passed to Google when you install or buy, to measure the ad.</span>
     <span><a href="support/">Support</a></span>
   </div>
 </footer>
@@ -1034,21 +1034,27 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <script>
 // Counts this view (no cookies, nothing personal). An ad's link may carry a campaign label (?c=name): it is counted with the view and put
 // into the install commands below, so an install can be counted for that campaign. Nothing is stored in the browser.
+// A click on a Google ad adds Google's click id (gclid) to the link: it goes into the install command and the buy link too, so
+// Google Ads can be told that this click led to an install or a payment. It is not sent with the view and no Google script runs here.
 (function(){
   var c = (/[?&]c=([a-z0-9][a-z0-9_-]{0,23})(?:&|$)/.exec(location.search) || [])[1] || "";
   try{navigator.sendBeacon('https://api.tokensaver.ai/tel',JSON.stringify({p:location.pathname,r:document.referrer,c:c}))}catch(e){}
-  if (!c) return;
+  var g = (/[?&]gclid=([A-Za-z0-9_-]{10,200})(?:&|$)/.exec(location.search) || [])[1] || "";
+  if (!c && !g) return;
   document.querySelectorAll(".cmd code").forEach(function(k){
     var t = k.textContent;
-    if (t.indexOf("install.ps1") >= 0) k.textContent = t.replace("irm https://", function(){ return "$env:TS_C='" + c + "'; irm https://"; });
-    else if (t.indexOf("install.sh | sh") >= 0) k.textContent = t.replace("| sh", "| TS_C=" + c + " sh");
+    if (t.indexOf("install.ps1") >= 0) k.textContent = t.replace("irm https://", function(){ return (c ? "$env:TS_C='" + c + "'; " : "") + (g ? "$env:TS_G='" + g + "'; " : "") + "irm https://"; });
+    else if (t.indexOf("install.sh | sh") >= 0) k.textContent = t.replace("| sh", "| " + (c ? "TS_C=" + c + " " : "") + (g ? "TS_G=" + g + " " : "") + "sh");
   });
   var l = document.querySelector("a.lang");
-  if (l) l.setAttribute("href", l.getAttribute("href") + "?c=" + c);
+  if (l) l.setAttribute("href", l.getAttribute("href") + "?" + (c ? "c=" + c : "") + (c && g ? "&" : "") + (g ? "gclid=" + g : ""));
   // the buy button carries the label too; its link is rewritten when the amount changes, so add it at the moment of use
   var b = document.getElementById("buyBtn");
   if (b) ["mousedown", "touchstart", "focus", "click"].forEach(function(e){
-    b.addEventListener(e, function(){ if (!/[?&]c=/.test(b.href)) b.href += (b.href.indexOf("?") < 0 ? "?" : "&") + "c=" + c; });
+    b.addEventListener(e, function(){
+      if (c && !/[?&]c=/.test(b.href)) b.href += (b.href.indexOf("?") < 0 ? "?" : "&") + "c=" + c;
+      if (g && !/[?&]g=/.test(b.href)) b.href += (b.href.indexOf("?") < 0 ? "?" : "&") + "g=" + g;
+    });
   });
 })();
 </script>
