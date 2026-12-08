@@ -715,7 +715,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <footer>
   <div class="wrap">
     <span><span class="acc mono">&gt;_</span> tokensaver.ai — een plugin voor Claude Code</span>
-    <span>Meetcijfers: eigen metingen, geen officiële benchmark. Bezoekers geteld zonder cookies of persoonsgegevens. Na een klik op een Google-advertentie gaat het klikkenmerk van die advertentie naar Google als je installeert of koopt, om de advertentie te meten.</span>
+    <span>Meetcijfers: eigen metingen, geen officiële benchmark. Bezoekers geteld zonder cookies of persoonsgegevens. Na een klik op een Google-advertentie vragen we of het klikkenmerk van die advertentie naar Google mag als je installeert of koopt, om de advertentie te meten; alleen na een ja.</span>
     <span><a href="support/">Support</a></span>
   </div>
 </footer>
@@ -1037,26 +1037,61 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 // into the install commands below, so an install can be counted for that campaign. Nothing is stored in the browser.
 // A click on a Google ad adds Google's click id (gclid) to the link: it goes into the install command and the buy link too, so
 // Google Ads can be told that this click led to an install or a payment. It is not sent with the view and no Google script runs here.
+// The click id is used only after the visitor says yes to the question shown at the bottom of the page; a no, or no answer, passes nothing.
 (function(){
   var c = (/[?&]c=([a-z0-9][a-z0-9_-]{0,23})(?:&|$)/.exec(location.search) || [])[1] || "";
   try{navigator.sendBeacon('https://api.tokensaver.ai/tel',JSON.stringify({p:location.pathname,r:document.referrer,c:c}))}catch(e){}
   var g = (/[?&]gclid=([A-Za-z0-9_-]{10,200})(?:&|$)/.exec(location.search) || [])[1] || "";
   if (!c && !g) return;
-  document.querySelectorAll(".cmd code").forEach(function(k){
-    var t = k.textContent;
-    if (t.indexOf("install.ps1") >= 0) k.textContent = t.replace("irm https://", function(){ return (c ? "$env:TS_C='" + c + "'; " : "") + (g ? "$env:TS_G='" + g + "'; " : "") + "irm https://"; });
-    else if (t.indexOf("install.sh | sh") >= 0) k.textContent = t.replace("| sh", "| " + (c ? "TS_C=" + c + " " : "") + (g ? "TS_G=" + g + " " : "") + "sh");
-  });
+  // the click id is used only after a yes: null = not answered yet, true = yes, false = no (gt=1: yes was given on the other language's page)
+  var ja = g && /[?&]gt=1(?:&|$)/.test(location.search) ? true : null;
+  var codes = [];
+  document.querySelectorAll(".cmd code").forEach(function(k){ codes.push([k, k.textContent]); });
   var l = document.querySelector("a.lang");
-  if (l) l.setAttribute("href", l.getAttribute("href") + "?" + (c ? "c=" + c : "") + (c && g ? "&" : "") + (g ? "gclid=" + g : ""));
+  var basis = l ? l.getAttribute("href") : "";
+  function zet(){
+    var gg = ja === true ? g : "";
+    codes.forEach(function(p){
+      var t = p[1];
+      if (t.indexOf("install.ps1") >= 0) p[0].textContent = t.replace("irm https://", function(){ return (c ? "$env:TS_C='" + c + "'; " : "") + (gg ? "$env:TS_G='" + gg + "'; " : "") + "irm https://"; });
+      else if (t.indexOf("install.sh | sh") >= 0) p[0].textContent = t.replace("| sh", "| " + (c ? "TS_C=" + c + " " : "") + (gg ? "TS_G=" + gg + " " : "") + "sh");
+    });
+    // the other language: a yes goes along, an open question is asked again there, a no drops the click id
+    var q = [c ? "c=" + c : "", g && ja !== false ? "gclid=" + g + (ja ? "&gt=1" : "") : ""].filter(Boolean).join("&");
+    if (l) l.setAttribute("href", basis + (q ? "?" + q : ""));
+  }
+  zet();
   // the buy button carries the label too; its link is rewritten when the amount changes, so add it at the moment of use
   var b = document.getElementById("buyBtn");
   if (b) ["mousedown", "touchstart", "focus", "click"].forEach(function(e){
     b.addEventListener(e, function(){
       if (c && !/[?&]c=/.test(b.href)) b.href += (b.href.indexOf("?") < 0 ? "?" : "&") + "c=" + c;
-      if (g && !/[?&]g=/.test(b.href)) b.href += (b.href.indexOf("?") < 0 ? "?" : "&") + "g=" + g;
+      if (g && ja === true && !/[?&]g=/.test(b.href)) b.href += (b.href.indexOf("?") < 0 ? "?" : "&") + "g=" + g;
     });
   });
+  if (!g || ja !== null) return;
+  // the question: two equal buttons, no cookie, nothing kept; a new visit asks again
+  var nl = document.documentElement.lang === "nl";
+  var v = document.createElement("div");
+  v.id = "adAsk";
+  v.setAttribute("role", "dialog");
+  v.setAttribute("aria-label", nl ? "Vraag over de Google-advertentie" : "Question about the Google ad");
+  v.style.cssText = "position:fixed;left:12px;right:12px;bottom:12px;z-index:1000;max-width:640px;margin:0 auto;padding:14px 16px;border-radius:10px;background:#14161a;color:#fff;font:14px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;border:1px solid #3a4048;box-shadow:0 6px 24px rgba(0,0,0,.35)";
+  var p = document.createElement("p");
+  p.style.cssText = "margin:0 0 10px";
+  p.textContent = nl
+    ? "Je kwam hier via een Google-advertentie. Mogen we Google laten weten of je installeert of koopt, zodat de advertentie gemeten kan worden? Alleen het klikkenmerk van de advertentie gaat mee. Er wordt geen cookie gezet."
+    : "You came here through a Google ad. May we tell Google if you install or buy, so the ad can be measured? Only the ad's click ID is passed on. No cookie is set.";
+  v.appendChild(p);
+  [[nl ? "Ja" : "Yes", true], [nl ? "Nee" : "No", false]].forEach(function(k){
+    var n = document.createElement("button");
+    n.type = "button";
+    n.textContent = k[0];
+    n.style.cssText = "min-width:88px;margin:0 8px 0 0;padding:8px 14px;border:1px solid #fff;border-radius:6px;background:transparent;color:#fff;font:inherit;cursor:pointer";
+    n.addEventListener("click", function(){ ja = k[1]; zet(); v.remove(); });
+    v.appendChild(n);
+  });
+  document.body.appendChild(v);
 })();
 </script>
 </body>
