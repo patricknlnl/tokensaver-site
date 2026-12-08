@@ -6,9 +6,11 @@ $ErrorActionPreference = 'Stop'
 $url = 'https://tokensaver.ai/marketplace.json'
 
 # Count this run (no personal data); never stops the install. When the command copied from the site carried the label of an ad
-# campaign, the count says which campaign; the label is taken out of this window again and kept nowhere.
+# campaign, the count says which campaign. The label (a campaign's name, never a person's) is taken out of this window again and kept in one
+# small file, LeanMap\campagne, so the plugin can send it along when it asks for the welcome credit.
 $c = if ("$env:TS_C" -cmatch '^[a-z0-9][a-z0-9_-]{0,23}$') { $env:TS_C } else { '' }
 Remove-Item Env:TS_C -ErrorAction SilentlyContinue
+if ($c) { try { $lm = Join-Path $env:LOCALAPPDATA 'LeanMap'; New-Item -ItemType Directory -Force -Path $lm | Out-Null; [IO.File]::WriteAllText((Join-Path $lm 'campagne'), $c) } catch {} }
 $tel = { param($p) try { Invoke-RestMethod -Method Post -Uri 'https://api.tokensaver.ai/tel' -Body ('{"p":"' + $p + '","r":"","c":"' + $c + '"}') -ContentType 'text/plain' -TimeoutSec 3 | Out-Null } catch {} }
 & $tel '/install.ps1'
 

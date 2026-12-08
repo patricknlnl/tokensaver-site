@@ -8,10 +8,15 @@ DIR="${CLAUDE_CONFIG_DIR:-$HOME/.claude}"
 SET="$DIR/settings.json"
 
 # Count this run (no personal data); never stops the install. When the command copied from the site carried the label of an ad
-# campaign (TS_C), the count says which campaign; the label is kept nowhere.
+# campaign (TS_C), the count says which campaign. The label (a campaign's name, never a person's) is kept in one small file,
+# LeanMap/campagne, so the plugin can send it along when it asks for the welcome credit.
 C="${TS_C:-}"
 case "$C" in *[!a-z0-9_-]*|[_-]*) C="" ;; esac
 [ "${#C}" -le 24 ] || C=""
+if [ -n "$C" ]; then
+  case "$(uname -s)" in Darwin) LM="$HOME/Library/Application Support/LeanMap" ;; *) LM="$HOME/.local/share/LeanMap" ;; esac
+  { mkdir -p "$LM" && printf '%s' "$C" > "$LM/campagne"; } 2>/dev/null || true
+fi
 tel() { curl -fsS -m 3 -X POST -H 'Content-Type: text/plain' --data "{\"p\":\"$1\",\"r\":\"\",\"c\":\"$C\"}" https://api.tokensaver.ai/tel >/dev/null 2>&1 || true; }
 tel /install.sh
 
