@@ -5,8 +5,12 @@
 $ErrorActionPreference = 'Stop'
 $url = 'https://tokensaver.ai/marketplace.json'
 
-# Count this run (no personal data); never stops the install.
-try { Invoke-RestMethod -Method Post -Uri 'https://api.tokensaver.ai/tel' -Body '{"p":"/install.ps1","r":""}' -ContentType 'text/plain' -TimeoutSec 3 | Out-Null } catch {}
+# Count this run (no personal data); never stops the install. When the command copied from the site carried the label of an ad
+# campaign, the count says which campaign; the label is taken out of this window again and kept nowhere.
+$c = if ("$env:TS_C" -cmatch '^[a-z0-9][a-z0-9_-]{0,23}$') { $env:TS_C } else { '' }
+Remove-Item Env:TS_C -ErrorAction SilentlyContinue
+$tel = { param($p) try { Invoke-RestMethod -Method Post -Uri 'https://api.tokensaver.ai/tel' -Body ('{"p":"' + $p + '","r":"","c":"' + $c + '"}') -ContentType 'text/plain' -TimeoutSec 3 | Out-Null } catch {} }
+& $tel '/install.ps1'
 
 # The claude command: on the PATH, or the copy that comes with the Claude desktop app.
 $claude = (Get-Command claude -ErrorAction SilentlyContinue).Source
@@ -39,4 +43,5 @@ $s.enabledPlugins | Add-Member -Force -NotePropertyName 'tokensaver-ai@tokensave
 [IO.File]::WriteAllText($file, ($s | ConvertTo-Json -Depth 50), (New-Object Text.UTF8Encoding $false))
 if ($installed) { Write-Host 'tokensaver.ai is installed, with automatic updates. Start a new Claude Code session to use it.' }
 else { Write-Host 'tokensaver.ai is added, with automatic updates. Restart Claude (or start a new session) and it installs itself.' }
+& $tel '/install.ps1/klaar'
 }

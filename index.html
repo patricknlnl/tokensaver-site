@@ -1031,6 +1031,21 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   } else { els.forEach(function(e){ e.classList.add("in"); }); }
 })();
 </script>
-<script>try{navigator.sendBeacon('https://api.tokensaver.ai/tel',JSON.stringify({p:location.pathname,r:document.referrer}))}catch(e){}</script>
+<script>
+// Counts this view (no cookies, nothing personal). An ad's link may carry a campaign label (?c=name): it is counted with the view and put
+// into the install commands below, so an install can be counted for that campaign. Nothing is stored in the browser.
+(function(){
+  var c = (/[?&]c=([a-z0-9][a-z0-9_-]{0,23})(?:&|$)/.exec(location.search) || [])[1] || "";
+  try{navigator.sendBeacon('https://api.tokensaver.ai/tel',JSON.stringify({p:location.pathname,r:document.referrer,c:c}))}catch(e){}
+  if (!c) return;
+  document.querySelectorAll(".cmd code").forEach(function(k){
+    var t = k.textContent;
+    if (t.indexOf("install.ps1") >= 0) k.textContent = t.replace("irm https://", function(){ return "$env:TS_C='" + c + "'; irm https://"; });
+    else if (t.indexOf("install.sh | sh") >= 0) k.textContent = t.replace("| sh", "| TS_C=" + c + " sh");
+  });
+  var l = document.querySelector("a.lang");
+  if (l) l.setAttribute("href", l.getAttribute("href") + "?c=" + c);
+})();
+</script>
 </body>
 </html>

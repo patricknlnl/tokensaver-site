@@ -7,8 +7,13 @@ URL="https://tokensaver.ai/marketplace.json"
 DIR="${CLAUDE_CONFIG_DIR:-$HOME/.claude}"
 SET="$DIR/settings.json"
 
-# Count this run (no personal data); never stops the install.
-curl -fsS -m 3 -X POST -H 'Content-Type: text/plain' --data '{"p":"/install.sh","r":""}' https://api.tokensaver.ai/tel >/dev/null 2>&1 || true
+# Count this run (no personal data); never stops the install. When the command copied from the site carried the label of an ad
+# campaign (TS_C), the count says which campaign; the label is kept nowhere.
+C="${TS_C:-}"
+case "$C" in *[!a-z0-9_-]*|[_-]*) C="" ;; esac
+[ "${#C}" -le 24 ] || C=""
+tel() { curl -fsS -m 3 -X POST -H 'Content-Type: text/plain' --data "{\"p\":\"$1\",\"r\":\"\",\"c\":\"$C\"}" https://api.tokensaver.ai/tel >/dev/null 2>&1 || true; }
+tel /install.sh
 
 INSTALLED=0
 if command -v claude >/dev/null 2>&1; then
@@ -46,5 +51,6 @@ else
   echo "Could not change $SET (needs python3 or node). In Claude Code, run: /plugin marketplace add $URL" >&2
   return 1
 fi
+tel /install.sh/klaar
 }
 tokensaver_install
