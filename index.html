@@ -1045,6 +1045,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   });
   var l = document.querySelector("a.lang");
   if (l) l.setAttribute("href", l.getAttribute("href") + "?c=" + c);
+  // the buy button carries the label too; its link is rewritten when the amount changes, so add it at the moment of use
+  var b = document.getElementById("buyBtn");
+  if (b) ["mousedown", "touchstart", "focus", "click"].forEach(function(e){
+    b.addEventListener(e, function(){ if (!/[?&]c=/.test(b.href)) b.href += (b.href.indexOf("?") < 0 ? "?" : "&") + "c=" + c; });
+  });
 })();
 </script>
 </body>
