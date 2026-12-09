@@ -63,7 +63,7 @@ header.nav{position:sticky;top:0;z-index:20;background:rgba(11,14,19,.78);backdr
 @media (max-width:820px){.nav nav{display:none}.lang{margin-left:auto}}
 
 /* sections */
-section{padding:92px 0;border-bottom:1px solid var(--line)}
+section{padding:44px 0;border-bottom:1px solid var(--line)}
 .eyebrow{font-family:var(--mono);font-size:13px;color:var(--acc);letter-spacing:.04em;margin:0 0 10px}
 .eyebrow::before{content:"// "}
 h1,h2,h3{line-height:1.15;letter-spacing:-.02em;margin:0}
@@ -72,33 +72,39 @@ h3{font-size:19px;margin-bottom:6px}
 .lead{color:var(--muted);font-size:18px;max-width:680px;margin:0 0 40px}
 
 /* hero */
-.hero{padding:84px 0 92px}
+.hero{padding:72px 0 56px}
 .hero .grid{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
 .hero h1{font-size:clamp(36px,5.6vw,60px);margin-bottom:20px}
 .hero h1 .g{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p.sub{font-size:19px;color:var(--muted);margin:0 0 28px;max-width:560px}
 .cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:30px}
-.tops-hd{display:flex;align-items:center;gap:12px;max-width:600px;margin:0 0 10px;font:600 11.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
-.tops-hd::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line2),transparent)}
-.tops{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:600px}
-.top{position:relative;display:flex;flex-direction:column;gap:6px;padding:18px 20px 16px;border:1px solid rgba(126,226,168,.3);border-radius:16px;background:linear-gradient(165deg,rgba(126,226,168,.14),rgba(126,226,168,.02) 60%),var(--panel);box-shadow:0 10px 30px -18px rgba(126,226,168,.45);text-decoration:none;color:var(--muted);transition:border-color .2s,transform .2s,box-shadow .2s}
-.top.b{border-color:rgba(92,200,255,.3);background:linear-gradient(165deg,rgba(92,200,255,.14),rgba(92,200,255,.02) 60%),var(--panel);box-shadow:0 10px 30px -18px rgba(92,200,255,.45)}
-.top:hover,.top:focus-visible{border-color:var(--acc);transform:translateY(-3px);box-shadow:0 18px 40px -18px rgba(126,226,168,.6);text-decoration:none}
-.top.b:hover,.top.b:focus-visible{border-color:var(--acc2);box-shadow:0 18px 40px -18px rgba(92,200,255,.6)}
-.top .k{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;padding:3px 9px;border-radius:99px;border:1px solid rgba(126,226,168,.35);background:rgba(126,226,168,.1);font:600 10.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--acc)}
-.top .k::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--acc);box-shadow:0 0 8px var(--acc)}
-.top.b .k{border-color:rgba(92,200,255,.35);background:rgba(92,200,255,.1);color:var(--acc2)}
-.top.b .k::before{background:var(--acc2);box-shadow:0 0 8px var(--acc2)}
-.top b{font:800 46px/1 var(--mono);letter-spacing:-.02em;margin:8px 0 2px;background:linear-gradient(90deg,var(--acc),#c7f5db);-webkit-background-clip:text;background-clip:text;color:transparent}
-.top.b b{background:linear-gradient(90deg,var(--acc2),#cfeeff);-webkit-background-clip:text;background-clip:text}
-.top .h{font-size:15.5px;font-weight:600;line-height:1.3;color:var(--text)}
-.top .l{font-size:13px;line-height:1.45;color:var(--muted)}
-.top i{font-style:normal;font-size:13px;font-weight:600;color:var(--acc);margin-top:auto;padding-top:10px}
-.top i::after{content:" →";transition:margin .2s}
-.top:hover i::after{margin-left:4px}
-.top.b i{color:var(--acc2)}
-.tops+.note{margin:10px 0 26px}
-@media (max-width:520px){.tops{grid-template-columns:1fr}.top b{font-size:40px}}
+.hero .grid>div:first-child .free{max-width:560px}
+.bt{margin-top:44px;border:1px solid var(--line2);border-radius:var(--r);background:linear-gradient(165deg,rgba(126,226,168,.06),rgba(126,226,168,0) 40%),var(--panel);padding:22px 24px 14px;box-shadow:0 24px 70px -24px rgba(0,0,0,.7)}
+.bt-hd{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 20px;margin-bottom:12px}
+.bt-hd h2{font-size:20px}
+.bt-hd p{margin:0;font-size:13.5px;color:var(--muted)}
+.bt table{width:100%;border-collapse:collapse}
+.bt th{text-align:left;padding:10px 10px;font:700 13px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--text);border-bottom:1px solid var(--line2)}
+.bt th small{display:block;margin-top:3px;font:500 12px var(--mono);letter-spacing:0;text-transform:none;color:var(--muted)}
+.bt td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+.bt tr:last-child td{border-bottom:0}
+.bt tbody tr{transition:background .15s}
+.bt tbody tr:hover{background:rgba(126,226,168,.04)}
+.bt td.t b{display:block;font-size:15px;color:var(--text)}
+.bt td.t a{color:inherit}
+.bt td.t span{font-size:12.5px;color:var(--dim)}
+.bt td.ok{font:600 13.5px var(--mono);color:var(--acc);white-space:nowrap}
+.bt td.ok span{display:block;font:500 11.5px var(--sans);color:var(--dim)}
+.bt .v{display:flex;align-items:center;gap:14px;white-space:nowrap}
+.bt .v span{min-width:132px;font:500 13.5px var(--mono);color:var(--muted)}
+.bt td:nth-child(4) .v span{min-width:150px}
+.bt .v span i{font-style:normal;color:var(--text)}
+.bt .v b{min-width:72px;text-align:center;padding:5px 10px;border-radius:9px;font:800 20px/1 var(--mono);letter-spacing:-.02em;color:#06140c;background:var(--acc);box-shadow:0 0 18px rgba(126,226,168,.25)}
+.bt .v.na span{color:var(--dim);font-family:var(--sans);font-size:12.5px}
+.bt .note{margin:10px 0 0}
+@media (max-width:760px){.bt{padding:16px 12px 10px}.bt th:nth-child(2),.bt td.ok{display:none}.bt .v{flex-direction:column;align-items:flex-start;gap:6px}.bt .v b{font-size:16px;min-width:0}}
+.hero-r .free{margin-bottom:18px}
+.hero-r .cta{margin-bottom:0}
 .free{border:1px solid rgba(126,226,168,.45);background:rgba(126,226,168,.06);border-radius:12px;padding:14px 16px;margin:0 0 22px;max-width:560px}
 .free-hd{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
 .free-hd b{color:var(--acc);font-size:16px}
@@ -277,7 +283,7 @@ summary:focus-visible{outline:2px solid var(--acc2);border-radius:10px}
 .bench .hard h3{margin:0 0 4px;font-size:19px}
 .bench .hard .sub{margin:0 0 14px;color:var(--muted);font-size:14px}
 .bench .hard table{border-collapse:collapse;width:100%;font-size:14.5px}
-.bench .hard th{text-align:left;font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--dim);padding:0 12px 8px 0;border-bottom:1px solid var(--line2)}
+.bench .hard th{text-align:left;font:700 13px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--text);padding:0 12px 8px 0;border-bottom:1px solid var(--line2)}
 .bench .hard td{padding:11px 12px 11px 0;border-bottom:1px solid var(--line);color:var(--muted);white-space:nowrap}
 .bench .hard td:first-child{color:var(--text);font-weight:600}
 .bench .hard td.m{color:var(--text);font-family:var(--mono)}
@@ -286,21 +292,41 @@ summary:focus-visible{outline:2px solid var(--acc2);border-radius:10px}
 .bench .hard tr:last-child td{border-bottom:0}
 .bench .hard .tw{overflow-x:auto}
 .bench .hard .note{margin:12px 0 0}
+.bench .lt .ltbig{letter-spacing:0;display:flex;flex-wrap:wrap;gap:10px 34px;align-items:baseline;margin:14px 0 12px;padding:14px 20px;border-radius:10px;background:linear-gradient(135deg,rgba(126,226,168,.16),rgba(92,200,255,.08));border:1px solid rgba(126,226,168,.4)}
+.bench .lt .ltbig span{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.bench .lt .ltbig em{font:500 14px/1.3 var(--sans);letter-spacing:0;font-style:normal;color:var(--text)}
+.bench .lt .ltbig b{display:inline-block;font:700 38px/1 var(--mono);color:var(--acc);letter-spacing:-.02em}
+.bench .lt .ltbig i{font:13px var(--mono);font-style:normal;color:var(--muted)}
+.bench .lt details{margin-top:10px}
+.bench .lt summary{cursor:pointer;color:var(--muted);font-size:13.5px}
+.bench .lt details .tasks{margin-top:12px}
+.bench .lt .tasks{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:6px 24px;margin:0 0 18px;padding:0;font-size:13.5px;color:var(--muted)}
+.bench .lt .tasks b{color:var(--text);font-weight:600}
+.bench .lt .tasks span{font-family:var(--mono);color:var(--dim)}
+.bench .lt .tasks em{font-style:normal;font-family:var(--mono);color:var(--acc)}
+@media (max-width:620px){.bench .lt .tasks{grid-template-columns:1fr}}
 .bench .hex{margin-top:28px;padding:22px 24px 18px}
 .bench .hex h3{margin:0 0 4px;font-size:19px}
 .bench .hex .sub{margin:0 0 16px;color:var(--muted);font-size:14px}
 .bench .hex .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .bench .hex .hp{margin:0}
 .bench .hex .box{position:relative;aspect-ratio:1;overflow:hidden;border-radius:10px;border:1px solid var(--line);background:#0b0e17}
-.bench .hex .hp.m .box{border-color:rgba(126,226,168,.45)}
 .bench .hex .box iframe{position:absolute;left:0;top:0;width:600px;height:600px;border:0;transform-origin:0 0}
-.bench .hex figcaption{display:flex;justify-content:space-between;gap:8px;margin-top:8px;font:13px var(--mono);color:var(--muted)}
-.bench .hex .hp.m figcaption b{color:var(--acc)}
-.bench .hex figcaption b{color:var(--text);font-weight:600}
+.bench .hex .hp figcaption{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 10px}
+.bench .hex .hp figcaption b{padding:6px 13px;border-radius:999px;font:700 12.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.bench .hex .hp.m figcaption b{background:var(--acc);color:#06140c;box-shadow:0 0 18px rgba(126,226,168,.35)}
+.bench .hex .hp.z figcaption b{border:1px solid #3a4352;color:var(--muted)}
+.bench .hex .hp figcaption span{font:600 15px var(--mono);white-space:nowrap}
+.bench .hex .hp.m figcaption span{color:var(--acc)}
+.bench .hex .hp.z figcaption span{color:var(--muted)}
+.bench .hex .hp.m .box{border:2px solid var(--acc);box-shadow:0 0 0 4px rgba(126,226,168,.10),0 0 36px rgba(126,226,168,.22)}
+.bench .hex .hp.z .box{border:2px solid #2b3240}
+.bench .hex .two{gap:22px}
 .bench .hex .win{display:flex;flex-wrap:wrap;gap:12px 36px;align-items:baseline;margin:0 0 18px;padding:16px 20px;border-radius:10px;background:linear-gradient(135deg,rgba(126,226,168,.16),rgba(92,200,255,.08));border:1px solid rgba(126,226,168,.4)}
 .bench .hex .win span{font:15px var(--mono);color:var(--muted)}
 .bench .hex .win b{display:inline-block;margin-right:8px;font:700 44px/1 var(--mono);color:var(--acc);letter-spacing:-.02em}
 .bench .hex .note{margin:10px 0 0}
+.film .hex{margin-top:0}
 @media (max-width:520px){.bench .hex .two{grid-template-columns:1fr}}
 .bench details{margin-top:16px}
 .bench details .set{padding:0 20px 18px;color:var(--muted);font-size:14px}
@@ -332,6 +358,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.bacc{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}.bacc>div{border:1px solid var(--line2);border-radius:12px;padding:12px 14px;background:rgba(255,255,255,.02)}.bacc b{display:block;font:800 26px var(--mono);color:var(--acc);line-height:1.1}.bacc span{display:block;font-size:12.5px;color:var(--muted);margin-top:4px;line-height:1.4}@media(max-width:640px){.bacc{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -361,12 +388,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <p class="eyebrow">Claude Code plugin &middot; free to install</p>
       <h1>Claude works more efficiently.<br><span class="g">Same quality, lower cost.</span></h1>
       <p class="sub">On Pro or Max you work longer within your limit. On the API your bill drops. tokensaver.ai works inside Claude Code and does what you cannot do by hand: it reads files as images, turns a long file into a map first, and keeps the cache warm while you pause. Same Claude, same result.</p>
-      <p class="tops-hd">Proven on real work</p>
-      <div class="tops">
-        <a class="top" href="#test"><span class="k">Measured &middot; SWE mini</span><b>&minus;61%</b><span class="h">Same result, 61% cheaper</span><span class="l">Opus 5.5 at max: 50 of 50 bugs solved, $98 &rarr; $38, 58% less time*</span><i>See the test</i></a>
-        <a class="top b" href="#beeld"><span class="k">Measured &middot; Fable</span><b><span data-c="beeld">5.2</span>&times;</b><span class="h">Reads files as a picture, not as text</span><span class="l">On Fable that takes 5.2&times; fewer tokens to understand the file. Same answer, a fifth of the price.</span><i>How it works</i></a>
-      </div>
-      <p class="note">Checked locally with the SWE-bench tests (Windows); not an official SWE-bench score. The 61% is with the lean instruction at thinking level max (paid feature); the free version gave 13%. Measured with plugin 0.60.5.</p>
+    </div>
+    <div class="hero-r">
       <div class="free">
         <div class="free-hd"><b>Free download</b><span>no account, no credit needed, keeps working forever</span></div>
         <div class="cmd"><code>irm https://tokensaver.ai/install.ps1 | iex</code><button class="copy" type="button">copy</button></div>
@@ -377,23 +400,26 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         <a class="btn sec" href="#rekenhulp">Calculate your savings</a>
       </div>
     </div>
-    <div class="term" aria-label="Example of a session with tokensaver.ai">
-      <div class="bar"><i></i><i></i><i></i><span>claude — ~/project</span></div>
-<pre id="heroTerm"><span class="dim"># example, for illustration</span>
-<span class="acc">&gt;</span> where is the session token checked?
+  </div>
+  <div class="wrap"><div class="bt" id="benchmark"><div class="bt-hd"><h2>Benchmark: same task, with and without</h2><p>Same model, same effort (max), same task. Only tokensaver.ai on or off.</p></div><table><thead><tr><th>Test</th><th>Solved</th><th>Cost<small>without &rarr; with</small></th><th>Time<small>without &rarr; with</small></th></tr></thead><tbody><tr><td class="t"><a href="#test"><b>50 real bugs</b></a><span>SWE mini &middot; Opus 5.5 &middot; effort max</span></td><td class="ok">50/50<span>both</span></td><td><div class="v"><span>$98.26 &rarr; <i>$37.97</i></span><b>&minus;61%</b></div></td><td><div class="v"><span>9.0 h &rarr; <i>3.8 h</i></span><b>&minus;58%</b></div></td></tr><tr><td class="t"><a href="#test"><b>5 hardest bugs</b></a><span>SWE-bench Verified &middot; Opus 5.5 &middot; effort max</span></td><td class="ok">5/5<span>both</span></td><td><div class="v"><span>$22.72 &rarr; <i>$10.86</i></span><b>&minus;52%</b></div></td><td><div class="v"><span>102 min &rarr; <i>65 min</i></span><b>&minus;36%</b></div></td></tr><tr><td class="t"><a href="#test"><b>5 hardest bugs</b></a><span>SWE-bench Verified &middot; Fable 5.2 &middot; effort max</span></td><td class="ok">5/5<span>both</span></td><td><div class="v"><span>$79.80 &rarr; <i>$43.60</i></span><b>&minus;45%</b></div></td><td><div class="v"><span>240 min &rarr; <i>129 min</i></span><b>&minus;46%</b></div></td></tr><tr><td class="t"><a href="#zeshoek"><b>Build the hexagon page</b></a><span>YouTube test &middot; Opus 5.5 &middot; effort max</span></td><td class="ok">17/17<span>both</span></td><td><div class="v"><span>$5.96 &rarr; <i>$2.80</i></span><b>&minus;53%</b></div></td><td><div class="v"><span>35 min &rarr; <i>14 min</i></span><b>&minus;59%</b></div></td></tr><tr><td class="t"><a href="#lettertest"><b>Count characters, exactly</b></a><span>8 tasks &middot; Opus 5.5 &middot; effort max</span></td><td class="ok">8/8<span>both</span></td><td><div class="v"><span>$3.32 &rarr; <i>$1.95</i></span><b>&minus;41%</b></div></td><td><div class="v"><span>10.3 min &rarr; <i>5.7 min</i></span><b>&minus;45%</b></div></td></tr><tr><td class="t"><a href="#lettertest"><b>Count characters, exactly</b></a><span>8 tasks &middot; Sonnet 5.5 &middot; effort max</span></td><td class="ok">8/8<span>both</span></td><td><div class="v"><span>$1.56 &rarr; <i>$1.07</i></span><b>&minus;31%</b></div></td><td><div class="v"><span>6.7 min &rarr; <i>4.8 min</i></span><b>&minus;29%</b></div></td></tr></tbody></table><p class="note">One run per side. Cost is token value at API prices. SWE tasks checked locally with the SWE-bench tests (Windows), not an official SWE-bench score. SWE mini with plugin 0.60.5 and the lean instruction (paid), the rest 0.61.4.</p></div></div>
+</section>
 
-<span class="acc2">●</span> Read <span class="muted">src/server/auth.ts</span>
-  <span class="vio">map</span> <span class="muted">long file → overview first</span>
-  <span class="dim">├─</span> imports, types
-  <span class="dim">├─</span> createSession()
-  <span class="dim">├─</span> <span class="warn">verifyToken()</span>   <span class="dim">← relevant</span>
-  <span class="dim">└─</span> refresh, logout
-
-<span class="acc2">●</span> Read <span class="muted">only verifyToken()</span>
-  <span class="acc">✓</span> found, rest of the file not read
-
-<span class="acc">&gt;</span> <span class="cur"></span></pre>
-    </div>
+<section id="film" class="bench film">
+  <div class="wrap">
+    <div class="card hex reveal" id="zeshoek"><h3>Ten balls in a rotating hexagon, built by Claude Code</h3><p class="sub">The well-known YouTube model test, done the way you really work: Claude Code writes the page, opens it in a browser and fixes it until it is right. Below run the two pages the model built. Opus 5.5, effort max.</p><p class="win" id="hexWin"></p><div class="two"><figure class="hp m"><figcaption><b>With tokensaver.ai</b><span id="hexM"></span></figcaption><div class="box"><iframe src="/zeshoek/met.html" title="Page built with the plugin" scrolling="no"></iframe></div></figure><figure class="hp z"><figcaption><b>Without</b><span id="hexZ"></span></figcaption><div class="box"><iframe src="/zeshoek/zonder.html" title="Page built without the plugin" scrolling="no"></iframe></div></figure></div><p class="dim note"><span id="hexRuns"></span>. Opus 5.5 at thinking level max, plugin 0.61.4, the same task for both sides, 17 checks in a real browser fixed in advance. Amounts are token value at API prices.</p></div>
+<script>
+// Zeshoek-test: one row per run, [with, without]. Add a run here; the rest follows.
+var HEX=[{usd:[2.80,5.96],sec:[855,2088],ok:[17,17],of:17}];
+(function(){var s=function(k,i){return HEX.reduce(function(a,r){return a+r[k][i]},0)},D=".",
+u=function(v){return "$"+v.toFixed(2).replace(".",D)},m=function(v){return Math.round(v/60)+" min"},
+pc=function(a,b){return Math.round((1-a/b)*100)},n=HEX.length,
+c=function(i){return u(s("usd",i))+" &middot; "+m(s("sec",i))+" &middot; "+HEX.map(function(r){return r.ok[i]+"/"+r.of}).join(" + ")};
+document.getElementById("hexM").innerHTML=c(0);document.getElementById("hexZ").innerHTML=c(1);
+document.getElementById("hexWin").innerHTML="<span><b>&minus;"+pc(s("usd",0),s("usd",1))+"%</b>cost</span><span><b>&minus;"+pc(s("sec",0),s("sec",1))+"%</b>time</span>";
+document.getElementById("hexRuns").innerHTML=n==1?"One run per side":"{n} runs per side, added up".replace("{n}",n);
+var f=function(){[].forEach.call(document.querySelectorAll(".hex .box"),function(b){b.firstChild.style.transform="scale("+b.clientWidth/600+")"})};
+f();addEventListener("resize",f);})();
+</script>
   </div>
 </section>
 
@@ -409,105 +435,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <div class="step reveal"><span class="n">02</span><h3>A map instead of the whole file</h3><p>Every long file and every earlier chat becomes a map by itself. Claude then reads only the part it needs. You do not have to point anything out.</p></div>
       <div class="step reveal"><span class="n">03</span><h3>Lean at every step, by itself</h3><p>It works inside Claude Code: short output, a cache kept warm while you pause, side work on a cheaper model. <a href="#test">In our test</a>: 50 of 50 bugs solved, 61% cheaper.</p></div>
     </div>
-
-    <div class="codegrid">
-      <div class="term reveal">
-        <div class="tabs" role="tablist" aria-label="Examples">
-          <button role="tab" aria-selected="true" data-tab="kaart">map</button>
-          <button role="tab" aria-selected="false" data-tab="browser">lean browser</button>
-          <button role="tab" aria-selected="false" data-tab="uit">delegation</button>
-        </div>
-<pre data-pane="kaart"><span class="dim"># long file or old chat: map first</span>
-<span class="acc">$</span> kaart <span class="muted">session-yesterday.jsonl</span> find <span class="warn">migration</span>
-
-  <span class="vio">overview</span>
-  <span class="dim">§1</span> project setup
-  <span class="dim">§2</span> database schema
-  <span class="dim">§3</span> <span class="warn">migration</span> to new tables  <span class="acc">← match</span>
-  <span class="dim">§4</span> tests and wrap-up
-
-<span class="acc">$</span> kaart <span class="muted">session-yesterday.jsonl</span> 3
-  <span class="acc">✓</span> only §3 in the context</pre>
-<pre data-pane="browser" hidden><span class="dim"># lean browser: no full page dump</span>
-<span class="acc">&gt;</span> open localhost:3000/login
-
-  <span class="vio">heading</span>  Sign in
-  <span class="vio">field</span>    email         [ ]
-  <span class="vio">field</span>    password      [ ]
-  <span class="vio">button</span>   Sign in
-  <span class="vio">message</span>  <span class="red">Incorrect password</span>
-
-  <span class="acc">✓</span> only what you need to test</pre>
-<pre data-pane="uit" hidden><span class="dim"># delegation to a helper agent (paid)</span>
-<span class="acc">●</span> Agent <span class="muted">"find all calls to verifyToken"</span>
-  model           <span class="acc2">cheaper</span>
-  thinking level  <span class="acc2">lower</span>
-  <span class="dim">… searches the codebase …</span>
-  <span class="acc">✓</span> returned: 4 places, with line numbers
-
-<span class="dim"># the main session gets only the conclusion,</span>
-<span class="dim"># not all the files that were read</span></pre>
-      </div>
-
-      <div class="term reveal">
-        <div class="bar"><i></i><i></i><i></i><span>/tokensaver</span></div>
-<pre><span class="dim"># activate credit</span>
-<span class="acc">&gt;</span> /tokensaver credit <span class="warn">&lt;code&gt;</span>
-
-  <span class="acc">✓</span> credit active. <span class="muted">now also on:</span>
-
-  file as image    <span class="acc2"><span data-c="beeld">5.2</span>× fewer on Fable</span>
-  lean at max      <span class="acc2"><span data-c="pct">61</span>% cheaper in test</span>
-  cache kept warm  <span class="acc2">no paying twice</span>
-
-  <span class="muted">+ helpers on a cheaper model</span>
-  <span class="muted">+ one review per build</span>
-
-  <span class="dim">── example ───────────────────────</span>
-  you save  $100  <span class="dim">████████████████████</span>
-  you pay     <span class="warn">$5</span>  <span class="warn">█</span>
-  you keep   $95  <span class="acc">███████████████████</span>
-
-  <span class="muted">always <span data-c="fee">5</span>% of what you save, never more</span></pre>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- BEFORE / AFTER -->
-<section id="context">
-  <div class="wrap">
-    <p class="eyebrow">before / after</p>
-    <h2>What ends up in your context</h2>
-    <p class="lead">Every turn, the model rereads the whole context. What you leave out, you also don't pay for on every following turn.</p>
-    <div class="ba">
-      <div class="card reveal">
-        <h3>Without<span class="tag bad">everything</span></h3>
-        <p class="muted" style="margin:0;font-size:14.5px">Whole files, full output, complete pages.</p>
-        <div class="ctx" id="ctxBefore">
-          <span class="lbl">context window</span>
-          <div class="blk sys">system + chat</div>
-          <div class="blk file" style="flex:3.2">auth.ts — whole file <small>read</small></div>
-          <div class="blk out" style="flex:2">npm test — full output <small>read</small></div>
-          <div class="blk web" style="flex:2.4">web page — full dump <small>read</small></div>
-          <div class="blk file" style="flex:1.4">yesterday's chat — all of it <small>read</small></div>
-        </div>
-      </div>
-      <div class="card reveal">
-        <h3>With tokensaver.ai<span class="tag good">what's needed</span></h3>
-        <p class="muted" style="margin:0;font-size:14.5px">Map, only the lines needed, short output, lean browser.</p>
-        <div class="ctx" id="ctxAfter">
-          <span class="lbl">context window</span>
-          <div class="blk sys">system + chat</div>
-          <div class="blk ok">auth.ts — map + verifyToken() <small>map</small></div>
-          <div class="blk ok">npm test — errors only <small>short</small></div>
-          <div class="blk ok">web page — buttons, fields, messages <small>lean</small></div>
-          <div class="blk ok">yesterday's chat — §3 <small>map</small></div>
-          <div class="blk free">room to spare</div>
-        </div>
-      </div>
-    </div>
-    <p class="dim" style="font-size:12.5px;margin:14px 0 0">Schematic, for illustration; the proportions are not a measurement.</p>
   </div>
 </section>
 
@@ -525,20 +452,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <p class="dim note"><span id="benchNote"></span> <a id="benchRaw" href="#">Raw data per bug (JSON)</a></p>
     <details><summary>Test settings</summary><div class="set"><table><tr><td>Program</td><td>Claude Code 2.1.335, non-interactive (<code>claude -p</code>)</td></tr><tr><td>Model</td><td><code id="benchModel">claude-opus-5-5</code>, <span id="benchLvl">thinking level max (<code>--effort max</code>)</span></td></tr><tr><td>Limits</td><td>at most 150 turns and 30 minutes per bug</td></tr><tr><td>Tools</td><td><span id="benchTools">free shell, the plugin installed from the marketplace like a customer would. No internet</span></td></tr><tr><td>Task</td><td>the GitHub issue, with: "Make the smallest correct change to the library code; do not modify or add test files."</td></tr><tr><td>Plugin</td><td><span id="benchPlug">only on the "with" side: tokensaver.ai 0.60.5 plus a short working instruction that is only sent when Claude works at thinking level max (passed then with <code>--append-system-prompt</code>). Since 0.60.11 that instruction is built into the plugin as "Lean instruction at thinking level max"; since 0.60.12 it is a paid feature (credit or licence). Without it the plugin side cost $85.22 (13% cheaper)</span></td></tr><tr><td>Runs</td><td><span id="benchRuns">1 per side per bug, 50 bugs, checked with the SWE-bench tests. Without the plugin 5 runs were stopped after 30 minutes (with: 0); their cost was recalculated from the chat file and is more likely too low</span></td></tr></table><p style="margin:0;padding:0">Published SWE-bench scores come from heavier setups (larger output budgets, all 500 bugs, sometimes many attempts) and are not comparable with these percentages. This setup is lighter and cheaper, but exactly the same for both sides.</p></div></details>
     <div class="card hard reveal"><h3>Five of the hardest bugs from SWE-bench Verified, at thinking level max</h3><p class="sub">Three estimated at more than 4 hours of human work, two at 1 to 4 hours.</p><div class="tw"><table><thead><tr><th>Model</th><th>With tokensaver.ai</th><th>Without</th><th>Saves</th><th>Solved</th></tr></thead><tbody><tr><td>Fable 5.2</td><td class="m">$43.60 · 129 min</td><td class="z">$79.80 · 240 min</td><td class="d">&minus;45% cost · &minus;46% time</td><td>5/5 and 5/5</td></tr><tr><td>Opus 5.5</td><td class="m">$10.86 · 65 min</td><td class="z">$22.72 · 102 min</td><td class="d">&minus;52% cost · &minus;36% time</td><td>5/5 and 5/5</td></tr></tbody></table></div><p class="dim note">Plugin 0.61.4, December 9, 2026, one run per side. Amounts are token value at API prices. Checked locally with the SWE-bench tests (Windows); not an official SWE-bench score.</p></div>
-    <div class="card hex reveal" id="zeshoek"><h3>Ten balls in a rotating hexagon, built by Claude Code</h3><p class="sub">The well-known YouTube model test, done the way you really work: Claude Code writes the page, opens it in a browser and fixes it until it is right. Below run the two pages the model built.</p><p class="win" id="hexWin"></p><div class="two"><figure class="hp m"><div class="box"><iframe src="/zeshoek/met.html" title="Page built with the plugin" sandbox="allow-scripts" loading="lazy" scrolling="no"></iframe></div><figcaption><b>With tokensaver.ai</b><span id="hexM"></span></figcaption></figure><figure class="hp z"><div class="box"><iframe src="/zeshoek/zonder.html" title="Page built without the plugin" sandbox="allow-scripts" loading="lazy" scrolling="no"></iframe></div><figcaption><b>Without</b><span id="hexZ"></span></figcaption></figure></div><p class="dim note"><span id="hexRuns"></span>. Opus 5.5 at thinking level max, plugin 0.61.4, the same task for both sides, 17 checks in a real browser fixed in advance. Amounts are token value at API prices.</p></div>
-<script>
-// Zeshoek-test: one row per run, [with, without]. Add a run here; the rest follows.
-var HEX=[{usd:[2.80,5.96],sec:[855,2088],ok:[17,17],of:17}];
-(function(){var s=function(k,i){return HEX.reduce(function(a,r){return a+r[k][i]},0)},D=".",
-u=function(v){return "$"+v.toFixed(2).replace(".",D)},m=function(v){return Math.round(v/60)+" min"},
-pc=function(a,b){return Math.round((1-a/b)*100)},n=HEX.length,
-c=function(i){return u(s("usd",i))+" &middot; "+m(s("sec",i))+" &middot; "+HEX.map(function(r){return r.ok[i]+"/"+r.of}).join(" + ")};
-document.getElementById("hexM").innerHTML=c(0);document.getElementById("hexZ").innerHTML=c(1);
-document.getElementById("hexWin").innerHTML="<span><b>&minus;"+pc(s("usd",0),s("usd",1))+"%</b>cost</span><span><b>&minus;"+pc(s("sec",0),s("sec",1))+"%</b>time</span>";
-document.getElementById("hexRuns").innerHTML=n==1?"One run per side":"{n} runs per side, added up".replace("{n}",n);
-var f=function(){[].forEach.call(document.querySelectorAll(".hex .box"),function(b){b.firstChild.style.transform="scale("+b.clientWidth/600+")"})};
-f();addEventListener("resize",f);})();
-</script>
+    <div class="card hard lt reveal" id="lettertest"><h3>Reads cheaper, still counts exactly</h3><p class="sub">8 tricky tasks in 134,524 characters full of <code>l I 1 O 0</code>: counting letters, copying 40-character keys, finding the one odd character. Reading only, no code.</p><div class="ltbig"><span><b>8/8</b><em>exact, image on</em></span><span><b>&minus;41%</b><em>Opus 5.5 <i>$1.95 vs $3.32</i></em></span><span><b>&minus;31%</b><em>Sonnet 5.5 <i>$1.07 vs $1.56</i></em></span></div><details><summary>The eight tasks and answers</summary><ul class="tasks"><li><b>Count the letter q</b><em> <span>60 lines, 3,492 chars</em></span> &rarr; <em>124</em></li><li><b>Count the word &ldquo;barrier&rdquo;</b><em> <span>250 lines, 15,880 chars</em></span> &rarr; <em>60</em></li><li><b>Odd character in 80 key pairs</b><em> <span>240 lines, 11,760 chars</em></span> &rarr; <em>pair 51, position 25</em></li><li><b>Copy a 40-character key</b><em> <span>400 lines, 42,312 chars</em></span> &rarr; <em>exact</em></li><li><b>Add up amounts with status FAILED</b><em> <span>200 lines, 6,268 chars</em></span> &rarr; <em>9766.21</em></li><li><b>Copy a 48-character JSON value</b><em> <span>602 lines, 15,416 chars</em></span> &rarr; <em>exact</em></li><li><b>Count rows named <code>modern_Il1O0</code></b> <span>400 lines, 8,196 chars</em></span> &rarr; <em>19</em></li><li><b>Character at line 159, position 47</b><em> <span>400 lines, 31,200 chars</em></span> &rarr; <em>l</em></li></ul></details><p class="dim note">Without the plugin also 8/8. Where every character must be right, the plugin has Claude check those lines as text. Effort max, plugin 0.61.4, one run per task per side; answers fixed in advance. On Sonnet everything goes as text.</p></div>
   </div>
 </section>
 <script>var BENCH=[{"name":"Opus 5.5 · max","mid":"claude-opus-5-5","version":"0.60.5","date":"2026-12-07","img":null,"usd":[37.97,98.26],"tok":null,"time":[3.8,9.0],"ok":[50,50,50],"data":"/bench/opus-5-5-max.json","bugs":[["django__django-11790",0.260975,1.056105],["django__django-11815",0.171223,0.957222],["django__django-11848",0.24183,1.055649],["django__django-11880",0.228973,0.710556],["django__django-11885",1.073431,3.1],["django__django-11951",0.144228,0.99415],["django__django-11964",0.204958,1.362657],["django__django-11999",0.278284,0.76986],["django__django-12039",0.297426,0.639795],["django__django-12050",0.21611,0.584241],["django__django-12143",0.154774,0.754044],["django__django-12155",0.496537,0.988505],["django__django-12193",0.223944,0.80829],["django__django-12209",0.474143,1.625281],["django__django-12262",0.309491,0.694759],["django__django-12273",0.696349,4.69],["django__django-12276",0.350118,0.802848],["django__django-12304",0.311923,1.4304],["django__django-12308",0.450088,0.83171],["django__django-12325",0.673523,2.870746],["django__django-12406",0.422137,1.658279],["django__django-12708",0.456897,1.141669],["django__django-12713",0.231983,0.807652],["django__django-12774",0.274606,0.837806],["django__django-9296",0.123447,0.730242],["sphinx-doc__sphinx-10323",0.184294,0.909176],["sphinx-doc__sphinx-10435",0.337958,1.766936],["sphinx-doc__sphinx-10466",0.6046,1.799049],["sphinx-doc__sphinx-10673",2.541558,3.977348],["sphinx-doc__sphinx-11510",2.213731,6.08],["sphinx-doc__sphinx-7590",1.861581,3.244714],["sphinx-doc__sphinx-7748",3.291448,5.74082],["sphinx-doc__sphinx-7757",0.23035,1.074924],["sphinx-doc__sphinx-7985",1.944076,2.543841],["sphinx-doc__sphinx-8035",1.347595,4.237621],["sphinx-doc__sphinx-8056",0.95512,1.484119],["sphinx-doc__sphinx-8265",0.413611,2.266677],["sphinx-doc__sphinx-8269",0.232775,0.914892],["sphinx-doc__sphinx-8475",0.133624,1.112338],["sphinx-doc__sphinx-8548",4.73276,7.84],["sphinx-doc__sphinx-8551",1.017146,3.845796],["sphinx-doc__sphinx-8638",0.621391,2.068268],["sphinx-doc__sphinx-8721",0.296632,1.50854],["sphinx-doc__sphinx-9229",1.936987,3.910628],["sphinx-doc__sphinx-9230",0.435924,1.575527],["sphinx-doc__sphinx-9281",0.260269,0.990476],["sphinx-doc__sphinx-9320",0.21281,0.71993],["sphinx-doc__sphinx-9367",0.169483,0.720687],["sphinx-doc__sphinx-9461",2.980622,5.09],["sphinx-doc__sphinx-9698",0.248757,0.931303]],"set":{"lvl":"thinking level max (<code>--effort max</code>)","tools":"free shell, the plugin installed from the marketplace like a customer would. No internet","plugin":"only on the \"with\" side: tokensaver.ai 0.60.5 plus a short working instruction that is only sent when Claude works at thinking level max (passed then with <code>--append-system-prompt</code>). Since 0.60.11 that instruction is built into the plugin as \"Lean instruction at thinking level max\"; since 0.60.12 it is a paid feature (credit or licence). Without it the plugin side cost $85.22 (13% cheaper)","runs":"1 per side per bug, 50 bugs, checked with the SWE-bench tests. Without the plugin 5 runs were stopped after 30 minutes (with: 0); their cost was recalculated from the chat file and is more likely too low"}}],BT={"eyebrow": "measured", "h2": "SWE mini: same score, lower cost", "lead": "We ran Claude Code on SWE mini: 50 real bugs from django and sphinx. Every bug twice, the same model and the same tools: once with tokensaver.ai, once without. Result: the same number of bugs solved (50 of 50), for 61% less money. One run per side, no repeats.", "with_": "With tokensaver.ai", "without": "Without", "m_usd": "Cost", "m_tok": "Tokens processed", "m_ok": "Bugs solved", "cheaper": "cheaper", "fewer": "fewer", "same": "same score", "spread": "Cost, added up over 50 bugs", "spread_sub": "Green: with tokensaver.ai. Grey: without. The gap keeps growing, bug after bug. 1 run per side (with and without), 50 bugs, no repeats.", "cheaper_at": "cheaper at {n} of {t} bugs", "median": "median {p}%", "note": "Checked locally with the SWE-bench tests (Windows); not an official SWE-bench score. {m}, 1 run per side, list prices.", "raw": "Raw data per bug (JSON)", "of": "of", "mln": "M", "k": "k", "out_ok": "Result{m}: the same number of bugs solved ({a} of {t}), for {p}% less money.", "out_diff": "Result{m}: {a} of {t} bugs solved with, {b} without, for {p}% less money.", "out_wait": "Result{m}: {p}% less money; the number of bugs solved is still being checked.", "checking": "still being checked", "img_off": "text as image off", "img_on": "text as image on", "m_time": "Compute time", "less_time": "less time", "hrs": " h"};</script>
@@ -550,6 +464,8 @@ f();addEventListener("resize",f);})();
       <p class="eyebrow">file as image</p>
       <h2>Text as image:<br><span class="acc"><span data-c="beeld">5.2</span>× fewer tokens</span> on Fable</h2>
       <p class="muted">To understand what a file does, the model doesn't need to read it as text. tokensaver.ai passes the file as an image, and on Fable that costs <span data-c="beeld">5.2</span>× fewer tokens. For lines you need verbatim, such as a number, a name or a line you're about to edit, Claude simply reads those lines as text.</p>
+      <div class="bacc"><div><b>100%</b><span>correct: 60 of 60 questions, as an image just as well as as text</span></div><div><b>6</b><span>unseen files: Python code (450 lines), legal text, logs; up to 33 kB</span></div><div><b>79%</b><span>fewer tokens than as text in this test</span></div></div>
+      <p class="dim" style="font-size:12.5px;margin:8px 0 0">Blind test on Fable, 3 December 2026: per file 20 questions on literal numbers, amounts, case numbers, names and times, plus questions on the content. The reader never saw the answers; a script graded them.</p>
       <div class="field" style="margin-top:26px">
         <label for="fileTok">File of <output id="fileTokOut" class="mono">10,000</output> tokens as text</label>
         <input type="range" id="fileTok" min="1000" max="100000" step="1000" value="10000">
