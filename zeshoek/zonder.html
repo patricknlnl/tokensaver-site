@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ten balls in a rotating hexagon</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #0b0f17;
+  }
+  body {
+    display: flex;
+    min-height: 100vh;
+  }
+  #stage {
+    display: block;
+    margin: auto;   /* centred, but never pushed off-screen in a small window */
+  }
+</style>
+</head>
+<body>
+<canvas id="stage" width="600" height="600" role="img"
+        aria-label="Ten balls bouncing inside a slowly rotating hexagon"></canvas>
+<script>
+"use strict";
+/*
+ * Ten balls inside a slowly rotating regular hexagon.
+ *
+ * Physics (fixed time step of 1/600 s):
+ *   - gravity and a little air friction act on every ball;
+ *   - balls are solid spheres with spin, so contact friction makes them roll;
+ *   - contacts are solved with sequential impulses: restitution along the normal and
+ *     Coulomb friction along the tangent.  For a wall the relative velocity is taken
+ *     against the wall's own velocity at the contact point (v = omega x r), so the
+ *     rotating hexagon really pushes and drags the balls;
+ *   - after every step a position projection removes any remaining penetration, ending
+ *     with an exact projection into the hexagon, so no ball can ever be outside the
+ *     walls or overlap another ball - also after hours of running.
+ *
+ * Live state for automated checks (canvas pixels / radians):
+ *   window.sim = { balls: [{ x, y, r, ... }], hexagon: { cx, cy, radius, angle } }
+ *   Corner k of the hexagon is at (cx + radius*cos(angle + k*PI/3), cy + radius*sin(angle + k*PI/3)).
+ *   These are the very objects the physics updates and the renderer draws from.
+ */
+(function () {
+  // ===== Canvas =============================================================
+  const canvas = document.getElementById("stage");
+  const ctx = canvas.getContext("2d");
+  const W = canvas.width;
+  const H = canvas.height;
+
+  // ===== Tunables (canvas pixels, seconds, radians) =========================
+  const HEX_RADIUS  = 270;      // centre to corner
+  const SPIN_RATE   = 0.6;      // hexagon angular velocity, rad/s (+ = clockwise on screen)
+  const GRAVITY     = 980;      // px/s^2, straight down the screen
+  const AIR_DRAG    = 0.05;     // 1/s, air friction on ball velocity
+  const SPIN_DRAG   = 0.3;      // 1/s, rolling friction on ball spin
+  const E_WALL      = 0.9;      // restitution ball-wall
+  const E_BALL      = 0.93;     // restitution ball-ball
+  const MU_WALL     = 0.2;      // Coulomb friction ball-wall
+  const MU_BALL     = 0.1;      // Coulomb friction ball-ball
+  const REST_SPEED  = 15;       // px/s; gentler impacts are fully inelastic (no resting jitter)
+  const STEP        = 1 / 600;  // fixed physics time step, s
+  const MAX_ADVANCE = 0.25;     // never simulate more than this in one go, s
+  const VEL_ITERS   = 8;        // impulse solver sweeps per step
+  const MAX_PROJ    = 100;      // position projection sweeps per step (1-3 are normally enough)
+  const SKIN        = 1e-3;     // px of clearance the projection keeps, so contacts never overlap
+  const SPECULATIVE = 0.05;     // px; contacts closer than this take part in the impulse solve
+  const MAX_SPEED   = 2500;     // px/s, safety cap
+  const RADII       = [25, 23, 21, 20, 19, 18, 17, 16, 15, 14];
+
+  // ===== World ==============================================================
+  const COS30 = Math.cos(Math.PI / 6);
+  const TAN30 = Math.tan(Math.PI / 6);
+  const TAU = Math.PI * 2;
+  const APOTHEM = HEX_RADIUS * COS30;              // centre to the middle of a wall
+  const LIN_DAMP = Math.exp(-AIR_DRAG * STEP);
+  const ANG_DAMP = Math.exp(-SPIN_DRAG * STEP);
+
+  const hexagon = { cx: W / 2, cy: H / 2, radius: HEX_RADIUS, angle: 0 };
+  const balls = [];
+  window.sim = { balls: balls, hexagon: hexagon };
+
+  let stepCount = 0;
+
+  // Outward unit normals of the six walls at the current angle.
+  // Wall k joins corner k and corner k+1, so its normal points at angle + (2k+1)*PI/6.
+  const NX = new Float64Array(6);
+  const NY = new Float64Array(6);
+  function updateWalls() {
+    for (let k = 0; k < 6; k++) {
+      const a = hexagon.angle + (2 * k + 1) * Math.PI / 6;
+      NX[k] = Math.cos(a);
+      NY[k] = Math.sin(a);
+    }
+  }
+
+  // ===== Random numbers (optional ?seed=123 makes a run reproducible) ========
+  const seedText = new URLSearchParams(location.search).get("seed") || "";
+  let seed = /^\d+$/.test(seedText) ? Number(seedText) >>> 0
+                                    : (Math.random() * 4294967296) >>> 0;
+  function random() {                               // mulberry32
+    seed = (seed + 0x6D2B79F5) >>> 0;
+    let t = seed;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  }
+
+  // ===== Balls ==============================================================
+  function makeBall(index, r, x, y) {
+    const m = r * r;                                // mass proportional to area
+    const hue = (index * 36 + 8) % 360;
+    return {
+      x: x, y: y, r: r,
+      vx: 0, vy: 0,                                 // velocity, px/s
+      spin: 0,                                      // angular velocity, rad/s (+ = clockwise on screen)
+      turn: random() * TAU,                         // orientation, only used for drawing
+      im: 1 / m,                                    // inverse mass
+      ii: 1 / (0.4 * m * r * r),                    // inverse moment of inertia (solid sphere)
+      color: "hsl(" + hue + ",78%,58%)",
+      light: "hsl(" + hue + ",95%,84%)",
+      dark: "hsl(" + hue + ",70%,28%)"
+    };
+  }
+
+  // How far a ball of radius r at (x, y) stays clear of the nearest wall (negative = through it).
+  function wallClearance(x, y, r) {
+    const px = x - hexagon.cx, py = y - hexagon.cy;
+    let worst = Infinity;
+    for (let k = 0; k < 6; k++) {
+      worst = Math.min(worst, APOTHEM - r - (px * NX[k] + py * NY[k]));
+    }
+    return worst;
+  }
+
+  function isFree(x, y, r, margin, skip) {
+    if (wallClearance(x, y, r) < margin) return false;
+    for (const o of balls) {
+      if (o !== skip && Math.hypot(o.x - x, o.y - y) < o.r + r + margin) return false;
+    }
+    return true;
+  }
+
+  function placeBalls() {
+    updateWalls();
+    const radii = RADII.slice();
+    for (let i = radii.length - 1; i > 0; i--) {      // shuffle the sizes
+      const j = Math.floor(random() * (i + 1));
+      const t = radii[i]; radii[i] = radii[j]; radii[j] = t;
+    }
+    for (let i = 0; i < radii.length; i++) {
+      const r = radii[i];
+      let x = NaN, y = NaN;
+      for (let attempt = 0; attempt < 20000; attempt++) {
+        const tx = hexagon.cx + (random() * 2 - 1) * HEX_RADIUS;
+        const ty = hexagon.cy - APOTHEM + random() * APOTHEM * 1.3;   // upper part
+        if (isFree(tx, ty, r, 8, null)) { x = tx; y = ty; break; }
+      }
+      if (Number.isNaN(x)) {                          // practically impossible: use a ring
+        balls.length = 0;
+        for (let k = 0; k < radii.length; k++) {
+          const a = k / radii.length * TAU;
+          balls.push(makeBall(k, radii[k], hexagon.cx + 140 * Math.cos(a), hexagon.cy + 140 * Math.sin(a)));
+        }
+        return;
+      }
+      const b = makeBall(i, r, x, y);
+      b.vx = (random() * 2 - 1) * 150;
+      b.vy = (random() * 2 - 1) * 60;
+      balls.push(b);
+    }
+  }
+
+  // ===== Contacts and impulse solver ========================================
+  // A contact pushes ball b along the normal (nx, ny); "a" is the other ball, or null for a
+  // wall, in which case (wvx, wvy) is the velocity of the wall at the contact point.
+  const contacts = [];
+  for (let i = 0; i < 128; i++) {                    // 45 ball pairs + 60 ball-wall pairs max
+    contacts.push({ a: null, b: null, nx: 0, ny: 0, wvx: 0, wvy: 0,
+                    kn: 0, kt: 0, mu: 0, bias: 0, jn: 0, jt: 0 });
+  }
+  let contactCount = 0;
+
+  function addContact(a, b, nx, ny, wvx, wvy, restitution, mu) {
+    const c = contacts[contactCount++];
+    c.a = a; c.b = b; c.nx = nx; c.ny = ny; c.wvx = wvx; c.wvy = wvy; c.mu = mu;
+    const imA = a ? a.im : 0;
+    const iiA = a ? a.ii * a.r * a.r : 0;
+    c.kn = 1 / (imA + b.im);                                   // effective mass, normal
+    c.kt = 1 / (imA + b.im + iiA + b.ii * b.r * b.r);          // effective mass, tangent
+    c.jn = 0;
+    c.jt = 0;
+    // Approach speed relative to the other body (for a wall: relative to the moving wall).
+    const vn = (b.vx - (a ? a.vx : wvx)) * nx + (b.vy - (a ? a.vy : wvy)) * ny;
+    c.bias = vn < -REST_SPEED ? -restitution * vn : 0;        // target separation speed
+  }
+
+  function collectContacts() {
+    contactCount = 0;
+    const n = balls.length;
+    for (let i = 0; i < n; i++) {
+      const a = balls[i];
+      for (let j = i + 1; j < n; j++) {
+        const b = balls[j];
+        const dx = b.x - a.x, dy = b.y - a.y;
+        const reach = a.r + b.r + SPECULATIVE;
+        const d2 = dx * dx + dy * dy;
+        if (d2 >= reach * reach) continue;
+        const d = Math.sqrt(d2);
+        if (d > 1e-9) addContact(a, b, dx / d, dy / d, 0, 0, E_BALL, MU_BALL);
+        else addContact(a, b, 0, 1, 0, 0, E_BALL, MU_BALL);
+      }
+    }
+    for (let i = 0; i < n; i++) {
+      const b = balls[i];
+      const px = b.x - hexagon.cx, py = b.y - hexagon.cy;
+      for (let k = 0; k < 6; k++) {
+        const s = px * NX[k] + py * NY[k];
+        if (APOTHEM - b.r - s >= SPECULATIVE) continue;
+        // Point of the wall facing the ball, and the wall's velocity there: v = omega x r.
+        const fx = px + (APOTHEM - s) * NX[k];
+        const fy = py + (APOTHEM - s) * NY[k];
+        addContact(null, b, -NX[k], -NY[k], -SPIN_RATE * fy, SPIN_RATE * fx, E_WALL, MU_WALL);
+      }
+    }
+  }
+
+  function solveContacts() {
+    for (let iter = 0; iter < VEL_ITERS; iter++) {
+      for (let i = 0; i < contactCount; i++) {
+        const c = contacts[i], a = c.a, b = c.b;
+        const nx = c.nx, ny = c.ny, tx = -ny, ty = nx;
+
+        // Normal impulse: no approach, plus restitution (accumulated impulse stays >= 0).
+        let rvx = b.vx - (a ? a.vx : c.wvx);
+        let rvy = b.vy - (a ? a.vy : c.wvy);
+        const vn = rvx * nx + rvy * ny;
+        let jn = c.jn + (c.bias - vn) * c.kn;
+        if (jn < 0) jn = 0;
+        const dn = jn - c.jn;
+        c.jn = jn;
+        b.vx += dn * b.im * nx; b.vy += dn * b.im * ny;
+        if (a) { a.vx -= dn * a.im * nx; a.vy -= dn * a.im * ny; }
+
+        // Friction impulse at the contact point (surface speed includes spin), Coulomb limited.
+        rvx = b.vx - (a ? a.vx : c.wvx);
+        rvy = b.vy - (a ? a.vy : c.wvy);
+        const vt = rvx * tx + rvy * ty - b.spin * b.r - (a ? a.spin * a.r : 0);
+        const maxF = c.mu * c.jn;
+        let jt = c.jt - vt * c.kt;
+        if (jt > maxF) jt = maxF; else if (jt < -maxF) jt = -maxF;
+        const dt = jt - c.jt;
+        c.jt = jt;
+        b.vx += dt * b.im * tx; b.vy += dt * b.im * ty; b.spin -= dt * b.ii * b.r;
+        if (a) { a.vx -= dt * a.im * tx; a.vy -= dt * a.im * ty; a.spin -= dt * a.ii * a.r; }
+      }
+    }
+  }
+
+  // ===== Position projection (hard guarantees) ==============================
+  function separatePair(a, b) {
+    const dx = b.x - a.x, dy = b.y - a.y;
+    const need = a.r + b.r + SKIN;
+    const d2 = dx * dx + dy * dy;
+    if (d2 >= need * need) return;
+    const d = Math.sqrt(d2);
+    let nx = 0, ny = 1;
+    if (d > 1e-9) { nx = dx / d; ny = dy / d; }
+    const push = need - d;
+    const wa = a.im / (a.im + b.im), wb = 1 - wa;       // the lighter ball moves more
+    a.x -= nx * push * wa; a.y -= ny * push * wa;
+    b.x += nx * push * wb; b.y += ny * push * wb;
+  }
+
+  // Exact projection of the ball centre into the hexagon shrunk by r + SKIN.
+  function keepInside(b) {
+    const lim = APOTHEM - b.r - SKIN;
+    const px = b.x - hexagon.cx, py = b.y - hexagon.cy;
+    let k = 0, s = -Infinity;
+    for (let i = 0; i < 6; i++) {
+      const si = px * NX[i] + py * NY[i];
+      if (si > s) { s = si; k = i; }
+    }
+    if (s <= lim) return;
+    // Closest point: foot on the most violated wall, clamped to that wall's extent (a corner).
+    const ux = NX[k], uy = NY[k], tx = -uy, ty = ux;
+    const half = lim * TAN30;
+    let t = px * tx + py * ty;
+    if (t > half) t = half; else if (t < -half) t = -half;
+    b.x = hexagon.cx + lim * ux + t * tx;
+    b.y = hexagon.cy + lim * uy + t * ty;
+  }
+
+  function pairsClear() {
+    const n = balls.length;
+    for (let i = 0; i < n; i++) {
+      const a = balls[i];
+      for (let j = i + 1; j < n; j++) {
+        const b = balls[j];
+        const dx = b.x - a.x, dy = b.y - a.y;
+        const need = a.r + b.r + SKIN * 0.5;
+        if (dx * dx + dy * dy < need * need) return false;
+      }
+    }
+    return true;
+  }
+
+  function projectPositions() {
+    const n = balls.length;
+    for (let sweep = 0; sweep < MAX_PROJ; sweep++) {
+      for (let i = 0; i < n; i++) {
+        for (let j = i + 1; j < n; j++) separatePair(balls[i], balls[j]);
+      }
+      for (let i = 0; i < n; i++) keepInside(balls[i]);   // walls last: always satisfied
+      if (pairsClear()) return;
+    }
+  }
+
+  // ===== One physics step ===================================================
+  function step() {
+    stepCount++;
+    hexagon.angle = SPIN_RATE * STEP * stepCount;
+    updateWalls();
+
+    for (let i = 0; i < balls.length; i++) {
+      const b = balls[i];
+      b.vy += GRAVITY * STEP;
+      b.vx *= LIN_DAMP; b.vy *= LIN_DAMP;
+      b.spin *= ANG_DAMP;
+      b.x += b.vx * STEP;
+      b.y += b.vy * STEP;
+      b.turn += b.spin * STEP;
+    }
+
+    collectContacts();
+    solveContacts();
+
+    for (let i = 0; i < balls.length; i++) {
+      const b = balls[i];
+      const v2 = b.vx * b.vx + b.vy * b.vy;
+      if (v2 > MAX_SPEED * MAX_SPEED) {
+        const f = MAX_SPEED / Math.sqrt(v2);
+        b.vx *= f; b.vy *= f;
+      }
+      const wMax = MAX_SPEED / b.r;
+      if (b.spin > wMax) b.spin = wMax; else if (b.spin < -wMax) b.spin = -wMax;
+    }
+
+    projectPositions();
+  }
+
+  // Defensive: should a ball ever get a non-finite value, put it back in a free spot.
+  function sanitize() {
+    for (const b of balls) {
+      if (Number.isFinite(b.x) && Number.isFinite(b.y) && Number.isFinite(b.vx) &&
+          Number.isFinite(b.vy) && Number.isFinite(b.spin) && Number.isFinite(b.turn)) {
+        if (Math.abs(b.turn) > 1e4) b.turn %= TAU;
+        continue;
+      }
+      b.vx = 0; b.vy = 0; b.spin = 0; b.turn = 0;
+      b.x = hexagon.cx; b.y = hexagon.cy;
+      for (let attempt = 0; attempt < 20000; attempt++) {
+        const x = hexagon.cx + (random() * 2 - 1) * HEX_RADIUS;
+        const y = hexagon.cy + (random() * 2 - 1) * APOTHEM;
+        if (isFree(x, y, b.r, 2, b)) { b.x = x; b.y = y; break; }
+      }
+      projectPositions();
+    }
+  }
+
+  // ===== Rendering ==========================================================
+  const interior = ctx.createRadialGradient(hexagon.cx, hexagon.cy, 0, hexagon.cx, hexagon.cy, HEX_RADIUS);
+  interior.addColorStop(0, "#1d2738");
+  interior.addColorStop(1, "#121a27");
+
+  function hexPath(R) {
+    ctx.beginPath();
+    for (let k = 0; k < 6; k++) {
+      const a = hexagon.angle + k * Math.PI / 3;
+      const x = hexagon.cx + R * Math.cos(a);
+      const y = hexagon.cy + R * Math.sin(a);
+      if (k === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.closePath();
+  }
+
+  // Stroke of width w lying completely outside the hexagon edge (inner side = the wall).
+  function strokeWall(w, style) {
+    hexPath(hexagon.radius + (w / 2) / COS30);
+    ctx.lineWidth = w;
+    ctx.strokeStyle = style;
+    ctx.stroke();
+  }
+
+  function drawBall(b) {
+    const g = ctx.createRadialGradient(b.x - 0.35 * b.r, b.y - 0.4 * b.r, 0.05 * b.r, b.x, b.y, b.r);
+    g.addColorStop(0, b.light);
+    g.addColorStop(0.45, b.color);
+    g.addColorStop(1, b.dark);
+    ctx.beginPath();
+    ctx.arc(b.x, b.y, b.r, 0, TAU);
+    ctx.fillStyle = g;
+    ctx.fill();
+
+    // A spot that turns with the ball, so its spin is visible.
+    const sx = b.x + Math.cos(b.turn) * 0.55 * b.r;
+    const sy = b.y + Math.sin(b.turn) * 0.55 * b.r;
+    ctx.beginPath();
+    ctx.arc(sx, sy, 0.2 * b.r, 0, TAU);
+    ctx.fillStyle = "rgba(255,255,255,0.45)";
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.arc(b.x, b.y, b.r - 0.5, 0, TAU);
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = "rgba(0,0,0,0.35)";
+    ctx.stroke();
+  }
+
+  function draw() {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.fillStyle = "#0b0f17";
+    ctx.fillRect(0, 0, W, H);
+
+    hexPath(hexagon.radius);
+    ctx.fillStyle = interior;
+    ctx.fill();
+
+    ctx.lineJoin = "miter";
+    strokeWall(14, "rgba(120,170,235,0.16)");
+    strokeWall(6, "#b9c8dc");
+
+    for (let i = 0; i < balls.length; i++) drawBall(balls[i]);
+  }
+
+  // ===== Main loop ==========================================================
+  let lastTime = -1;   // ms, time up to which the world has been simulated
+  let pending = 0;     // s, simulated time still owed (less than one step)
+
+  function advance(now, maxDt) {
+    if (lastTime < 0) { lastTime = now; return; }
+    let dt = (now - lastTime) / 1000;
+    if (!(dt > 0)) return;
+    lastTime = now;
+    if (dt > maxDt) dt = maxDt;
+    pending += dt;
+    while (pending >= STEP) {
+      step();
+      pending -= STEP;
+    }
+    sanitize();
+  }
+
+  function frame(now) {
+    requestAnimationFrame(frame);
+    advance(now, MAX_ADVANCE);
+    draw();
+  }
+
+  placeBalls();
+  draw();
+  requestAnimationFrame(frame);
+
+  // If animation frames stop (hidden or occluded window), keep the world running on a timer.
+  setInterval(function () {
+    const now = performance.now();
+    if (lastTime < 0 || now - lastTime > 250) {
+      advance(now, 1);
+      draw();
+    }
+  }, 200);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ten balls in a rotating hexagon</title>
+<link rel="icon" href="data:,">
+<style>
+  html, body { margin: 0; padding: 0; background: #0b0e17; }
+  body { display: flex; min-height: 100vh; }
+  #scene { display: block; flex: none; margin: auto; width: 600px; height: 600px; }
+</style>
+</head>
+<body>
+<canvas id="scene" width="600" height="600"></canvas>
+<script>
+/*
+ * Ten balls in a slowly rotating regular hexagon.
+ *
+ * Everything is in canvas pixels (x to the right, y down) and seconds.
+ * Corner k of the hexagon lies at
+ *   (cx + radius * cos(angle + k * PI / 3), cy + radius * sin(angle + k * PI / 3)),
+ * so `angle` is the direction of the first corner. It keeps growing (no wrap);
+ * growing angle = clockwise on screen.
+ *
+ * window.sim = { balls: [{ x, y, r }, ...], hexagon: { cx, cy, radius, angle } }
+ * holds the live objects themselves: the physics writes them, draw() reads them.
+ */
+(() => {
+  'use strict';
+
+  const canvas = document.getElementById('scene');
+  const ctx = canvas.getContext('2d');
+  const WIDTH = canvas.width;
+  const HEIGHT = canvas.height;
+
+  // ---- physics ----
+  const GRAVITY = 1200;          // px/s², down the screen
+  const HEX_SPEED = 0.5;         // rad/s, angular velocity of the hexagon
+  const WALL_BOUNCE = 0.85;      // restitution ball-wall
+  const BALL_BOUNCE = 0.92;      // restitution ball-ball
+  const WALL_FRICTION = 0.3;     // Coulomb friction coefficient ball-wall
+  const BALL_FRICTION = 0.08;    // Coulomb friction coefficient ball-ball
+  const AIR_DRAG = 0.03;         // 1/s, slow loss of speed in flight
+  const SPIN_DRAG = 0.25;        // 1/s, rolling resistance
+  const REST_SPEED = 20;         // px/s, slower impacts do not bounce, so balls can rest
+  const MAX_SPEED = 3000;        // px/s, safety cap: 5 px per substep, far below any radius
+  const INERTIA = 0.5;           // moment of inertia = INERTIA * m * r² (solid disc)
+  const TANGENT_FACTOR = 1 + 1 / INERTIA;
+
+  // ---- numerics ----
+  const MAX_SUBSTEP = 1 / 600;   // s
+  const MAX_FRAME_DT = 0.25;     // s, longer gaps (hidden tab, debugger) are not caught up
+  const ITERATIONS = 4;          // contact solver passes per substep
+  const SKIN = 0.01;             // px, clearance kept between touching surfaces
+  const MAX_FIX_PASSES = 1000;
+
+  const SIXTH = Math.PI / 3;
+  const COS30 = Math.cos(Math.PI / 6);
+  const WALL = 8;                // visible wall thickness, drawn outside the boundary
+
+  const hexagon = { cx: WIDTH / 2, cy: HEIGHT / 2, radius: 280, angle: 0 };
+
+  const RADII = [22, 16, 19, 24, 15, 21, 17, 23, 18, 20];
+  const N = RADII.length;
+  const balls = [];
+  const vx = new Float64Array(N);
+  const vy = new Float64Array(N);
+  const spin = new Float64Array(N);   // angular velocity of each ball, rad/s
+  const turn = new Float64Array(N);   // its rotation, only for drawing
+  const invMass = new Float64Array(N);
+  const light = [];
+  const dark = [];
+
+  for (let i = 0; i < N; i++) {
+    const r = RADII[i];
+    const row = i < 5 ? 0 : 1;
+    const col = i % 5;
+    balls.push({
+      x: hexagon.cx + (col - 2) * 64 + (row ? 20 : -12),
+      y: hexagon.cy - 150 + row * 62,
+      r
+    });
+    vx[i] = 160 * Math.sin(1.7 * i + 0.5);
+    vy[i] = -80 * Math.cos(2.3 * i);
+    invMass[i] = 1 / (r * r);         // mass proportional to area
+    const hue = (i * 36 + 8) % 360;
+    light.push(`hsl(${hue}, 90%, 72%)`);
+    dark.push(`hsl(${hue}, 70%, 36%)`);
+  }
+
+  window.sim = { balls, hexagon };
+
+  // Outward unit normals of the six edges; edge k runs from corner k to corner k+1.
+  const NX = new Float64Array(6);
+  const NY = new Float64Array(6);
+  function updateNormals() {
+    for (let k = 0; k < 6; k++) {
+      const a = hexagon.angle + SIXTH * k + SIXTH / 2;
+      NX[k] = Math.cos(a);
+      NY[k] = Math.sin(a);
+    }
+  }
+
+  // Ball i against the walls. The ball is inside the hexagon exactly when its centre
+  // is at least r from every edge line, i.e. (p - c) . n_k <= apothem - r for all k.
+  function hitWalls(i, apothem) {
+    const b = balls[i];
+    const r = b.r;
+    const cx = hexagon.cx;
+    const cy = hexagon.cy;
+    const limit = apothem - r - SKIN;
+    for (let k = 0; k < 6; k++) {
+      const nx = NX[k];
+      const ny = NY[k];
+      const pen = (b.x - cx) * nx + (b.y - cy) * ny - limit;
+      if (pen <= 0) continue;
+      b.x -= pen * nx;
+      b.y -= pen * ny;
+      // The wall turns rigidly about the centre: its velocity at the contact point.
+      const px = b.x + nx * r - cx;
+      const py = b.y + ny * r - cy;
+      const wallVx = -HEX_SPEED * py;
+      const wallVy = HEX_SPEED * px;
+      // Velocity of the ball's surface at the contact point, relative to the wall.
+      const tx = -ny;
+      const ty = nx;
+      const relX = vx[i] + spin[i] * r * tx - wallVx;
+      const relY = vy[i] + spin[i] * r * ty - wallVy;
+      const vn = relX * nx + relY * ny;              // > 0: moving into the wall
+      if (vn <= 0) continue;
+      const jn = (1 + (vn > REST_SPEED ? WALL_BOUNCE : 0)) * vn;   // per unit mass
+      vx[i] -= jn * nx;
+      vy[i] -= jn * ny;
+      // Coulomb friction against sliding along the wall, at most WALL_FRICTION * jn.
+      const vt = relX * tx + relY * ty;
+      let jt = vt / TANGENT_FACTOR;
+      const cap = WALL_FRICTION * jn;
+      if (jt > cap) jt = cap; else if (jt < -cap) jt = -cap;
+      vx[i] -= jt * tx;
+      vy[i] -= jt * ty;
+      spin[i] -= jt / (INERTIA * r);
+    }
+  }
+
+  // Ball i against ball j: push apart, then bounce and rub with impulses.
+  function hitPair(i, j) {
+    const a = balls[i];
+    const b = balls[j];
+    const dx = b.x - a.x;
+    const dy = b.y - a.y;
+    const reach = a.r + b.r + SKIN;
+    const d2 = dx * dx + dy * dy;
+    if (d2 >= reach * reach) return;
+    const d = Math.sqrt(d2);
+    const nx = d > 1e-9 ? dx / d : 0;
+    const ny = d > 1e-9 ? dy / d : 1;
+    const ia = invMass[i];
+    const ib = invMass[j];
+    const sum = ia + ib;
+    const push = (reach - d) / sum;
+    a.x -= nx * push * ia;
+    a.y -= ny * push * ia;
+    b.x += nx * push * ib;
+    b.y += ny * push * ib;
+    const tx = -ny;
+    const ty = nx;
+    const relX = (vx[j] - spin[j] * b.r * tx) - (vx[i] + spin[i] * a.r * tx);
+    const relY = (vy[j] - spin[j] * b.r * ty) - (vy[i] + spin[i] * a.r * ty);
+    const vn = relX * nx + relY * ny;                // < 0: approaching
+    if (vn >= 0) return;
+    const jn = -(1 + (-vn > REST_SPEED ? BALL_BOUNCE : 0)) * vn / sum;
+    vx[i] -= jn * ia * nx;
+    vy[i] -= jn * ia * ny;
+    vx[j] += jn * ib * nx;
+    vy[j] += jn * ib * ny;
+    const vt = relX * tx + relY * ty;
+    let jt = -vt / (TANGENT_FACTOR * sum);
+    const cap = BALL_FRICTION * jn;
+    if (jt > cap) jt = cap; else if (jt < -cap) jt = -cap;
+    vx[i] -= jt * ia * tx;
+    vy[i] -= jt * ia * ty;
+    vx[j] += jt * ib * tx;
+    vy[j] += jt * ib * ty;
+    spin[i] -= jt * ia / (INERTIA * a.r);
+    spin[j] -= jt * ib / (INERTIA * b.r);
+  }
+
+  // Hard guarantee after every substep: no overlap and nobody outside, with at
+  // least SKIN / 2 to spare. Pure position projection; the walls go last, so
+  // containment holds even if the passes should ever run out.
+  function separate(apothem) {
+    const cx = hexagon.cx;
+    const cy = hexagon.cy;
+    const half = SKIN / 2;
+    for (let pass = 0; pass < MAX_FIX_PASSES; pass++) {
+      let clean = true;
+      for (let i = 0; i < N; i++) {
+        const a = balls[i];
+        for (let j = i + 1; j < N; j++) {
+          const b = balls[j];
+          const dx = b.x - a.x;
+          const dy = b.y - a.y;
+          const need = a.r + b.r + half;
+          const d2 = dx * dx + dy * dy;
+          if (d2 >= need * need) continue;
+          clean = false;
+          const d = Math.sqrt(d2);
+          const nx = d > 1e-9 ? dx / d : 0;
+          const ny = d > 1e-9 ? dy / d : 1;
+          const ia = invMass[i];
+          const ib = invMass[j];
+          const push = (a.r + b.r + SKIN - d) / (ia + ib);
+          a.x -= nx * push * ia;
+          a.y -= ny * push * ia;
+          b.x += nx * push * ib;
+          b.y += ny * push * ib;
+        }
+      }
+      for (let i = 0; i < N; i++) {
+        const b = balls[i];
+        const limit = apothem - b.r - SKIN;
+        for (let k = 0; k < 6; k++) {
+          const over = (b.x - cx) * NX[k] + (b.y - cy) * NY[k] - limit;
+          if (over <= half) continue;
+          clean = false;
+          b.x -= over * NX[k];
+          b.y -= over * NY[k];
+        }
+      }
+      if (clean) return;
+    }
+  }
+
+  function step(h) {
+    hexagon.angle += HEX_SPEED * h;
+    updateNormals();
+    const apothem = hexagon.radius * COS30;
+    const keep = Math.exp(-AIR_DRAG * h);
+    const keepSpin = Math.exp(-SPIN_DRAG * h);
+    for (let i = 0; i < N; i++) {
+      const b = balls[i];
+      vy[i] += GRAVITY * h;
+      vx[i] *= keep;
+      vy[i] *= keep;
+      spin[i] *= keepSpin;
+      const s2 = vx[i] * vx[i] + vy[i] * vy[i];
+      if (s2 > MAX_SPEED * MAX_SPEED) {
+        const f = MAX_SPEED / Math.sqrt(s2);
+        vx[i] *= f;
+        vy[i] *= f;
+      }
+      const maxSpin = MAX_SPEED / b.r;
+      if (spin[i] > maxSpin) spin[i] = maxSpin; else if (spin[i] < -maxSpin) spin[i] = -maxSpin;
+      b.x += vx[i] * h;
+      b.y += vy[i] * h;
+      if (!Number.isFinite(b.x + b.y + vx[i] + vy[i] + spin[i])) {   // never expected
+        b.x = hexagon.cx;
+        b.y = hexagon.cy;
+        vx[i] = vy[i] = spin[i] = 0;
+      }
+      turn[i] = (turn[i] + spin[i] * h) % (2 * Math.PI);
+    }
+    for (let it = 0; it < ITERATIONS; it++) {
+      for (let i = 0; i < N; i++) hitWalls(i, apothem);
+      for (let i = 0; i < N; i++) {
+        for (let j = i + 1; j < N; j++) hitPair(i, j);
+      }
+    }
+    separate(apothem);
+  }
+
+  function draw() {
+    const { cx, cy, radius, angle } = hexagon;
+    ctx.fillStyle = '#0b0e17';
+    ctx.fillRect(0, 0, WIDTH, HEIGHT);
+
+    ctx.beginPath();
+    for (let k = 0; k < 6; k++) {
+      const a = angle + SIXTH * k;
+      const x = cx + radius * Math.cos(a);
+      const y = cy + radius * Math.sin(a);
+      if (k === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.closePath();
+    // Stroke twice the wall thickness, then fill: the fill covers the inner half,
+    // so the visible wall starts exactly at the boundary the physics uses.
+    ctx.lineJoin = 'miter';
+    ctx.lineWidth = 2 * WALL;
+    ctx.strokeStyle = '#6c7a99';
+    ctx.stroke();
+    ctx.fillStyle = '#161c2c';
+    ctx.fill();
+
+    // Small marker just outside the first corner (the direction of `angle`).
+    ctx.fillStyle = '#ffd166';
+    ctx.beginPath();
+    ctx.arc(cx + (radius + 4.5) * Math.cos(angle), cy + (radius + 4.5) * Math.sin(angle), 3, 0, 2 * Math.PI);
+    ctx.fill();
+
+    for (let i = 0; i < N; i++) {
+      const b = balls[i];
+      const g = ctx.createRadialGradient(b.x - 0.35 * b.r, b.y - 0.4 * b.r, 0.1 * b.r, b.x, b.y, b.r);
+      g.addColorStop(0, light[i]);
+      g.addColorStop(1, dark[i]);
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(b.x, b.y, b.r, 0, 2 * Math.PI);
+      ctx.fill();
+      // A spot that turns with the ball, so its rolling is visible.
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.7)';
+      ctx.beginPath();
+      ctx.arc(b.x + 0.55 * b.r * Math.cos(turn[i]), b.y + 0.55 * b.r * Math.sin(turn[i]), 0.17 * b.r, 0, 2 * Math.PI);
+      ctx.fill();
+    }
+  }
+
+  let lastTime = null;
+  let lastDraw = performance.now();
+
+  function advance(now) {
+    if (!Number.isFinite(now)) return;
+    if (lastTime === null || now < lastTime) { lastTime = now; return; }
+    let dt = (now - lastTime) / 1000;
+    lastTime = now;
+    if (dt > MAX_FRAME_DT) dt = MAX_FRAME_DT;
+    if (!(dt > 0)) return;
+    const n = Math.max(1, Math.ceil(dt / MAX_SUBSTEP - 1e-9));
+    const h = dt / n;
+    for (let s = 0; s < n; s++) step(h);
+  }
+
+  function render(now) {
+    advance(now);
+    draw();
+    lastDraw = performance.now();
+  }
+
+  function frame(t) {
+    render(typeof t === 'number' ? t : performance.now());
+    requestAnimationFrame(frame);
+  }
+
+  updateNormals();
+  separate(hexagon.radius * COS30);
+  draw();
+  requestAnimationFrame(frame);
+
+  // Browsers pause requestAnimationFrame in hidden tabs; this slow timer keeps the
+  // simulation (and window.sim) going there and stays idle while frames arrive.
+  setInterval(() => {
+    if (performance.now() - lastDraw > 250) render(performance.now());
+  }, 100);
+})();
+</script>
+</body>
+</html>
