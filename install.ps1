@@ -10,11 +10,16 @@ $url = 'https://tokensaver.ai/marketplace.json'
 # small file, LeanMap\campagne, so the plugin can send it along when it asks for the welcome credit.
 $c = if ("$env:TS_C" -cmatch '^[a-z0-9][a-z0-9_-]{0,23}$') { $env:TS_C } else { '' }
 Remove-Item Env:TS_C -ErrorAction SilentlyContinue
+# A referral link from the site carries the referrer's code (TS_REF, 8 capitals or digits). It is kept in LeanMap\ref; the plugin
+# sends it to the server once, so the referrer gets credit for this user's deposits.
+$ref = if ("$env:TS_REF" -cmatch '^[A-Z0-9]{8}$') { $env:TS_REF } else { '' }
+Remove-Item Env:TS_REF -ErrorAction SilentlyContinue
 # After a click on a Google ad the command also carries Google's click id (TS_G): it is sent once, with the count at the end, so
 # Google Ads can be told the click led to an install. It is not kept on this computer.
 $g = if ("$env:TS_G" -cmatch '^[A-Za-z0-9_-]{10,200}$') { $env:TS_G } else { '' }
 Remove-Item Env:TS_G -ErrorAction SilentlyContinue
 if ($c) { try { $lm = Join-Path $env:LOCALAPPDATA 'LeanMap'; New-Item -ItemType Directory -Force -Path $lm | Out-Null; [IO.File]::WriteAllText((Join-Path $lm 'campagne'), $c) } catch {} }
+if ($ref) { try { $lm = Join-Path $env:LOCALAPPDATA 'LeanMap'; New-Item -ItemType Directory -Force -Path $lm | Out-Null; [IO.File]::WriteAllText((Join-Path $lm 'ref'), $ref) } catch {} }
 $tel = { param($p, $k) try { Invoke-RestMethod -Method Post -Uri 'https://api.tokensaver.ai/tel' -Body ('{"p":"' + $p + '","r":"","c":"' + $c + '","g":"' + "$k" + '"}') -ContentType 'text/plain' -TimeoutSec 3 | Out-Null } catch {} }
 & $tel '/install.ps1'
 

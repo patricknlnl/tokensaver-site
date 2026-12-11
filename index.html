@@ -373,6 +373,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <a href="#functies">Features</a>
       <a href="#rekenhulp">Calculator</a>
       <a href="#prijzen">Pricing</a>
+      <a href="#partner">Refer</a>
       <a href="#faq">FAQ</a>
     </nav>
     <a class="lang" href="nl/" hreflang="nl" lang="nl" title="Nederlands">NL</a>
@@ -621,10 +622,25 @@ f();addEventListener("resize",f);})();
           <li><b>Estimates don't count</b>, and neither does a cheaper model you choose yourself.</li>
           <li><b>No maximum.</b> Buy as much as you like; the tiers go up to <span data-c="maxbonus">+40</span>%.</li>
           <li><b>Out of credit?</b> The plugin falls back to the free version automatically. Nothing breaks.</li>
+          <li><b>Refer someone:</b> earn 10% on every deposit from people who come through your link, as credit or partly paid out. <a href="#partner">How it works &rarr;</a></li>
           <li><b>Activate</b> with <code class="acc">/tokensaver credit &lt;code&gt;</code>.</li>
         </ul>
       </div>
     </div>
+  </div>
+</section>
+
+<section id="partner">
+  <div class="wrap">
+    <p class="eyebrow">referral</p>
+    <h2>Referring earns you credit or cash</h2>
+    <p class="lead">Know someone who works a lot with Claude Code? Send them your own link. Every time they make a deposit, you get 10% of it as credit. Once you have more than $100 of released credit, you can have part of it paid out in dollars after a review.</p>
+    <div class="steps">
+      <div class="step reveal"><span class="n">01</span><h3>Copy your link</h3><p>Your own link is in the plugin panel, under Credit.</p></div>
+      <div class="step reveal"><span class="n">02</span><h3>Share it</h3><p>With a colleague, your team or on your own site. Anyone who installs through your link is linked to you.</p></div>
+      <div class="step reveal"><span class="n">03</span><h3>Get 10%, or cash it out</h3><p>If they deposit $200, you get $20 in credit. It is released after 120 days (the chargeback window for credit cards).</p></div>
+    </div>
+    <p style="margin-top:18px"><a class="btn sec" href="#referral" onclick="document.getElementById('referral').open=true">Terms and payouts</a></p>
   </div>
 </section>
 
@@ -644,6 +660,7 @@ f();addEventListener("resize",f);})();
       <details><summary>Is there a maximum amount of credit?</summary><p>No. The more you buy, the more bonus you get: <span data-c="staffeltekst"></span>. If you pay <span data-c="vbBetaal"></span>, you get <span data-c="vbTegoed"></span> in credit.</p></details>
       <details><summary>Does "file as image" always work?</summary><p>It is meant for understanding what a file does or where something is. The <span data-c="beeld">5.2</span>× fewer tokens applies on Fable. Text that must be exactly right, such as a number, a name or a line being edited, Claude reads as text.</p></details>
       <details><summary>How do I activate my credit?</summary><p>With <code class="acc">/tokensaver credit &lt;code&gt;</code> in Claude Code. The paid features are then switched on.</p></details>
+      <details id="referral"><summary>How does referring work, and can I get it paid out?</summary><p>Someone who installs through your link earns you 10% of their welcome credit and of every deposit they make, as credit. To prevent abuse these rules apply:</p><ul class="rules" style="padding:0 20px 18px 38px;margin:0;color:var(--muted)"><li>The $2 welcome credit becomes available only once the plugin has really been used with Claude for a while, and only once per Claude account and per computer.</li><li>The welcome-credit share only counts after the new user&rsquo;s first own deposit and, like the share of a deposit, is released after 120 days. If many people sign up through one code in a short time, the bonus for that code is paused until it has been checked.</li><li>The share of a deposit is released only after 120 days (the chargeback window for credit cards). Until then it shows as &ldquo;pending&rdquo;.</li><li>Linked accounts (same card, computer or network, or many sign-ups through one code) are reviewed by hand.</li><li>A payout in dollars is possible only from more than $100 of released credit, usually for at most half (more is possible after review), after manual approval and with a monthly maximum. Credit you bought yourself is never paid out.</li><li>Payouts go through a payout service; we don&rsquo;t handle bank details ourselves.</li><li>In case of abuse we may refuse a request, reverse credit and close an account. The scheme may change.</li></ul></details>
     </div>
     <p class="faq-more">Question not answered? <a href="support/">Ask support</a>.</p>
   </div>
@@ -671,7 +688,7 @@ f();addEventListener("resize",f);})();
             <div class="cmd"><code>/plugin marketplace add https://tokensaver.ai/marketplace.json</code><button class="copy" type="button">copy</button></div>
             <div class="cmd"><code>/plugin install tokensaver-ai@tokensaver-ai</code><button class="copy" type="button">copy</button></div></li><li class="last">Restart Claude. Done.</li></ol></div></div>
       <div class="step reveal"><span class="n">02</span><h3>Turn on automatic updates</h3><p>Type <code>/plugin</code>, open Marketplaces, choose tokensaver-ai and turn on auto-update. You then always get the newest version.</p></div>
-      <div class="step reveal"><span class="n">03</span><h3>Work as usual</h3><p>You get a one-time welcome credit, so the token-saving technique is on right away. The settings, the panel and the counters are always free. See what you save:</p>
+      <div class="step reveal"><span class="n">03</span><h3>Work as usual</h3><p>Once you have really used the plugin with Claude for a while, you get a one-time $2 welcome credit to try the token-saving technique: once per Claude account and per computer. The settings, the panel and the counters are always free. See what you save:</p>
         <div class="cmd"><code>/tokensaver</code><button class="copy" type="button">copy</button></div></div>
       <div class="step reveal"><span class="n">04</span><h3>Activate credit <span class="dim" style="font-weight:400;font-size:14px">(optional)</span></h3><p>After buying credit, enter your activation code:</p>
         <div class="cmd"><code>/tokensaver credit &lt;code&gt;</code><button class="copy" type="button">copy</button></div></div>
@@ -1010,7 +1027,9 @@ f();addEventListener("resize",f);})();
   var c = (/[?&]c=([a-z0-9][a-z0-9_-]{0,23})(?:&|$)/.exec(location.search) || [])[1] || "";
   try{navigator.sendBeacon('https://api.tokensaver.ai/tel',JSON.stringify({p:location.pathname,r:document.referrer,c:c}))}catch(e){}
   var g = (/[?&]gclid=([A-Za-z0-9_-]{10,200})(?:&|$)/.exec(location.search) || [])[1] || "";
-  if (!c && !g) return;
+  // a referral link (?ref=CODE, 8 capitals or digits) goes into the install command, so the new user's deposits can credit the referrer
+  var rf = (/[?&]ref=([A-Z0-9]{8})(?:&|$)/.exec(location.search) || [])[1] || "";
+  if (!c && !g && !rf) return;
   // the click id is used only after a yes: null = not answered yet, true = yes, false = no (gt=1: yes was given on the other language's page)
   var ja = g && /[?&]gt=1(?:&|$)/.test(location.search) ? true : null;
   var codes = [];
@@ -1021,11 +1040,11 @@ f();addEventListener("resize",f);})();
     var gg = ja === true ? g : "";
     codes.forEach(function(p){
       var t = p[1];
-      if (t.indexOf("install.ps1") >= 0) p[0].textContent = t.replace("irm https://", function(){ return (c ? "$env:TS_C='" + c + "'; " : "") + (gg ? "$env:TS_G='" + gg + "'; " : "") + "irm https://"; });
-      else if (t.indexOf("install.sh | sh") >= 0) p[0].textContent = t.replace("| sh", "| " + (c ? "TS_C=" + c + " " : "") + (gg ? "TS_G=" + gg + " " : "") + "sh");
+      if (t.indexOf("install.ps1") >= 0) p[0].textContent = t.replace("irm https://", function(){ return (c ? "$env:TS_C='" + c + "'; " : "") + (rf ? "$env:TS_REF='" + rf + "'; " : "") + (gg ? "$env:TS_G='" + gg + "'; " : "") + "irm https://"; });
+      else if (t.indexOf("install.sh | sh") >= 0) p[0].textContent = t.replace("| sh", "| " + (c ? "TS_C=" + c + " " : "") + (rf ? "TS_REF=" + rf + " " : "") + (gg ? "TS_G=" + gg + " " : "") + "sh");
     });
     // the other language: a yes goes along, an open question is asked again there, a no drops the click id
-    var q = [c ? "c=" + c : "", g && ja !== false ? "gclid=" + g + (ja ? "&gt=1" : "") : ""].filter(Boolean).join("&");
+    var q = [c ? "c=" + c : "", rf ? "ref=" + rf : "", g && ja !== false ? "gclid=" + g + (ja ? "&gt=1" : "") : ""].filter(Boolean).join("&");
     if (l) l.setAttribute("href", basis + (q ? "?" + q : ""));
   }
   zet();

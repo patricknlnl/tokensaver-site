@@ -18,9 +18,17 @@ case "$G" in *[!A-Za-z0-9_-]*) G="" ;; esac
 { [ "${#G}" -ge 10 ] && [ "${#G}" -le 200 ]; } || G=""
 case "$C" in *[!a-z0-9_-]*|[_-]*) C="" ;; esac
 [ "${#C}" -le 24 ] || C=""
+# A referral link from the site carries the referrer's code (TS_REF, 8 capitals or digits). It is kept in LeanMap/ref; the plugin
+# sends it to the server once, so the referrer gets credit for this user's deposits.
+REF="${TS_REF:-}"
+case "$REF" in *[!A-Z0-9]*) REF="" ;; esac
+[ "${#REF}" -eq 8 ] || REF=""
+case "$(uname -s)" in Darwin) LM="$HOME/Library/Application Support/LeanMap" ;; *) LM="$HOME/.local/share/LeanMap" ;; esac
 if [ -n "$C" ]; then
-  case "$(uname -s)" in Darwin) LM="$HOME/Library/Application Support/LeanMap" ;; *) LM="$HOME/.local/share/LeanMap" ;; esac
   { mkdir -p "$LM" && printf '%s' "$C" > "$LM/campagne"; } 2>/dev/null || true
+fi
+if [ -n "$REF" ]; then
+  { mkdir -p "$LM" && printf '%s' "$REF" > "$LM/ref"; } 2>/dev/null || true
 fi
 tel() { curl -fsS -m 3 -X POST -H 'Content-Type: text/plain' --data "{\"p\":\"$1\",\"r\":\"\",\"c\":\"$C\",\"g\":\"${2:-}\"}" https://api.tokensaver.ai/tel >/dev/null 2>&1 || true; }
 tel /install.sh

@@ -373,6 +373,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <a href="#functies">Functies</a>
       <a href="#rekenhulp">Rekenhulp</a>
       <a href="#prijzen">Prijzen</a>
+      <a href="#partner">Aanbevelen</a>
       <a href="#faq">FAQ</a>
     </nav>
     <a class="lang" href="../" hreflang="en" lang="en" title="English">EN</a>
@@ -621,10 +622,25 @@ f();addEventListener("resize",f);})();
           <li><b>Schattingen tellen niet mee</b>, en ook een goedkoper model dat je zelf kiest niet.</li>
           <li><b>Geen maximum.</b> Koop in wat je wilt; de staffel loopt tot <span data-c="maxbonus">+40</span>%.</li>
           <li><b>Tegoed op?</b> De plugin valt vanzelf terug op de gratis versie. Niets gaat stuk.</li>
+          <li><b>Iemand aanbevelen?</b> Verdien 10% op elke storting van wie via jouw link komt, als tegoed of deels uitbetaald. <a href="#partner">Hoe het werkt &rarr;</a></li>
           <li><b>Activeren</b> met <code class="acc">/tokensaver tegoed &lt;code&gt;</code>.</li>
         </ul>
       </div>
     </div>
+  </div>
+</section>
+
+<section id="partner">
+  <div class="wrap">
+    <p class="eyebrow">aanbevelen</p>
+    <h2>Aanbevelen levert je tegoed of geld op</h2>
+    <p class="lead">Ken je iemand die veel met Claude Code werkt? Stuur je eigen link. Bij elke storting van die persoon krijg je 10% als tegoed. Vanaf $100 vrijgekomen tegoed kun je na controle een deel in dollars laten uitbetalen.</p>
+    <div class="steps">
+      <div class="step reveal"><span class="n">01</span><h3>Kopieer je link</h3><p>Je eigen link staat in het paneel van de plugin, onder Tegoed.</p></div>
+      <div class="step reveal"><span class="n">02</span><h3>Deel hem</h3><p>Met een collega, in je team of op je eigen site. Wie via jouw link installeert, is aan jou gekoppeld.</p></div>
+      <div class="step reveal"><span class="n">03</span><h3>Ontvang 10%, of laat het uitbetalen</h3><p>Stort die persoon $200, dan krijg je $20 tegoed. Het komt na 120 dagen vrij (de terugboektermijn van creditcards).</p></div>
+    </div>
+    <p style="margin-top:18px"><a class="btn sec" href="#aanbevelen" onclick="document.getElementById('aanbevelen').open=true">Voorwaarden en uitbetalen</a></p>
   </div>
 </section>
 
@@ -644,6 +660,7 @@ f();addEventListener("resize",f);})();
       <details><summary>Is er een maximum aan tegoed?</summary><p>Nee. Hoe meer je inkoopt, hoe meer je erbij krijgt: <span data-c="staffeltekst"></span>. Betaal je <span data-c="vbBetaal"></span>, dan krijg je <span data-c="vbTegoed"></span> tegoed.</p></details>
       <details><summary>Werkt "bestand als afbeelding" altijd?</summary><p>Het is bedoeld om te begrijpen wat een bestand doet of waar iets staat. De <span data-c="beeld">5,2</span>× minder tokens geldt op Fable. Tekst die letterlijk moet kloppen, zoals een getal, een naam of een regel die bewerkt wordt, leest Claude als tekst.</p></details>
       <details><summary>Hoe activeer ik mijn tegoed?</summary><p>Met <code class="acc">/tokensaver tegoed &lt;code&gt;</code> in Claude Code. De betaalde functies gaan dan aan.</p></details>
+      <details id="aanbevelen"><summary>Hoe werkt aanbevelen, en kan ik het laten uitbetalen?</summary><p>Wie zich via jouw link installeert, levert je 10% op van het welkomsttegoed en van elke storting van die persoon, als tegoed. Om misbruik te voorkomen gelden deze regels:</p><ul class="rules" style="padding:0 20px 18px 38px;margin:0;color:var(--muted)"><li>Het welkomsttegoed van $2 komt pas vrij als de plugin een tijdje echt met Claude is gebruikt, en maar &eacute;&eacute;n keer per Claude-account en per computer.</li><li>Het deel van het welkomsttegoed telt pas na de eerste eigen storting van de nieuwe gebruiker en komt, net als het deel van een storting, pas na 120 dagen vrij. Melden zich in korte tijd veel mensen aan via &eacute;&eacute;n code, dan wordt de bonus voor die code gepauzeerd tot die is nagekeken.</li><li>Het deel van een storting komt pas na 120 dagen vrij (de terugboektermijn van creditcards). Tot dan staat het als &ldquo;in afwachting&rdquo;.</li><li>Gekoppelde accounts (dezelfde betaalkaart, computer of netwerk, of veel aanmeldingen via &eacute;&eacute;n code) worden met de hand nagekeken.</li><li>Uitbetalen in dollars kan pas vanaf meer dan $100 vrijgekomen tegoed, meestal voor ten hoogste de helft (meer kan na controle), na goedkeuring met de hand en met een maximum per maand. Tegoed dat je zelf hebt gekocht wordt nooit uitbetaald.</li><li>Uitbetalen gaat via een uitbetaaldienst; wij verwerken zelf geen bankgegevens.</li><li>Bij misbruik kunnen we een aanvraag weigeren, tegoed terugdraaien en een account sluiten. De regeling kan veranderen.</li></ul></details>
     </div>
     <p class="faq-more">Staat je vraag er niet bij? <a href="support/">Vraag het de support</a>.</p>
   </div>
@@ -671,7 +688,7 @@ f();addEventListener("resize",f);})();
             <div class="cmd"><code>/plugin marketplace add https://tokensaver.ai/marketplace.json</code><button class="copy" type="button">kopieer</button></div>
             <div class="cmd"><code>/plugin install tokensaver-ai@tokensaver-ai</code><button class="copy" type="button">kopieer</button></div></li><li class="last">Start Claude opnieuw. Klaar.</li></ol></div></div>
       <div class="step reveal"><span class="n">02</span><h3>Zet automatisch bijwerken aan</h3><p>Typ <code>/plugin</code>, open Marketplaces, kies tokensaver-ai en zet auto-update aan. Dan heb je altijd de nieuwste versie.</p></div>
-      <div class="step reveal"><span class="n">03</span><h3>Werk zoals altijd</h3><p>Je krijgt eenmalig welkomsttegoed, dus de besparende techniek staat meteen aan. De instellingen, het paneel en de tellers zijn altijd gratis. Bekijk wat je bespaart:</p>
+      <div class="step reveal"><span class="n">03</span><h3>Werk zoals altijd</h3><p>Gebruik je de plugin een tijdje echt met Claude, dan krijg je eenmalig $2 welkomsttegoed om de besparende techniek te proberen: &eacute;&eacute;n keer per Claude-account en per computer. De instellingen, het paneel en de tellers zijn altijd gratis. Bekijk wat je bespaart:</p>
         <div class="cmd"><code>/tokensaver</code><button class="copy" type="button">kopieer</button></div></div>
       <div class="step reveal"><span class="n">04</span><h3>Activeer tegoed <span class="dim" style="font-weight:400;font-size:14px">(optioneel)</span></h3><p>Na het kopen van tegoed vul je je activeringscode in:</p>
         <div class="cmd"><code>/tokensaver tegoed &lt;code&gt;</code><button class="copy" type="button">kopieer</button></div></div>
@@ -1011,7 +1028,9 @@ f();addEventListener("resize",f);})();
   var c = (/[?&]c=([a-z0-9][a-z0-9_-]{0,23})(?:&|$)/.exec(location.search) || [])[1] || "";
   try{navigator.sendBeacon('https://api.tokensaver.ai/tel',JSON.stringify({p:location.pathname,r:document.referrer,c:c}))}catch(e){}
   var g = (/[?&]gclid=([A-Za-z0-9_-]{10,200})(?:&|$)/.exec(location.search) || [])[1] || "";
-  if (!c && !g) return;
+  // a referral link (?ref=CODE, 8 capitals or digits) goes into the install command, so the new user's deposits can credit the referrer
+  var rf = (/[?&]ref=([A-Z0-9]{8})(?:&|$)/.exec(location.search) || [])[1] || "";
+  if (!c && !g && !rf) return;
   // the click id is used only after a yes: null = not answered yet, true = yes, false = no (gt=1: yes was given on the other language's page)
   var ja = g && /[?&]gt=1(?:&|$)/.test(location.search) ? true : null;
   var codes = [];
@@ -1022,11 +1041,11 @@ f();addEventListener("resize",f);})();
     var gg = ja === true ? g : "";
     codes.forEach(function(p){
       var t = p[1];
-      if (t.indexOf("install.ps1") >= 0) p[0].textContent = t.replace("irm https://", function(){ return (c ? "$env:TS_C='" + c + "'; " : "") + (gg ? "$env:TS_G='" + gg + "'; " : "") + "irm https://"; });
-      else if (t.indexOf("install.sh | sh") >= 0) p[0].textContent = t.replace("| sh", "| " + (c ? "TS_C=" + c + " " : "") + (gg ? "TS_G=" + gg + " " : "") + "sh");
+      if (t.indexOf("install.ps1") >= 0) p[0].textContent = t.replace("irm https://", function(){ return (c ? "$env:TS_C='" + c + "'; " : "") + (rf ? "$env:TS_REF='" + rf + "'; " : "") + (gg ? "$env:TS_G='" + gg + "'; " : "") + "irm https://"; });
+      else if (t.indexOf("install.sh | sh") >= 0) p[0].textContent = t.replace("| sh", "| " + (c ? "TS_C=" + c + " " : "") + (rf ? "TS_REF=" + rf + " " : "") + (gg ? "TS_G=" + gg + " " : "") + "sh");
     });
     // the other language: a yes goes along, an open question is asked again there, a no drops the click id
-    var q = [c ? "c=" + c : "", g && ja !== false ? "gclid=" + g + (ja ? "&gt=1" : "") : ""].filter(Boolean).join("&");
+    var q = [c ? "c=" + c : "", rf ? "ref=" + rf : "", g && ja !== false ? "gclid=" + g + (ja ? "&gt=1" : "") : ""].filter(Boolean).join("&");
     if (l) l.setAttribute("href", basis + (q ? "?" + q : ""));
   }
   zet();
