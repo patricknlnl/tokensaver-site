@@ -597,13 +597,14 @@ f();addEventListener("resize",f);})();
     <p class="eyebrow">pricing</p>
     <h2>Start for free. Credit only for the extras.</h2>
     <p class="lead">The free version costs nothing and keeps working forever. For the paid features you buy credit in advance, with no subscription and no maximum. Of what you save as measured, you keep <span data-c="keep">95</span>%; only <span data-c="fee">5</span>% is deducted from your credit. Heavy users with extra API spend get the biggest top-up bonus, up to <span data-c="maxbonus">+40</span>%.</p>
+    <p class="dim" style="margin:14px 0 22px"><b>Not installed yet?</b> <a href="#installatie">Install for free first</a>: you get $2 welcome credit right away. After that you buy credit in the plugin itself, once you see what it saves you.</p>
     <div class="tiers" id="tiers"><!-- filled from INSTELLINGEN.staffel --></div>
     <div class="price-grid">
       <div class="card reveal">
         <h3>Calculate credit</h3>
         <div class="field" style="margin:16px 0 14px">
           <label for="buy">You pay</label>
-          <div class="inp"><span>$</span><input id="buy" type="text" inputmode="decimal" value="250" autocomplete="off"></div>
+          <div class="inp"><span>$</span><input id="buy" type="text" inputmode="decimal" value="20" autocomplete="off"></div>
         </div>
         <div class="res">
           <div class="r"><span>Bonus</span><b id="bBonus" class="acc">+20%</b><small id="bBonusAmt">+$50</small></div>
@@ -611,8 +612,7 @@ f();addEventListener("resize",f);})();
           <div class="r net"><span>How long it covers the <span data-c="fee">5</span>% fee</span><b id="bMonths">46 months</b><small id="bMonthsSub">at $6.50 per month to tokensaver.ai</small></div>
         </div>
         <!-- KOPEN -->
-        <a class="btn pri" id="buyBtn" href="https://api.tokensaver.ai/buy?bedrag=250" style="margin-top:18px">Buy credit</a>
-        <p class="dim" style="font-size:14px;margin-top:10px">Secure payment via Stripe. After paying you get an activation code; enter it in Claude Code with <code>/tokensaver credit &lt;code&gt;</code>.</p>
+        <p class="dim" style="font-size:14px;margin-top:10px">You buy credit in the plugin: after installing, click <b>Buy credit</b> in the tokensaver.ai panel in Claude Code. Secure payment via Stripe; you then get an activation code for <code>/tokensaver credit &lt;code&gt;</code>.</p>
       </div>
       <div class="card reveal">
         <h3>How credit works</h3>
@@ -762,7 +762,7 @@ f();addEventListener("resize",f);})();
     $("tiers").style.gridTemplateColumns = window.innerWidth > 900 ? "repeat(" + (st.length + 1) + ",1fr)" : "";
     $("pct").value = C.besparingPct;
     $("spend").value = C.standaardApi;
-    $("buy").value = C.voorbeeldBetaling;
+    $("buy").value = C.startBedrag || C.voorbeeldBetaling;
   })();
 
   // --- tabs ---
@@ -893,7 +893,6 @@ f();addEventListener("resize",f);})();
     $("bBonus").textContent = "+" + Math.round(b*100) + "%";
     $("bBonusAmt").textContent = "+" + money(a*b);
     $("bCredit").textContent = money(total);
-    $("buyBtn").href = "https://api.tokensaver.ai/buy" + (a >= 1 ? "?bedrag=" + Math.round(a) : "");
     var next = null;
     for(var i=TIERS.length-1;i>=0;i--){ if(TIERS[i][0] > a){ next = TIERS[i]; break; } }
     $("bNext").textContent = next && a > 0 ? money(next[0]-a) + " more to reach +" + Math.round(next[1]*100) + "%" : " ";

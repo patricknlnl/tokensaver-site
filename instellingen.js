@@ -14,6 +14,7 @@ window.INSTELLINGEN = {
     { vanaf: 1000, bonus: 30 },
     { vanaf: 5000, bonus: 40 }
   ],
+  startBedrag: 20, // startwaarde bij "Je betaalt" en de koopknop
   voorbeeldBetaling: 250, // voorbeeld in de FAQ en startwaarde bij "Je betaalt"
   standaardApi: 1000,     // startwaarde API-bijkoop per maand in de rekenhulp
   installCommando: "claude plugin install tokensaver-ai --marketplace https://tokensaver.ai/marketplace.json"

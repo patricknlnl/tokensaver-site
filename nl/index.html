@@ -597,13 +597,14 @@ f();addEventListener("resize",f);})();
     <p class="eyebrow">prijzen</p>
     <h2>Gratis beginnen. Tegoed alleen voor de extra's.</h2>
     <p class="lead">De gratis versie kost niets en blijft altijd werken. Voor de betaalde functies koop je vooraf tegoed in, zonder abonnement en zonder maximum. Van wat je gemeten bespaart houd je <span data-c="keep">95</span>%; alleen <span data-c="fee">5</span>% gaat van je tegoed af. Grootverbruikers die API bijkopen krijgen bij inkoop het meest erbij, tot <span data-c="maxbonus">+40</span>%.</p>
+    <p class="dim" style="margin:14px 0 22px"><b>Nog niet geïnstalleerd?</b> <a href="#installatie">Installeer eerst gratis</a>: je krijgt meteen $2 welkomsttegoed. Daarna koop je tegoed in de plugin zelf, als je ziet wat het je bespaart.</p>
     <div class="tiers" id="tiers"><!-- wordt gevuld vanuit INSTELLINGEN.staffel --></div>
     <div class="price-grid">
       <div class="card reveal">
         <h3>Tegoed berekenen</h3>
         <div class="field" style="margin:16px 0 14px">
           <label for="buy">Je betaalt</label>
-          <div class="inp"><span>$</span><input id="buy" type="text" inputmode="decimal" value="250" autocomplete="off"></div>
+          <div class="inp"><span>$</span><input id="buy" type="text" inputmode="decimal" value="20" autocomplete="off"></div>
         </div>
         <div class="res">
           <div class="r"><span>Bonus</span><b id="bBonus" class="acc">+20%</b><small id="bBonusAmt">+$50</small></div>
@@ -611,8 +612,7 @@ f();addEventListener("resize",f);})();
           <div class="r net"><span>Zo lang dek je de <span data-c="fee">5</span>% afdracht</span><b id="bMonths">46 maanden</b><small id="bMonthsSub">bij $6,50 per maand aan tokensaver.ai</small></div>
         </div>
         <!-- KOPEN -->
-        <a class="btn pri" id="buyBtn" href="https://api.tokensaver.ai/buy?taal=nl&bedrag=250" style="margin-top:18px">Tegoed kopen</a>
-        <p class="dim" style="font-size:14px;margin-top:10px">Veilig betalen via Stripe. Na betalen krijg je een activeringscode; die vul je in Claude Code in met <code>/tokensaver tegoed &lt;code&gt;</code>.</p>
+        <p class="dim" style="font-size:14px;margin-top:10px">Tegoed koop je in de plugin: klik na het installeren op <b>Tegoed kopen</b> in het tokensaver.ai-paneel in Claude Code. Veilig betalen via Stripe; daarna krijg je een activeringscode voor <code>/tokensaver tegoed &lt;code&gt;</code>.</p>
       </div>
       <div class="card reveal">
         <h3>Zo werkt het tegoed</h3>
@@ -763,7 +763,7 @@ f();addEventListener("resize",f);})();
     $("tiers").style.gridTemplateColumns = window.innerWidth > 900 ? "repeat(" + (st.length + 1) + ",1fr)" : "";
     $("pct").value = C.besparingPct;
     $("spend").value = C.standaardApi;
-    $("buy").value = C.voorbeeldBetaling;
+    $("buy").value = C.startBedrag || C.voorbeeldBetaling;
   })();
 
   // --- tabs ---
@@ -894,7 +894,6 @@ f();addEventListener("resize",f);})();
     $("bBonus").textContent = "+" + Math.round(b*100) + "%";
     $("bBonusAmt").textContent = "+" + money(a*b);
     $("bCredit").textContent = money(total);
-    $("buyBtn").href = "https://api.tokensaver.ai/buy?taal=nl" + (a >= 1 ? "&bedrag=" + Math.round(a) : "");
     var next = null;
     for(var i=TIERS.length-1;i>=0;i--){ if(TIERS[i][0] > a){ next = TIERS[i]; break; } }
     $("bNext").textContent = next && a > 0 ? "nog " + money(next[0]-a) + " tot +" + Math.round(next[1]*100) + "%" : " ";
