@@ -25,12 +25,14 @@ $tel = { param($p, $k) try { Invoke-RestMethod -Method Post -Uri 'https://api.to
 
 # The claude command, in the places it is always found, the first that exists: on the PATH; where Claude Code's own installer puts
 # it (a new PATH only works in a new window); npm's global folder; the Claude desktop app; the VS Code, Cursor or Windsurf extension.
-# $plek says which (path, local, npm, desktop, ext) and goes along with the count; never the path itself.
+# $plek says which (path, local, npm, scoop, winget, desktop, ext) and goes along with the count; never the path itself.
 $nieuwste = { param($lijst) $lijst | Sort-Object LastWriteTime -Descending | Select-Object -First 1 -ExpandProperty FullName }
 $extMappen = foreach ($e in '.vscode', '.cursor', '.windsurf') { Join-Path $HOME "$e\extensions" }
 $claude = (Get-Command claude -ErrorAction SilentlyContinue).Source; $plek = 'path'
 if (-not $claude) { $p = Join-Path $HOME '.local\bin\claude.exe'; if (Test-Path $p) { $claude = $p; $plek = 'local' } }
 if (-not $claude -and $env:APPDATA) { $p = Join-Path $env:APPDATA 'npm\claude.cmd'; if (Test-Path $p) { $claude = $p; $plek = 'npm' } }
+if (-not $claude) { $p = Join-Path $HOME 'scoop\shims\claude.exe'; if (Test-Path $p) { $claude = $p; $plek = 'scoop' } }
+if (-not $claude -and $env:LOCALAPPDATA -and (Test-Path "$env:LOCALAPPDATA\Microsoft\WinGet\Packages")) { $claude = & $nieuwste (Get-ChildItem "$env:LOCALAPPDATA\Microsoft\WinGet\Packages" -Recurse -Filter claude.exe -ErrorAction SilentlyContinue); $plek = 'winget' }
 if (-not $claude) { $claude = & $nieuwste (Get-ChildItem "$env:LOCALAPPDATA\Claude-Data\*\claude-code\*\*\claude.exe" -ErrorAction SilentlyContinue); $plek = 'desktop' }
 if (-not $claude) {
   $claude = & $nieuwste $(foreach ($m in $extMappen) { Get-ChildItem (Join-Path $m 'anthropic.claude-code-*') -Directory -ErrorAction SilentlyContinue | ForEach-Object { Get-ChildItem $_.FullName -Recurse -Filter claude.exe -ErrorAction SilentlyContinue } })

@@ -46,32 +46,36 @@ UIT="${TMPDIR:-/tmp}/tokensaver-install.$$"
 
 # The claude command, in the places it is always found, the first that exists: on the PATH; where Claude Code's own installer puts
 # it (a new PATH only works in a new shell); the older local install; npm's global folder; the VS Code, Cursor or Windsurf extension.
-# PLEK says which (path, local, npm, ext) and goes along with the count; never the path itself.
+# PLEK says which (path, local, oud, npm, brew, desktop, ext) and goes along with the count; never the path itself.
+# Where the exact subfolder is unknown (macOS desktop app, editor extensions), find searches inside the folder.
+nieuwste() { E=""; while IFS= read -r f; do [ -x "$f" ] && { [ -z "$E" ] || [ "$f" -nt "$E" ]; } && E="$f"; done; printf '%s' "$E"; }
 CLAUDE=""; PLEK=""
+NPMG=$(npm prefix -g 2>/dev/null || true)
 if command -v claude >/dev/null 2>&1; then CLAUDE=claude; PLEK=path
 elif [ -x "$HOME/.local/bin/claude" ]; then CLAUDE="$HOME/.local/bin/claude"; PLEK=local
-elif [ -x "$HOME/.claude/local/claude" ]; then CLAUDE="$HOME/.claude/local/claude"; PLEK=local
-else
-  NPMG=$(npm prefix -g 2>/dev/null || true)
-  if [ -n "$NPMG" ] && [ -x "$NPMG/bin/claude" ]; then CLAUDE="$NPMG/bin/claude"; PLEK=npm
-  else
-    E=""
-    for f in $(find "$HOME"/.vscode*/extensions "$HOME"/.cursor/extensions "$HOME"/.windsurf/extensions -path '*anthropic.claude-code-*' -name claude -type f 2>/dev/null | tr ' ' '?'); do
-      [ -x "$f" ] && { [ -z "$E" ] || [ "$f" -nt "$E" ]; } && E="$f"
-    done
-    [ -n "$E" ] && { CLAUDE="$E"; PLEK=ext; }
-  fi
+elif [ -x "$HOME/.claude/local/claude" ]; then CLAUDE="$HOME/.claude/local/claude"; PLEK=oud
+elif [ -n "$NPMG" ] && [ -x "$NPMG/bin/claude" ]; then CLAUDE="$NPMG/bin/claude"; PLEK=npm
+elif [ -x /opt/homebrew/bin/claude ]; then CLAUDE=/opt/homebrew/bin/claude; PLEK=brew
+elif [ -x /usr/local/bin/claude ]; then CLAUDE=/usr/local/bin/claude; PLEK=brew
+fi
+if [ -z "$CLAUDE" ] && [ "$(uname -s)" = Darwin ] && [ -d "$HOME/Library/Application Support/Claude" ]; then
+  E=$(find "$HOME/Library/Application Support/Claude" -maxdepth 6 -type f -name claude 2>/dev/null | nieuwste)
+  [ -n "$E" ] && { CLAUDE="$E"; PLEK=desktop; }
+fi
+if [ -z "$CLAUDE" ]; then
+  E=$(find "$HOME/.vscode/extensions" "$HOME/.vscode-server/extensions" "$HOME/.cursor/extensions" "$HOME/.windsurf/extensions" -path '*anthropic.claude-code-*' -name claude -type f -perm -u+x 2>/dev/null | nieuwste)
+  [ -n "$E" ] && { CLAUDE="$E"; PLEK=ext; }
 fi
 # Without a claude: what is there, in words only, so the count says why.
 WAT=""
 if [ -z "$CLAUDE" ]; then
-  for e in .vscode .cursor .windsurf; do
+  for e in .vscode .vscode-server .cursor .windsurf; do
     if [ -d "$HOME/$e/extensions" ]; then
       if ls -d "$HOME/$e/extensions"/anthropic.claude-code-* >/dev/null 2>&1; then W="${e#.} met claude-extensie zonder claude"; else W="${e#.} zonder claude-extensie"; fi
       WAT="${WAT:+$WAT; }$W"
     fi
   done
-  [ -d "/Applications/Claude.app" ] && WAT="${WAT:+$WAT; }desktop-app"
+  { [ -d "/Applications/Claude.app" ] || [ -d "$HOME/Library/Application Support/Claude" ]; } && WAT="${WAT:+$WAT; }desktop-app zonder claude"
   [ -n "$WAT" ] || WAT=niets
 fi
 
