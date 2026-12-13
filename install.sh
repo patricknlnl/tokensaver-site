@@ -100,18 +100,29 @@ const s = JSON.parse(fs.readFileSync(p, "utf8"))
 ;(s.enabledPlugins ??= {})["tokensaver-ai@tokensaver-ai"] = true
 fs.writeFileSync(p, JSON.stringify(s, null, 2) + "\n")'
 
+geenclaude() {
+  echo
+  echo "Claude Code was not found on this computer. tokensaver.ai works in Claude Code (in the terminal, the Code tab of the Claude desktop app, or VS Code), not in the regular Claude chat."
+  echo "Install Claude Code first: https://code.claude.com/docs/en/setup - then run this command again."
+  [ -n "$1" ] || echo "Already use Claude Code in the desktop app? Then tokensaver.ai is added and installs itself in your next Code session."
+}
 mkdir -p "$DIR" || return 1
 [ -s "$SET" ] || echo '{}' > "$SET"
 cp "$SET" "$SET.bak-tokensaver"
 if python3 -c "$PY" "$SET" "$URL" 2>/dev/null || node -e "$JS" "$SET" "$URL" 2>/dev/null; then
   if [ "$INSTALLED" = 1 ]; then
     echo "tokensaver.ai is installed, with automatic updates. Start a new Claude Code session to use it."
+  elif [ "$STAP" = geen-claude ]; then
+    geenclaude
   else
     echo "tokensaver.ai is added, with automatic updates. Restart Claude (or start a new session) and it installs itself."
   fi
 elif [ "$INSTALLED" = 1 ]; then
   echo "tokensaver.ai is installed. Start a new Claude Code session to use it."
   echo "Automatic updates could not be turned on (needs python3 or node): turn them on in /tokensaver settings."
+elif [ "$STAP" = geen-claude ]; then
+  geenclaude kort
+  return 1
 else
   echo "Could not change $SET (needs python3 or node). In Claude Code, run: /plugin marketplace add $URL" >&2
   return 1

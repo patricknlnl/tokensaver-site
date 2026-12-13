@@ -79,6 +79,7 @@ $s.extraKnownMarketplaces | Add-Member -Force -NotePropertyName 'tokensaver-ai' 
 $s.enabledPlugins | Add-Member -Force -NotePropertyName 'tokensaver-ai@tokensaver-ai' -NotePropertyValue $true
 [IO.File]::WriteAllText($file, ($s | ConvertTo-Json -Depth 50), (New-Object Text.UTF8Encoding $false))
 if ($installed) { Write-Host 'tokensaver.ai is installed, with automatic updates. Start a new Claude Code session to use it.' }
+elseif ($stap -eq 'geen-claude') { Write-Host ''; Write-Host 'Claude Code was not found on this computer. tokensaver.ai works in Claude Code (in the terminal, the Code tab of the Claude desktop app, or VS Code), not in the regular Claude chat.'; Write-Host 'Install Claude Code first: https://code.claude.com/docs/en/setup - then run this command again.'; Write-Host 'Already use Claude Code in the desktop app? Then tokensaver.ai is added and installs itself in your next Code session.' }
 else { Write-Host 'tokensaver.ai is added, with automatic updates. Restart Claude (or start a new session) and it installs itself.' }
 & $tel '/install.ps1/klaar' $g
 }
