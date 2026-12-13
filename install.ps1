@@ -32,6 +32,7 @@ $claude = (Get-Command claude -ErrorAction SilentlyContinue).Source; $plek = 'pa
 if (-not $claude) { $p = Join-Path $HOME '.local\bin\claude.exe'; if (Test-Path $p) { $claude = $p; $plek = 'local' } }
 if (-not $claude -and $env:APPDATA) { $p = Join-Path $env:APPDATA 'npm\claude.cmd'; if (Test-Path $p) { $claude = $p; $plek = 'npm' } }
 if (-not $claude) { $p = Join-Path $HOME 'scoop\shims\claude.exe'; if (Test-Path $p) { $claude = $p; $plek = 'scoop' } }
+if (-not $claude -and $env:LOCALAPPDATA) { $p = "$env:LOCALAPPDATA\Microsoft\WinGet\Links\claude.exe"; if (Test-Path $p) { $claude = $p; $plek = 'winget' } }
 if (-not $claude -and $env:LOCALAPPDATA -and (Test-Path "$env:LOCALAPPDATA\Microsoft\WinGet\Packages")) { $claude = & $nieuwste (Get-ChildItem "$env:LOCALAPPDATA\Microsoft\WinGet\Packages" -Recurse -Filter claude.exe -ErrorAction SilentlyContinue); $plek = 'winget' }
 if (-not $claude) { $claude = & $nieuwste (Get-ChildItem "$env:LOCALAPPDATA\Claude-Data\*\claude-code\*\*\claude.exe" -ErrorAction SilentlyContinue); $plek = 'desktop' }
 if (-not $claude) {

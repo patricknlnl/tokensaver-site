@@ -46,7 +46,7 @@ UIT="${TMPDIR:-/tmp}/tokensaver-install.$$"
 
 # The claude command, in the places it is always found, the first that exists: on the PATH; where Claude Code's own installer puts
 # it (a new PATH only works in a new shell); the older local install; npm's global folder; the VS Code, Cursor or Windsurf extension.
-# PLEK says which (path, local, oud, npm, brew, desktop, ext) and goes along with the count; never the path itself.
+# PLEK says which (path, local, oud, npm, brew, pakket, desktop, ext) and goes along with the count; never the path itself.
 # Where the exact subfolder is unknown (macOS desktop app, editor extensions), find searches inside the folder.
 nieuwste() { E=""; while IFS= read -r f; do [ -x "$f" ] && { [ -z "$E" ] || [ "$f" -nt "$E" ]; } && E="$f"; done; printf '%s' "$E"; }
 CLAUDE=""; PLEK=""
@@ -57,6 +57,9 @@ elif [ -x "$HOME/.claude/local/claude" ]; then CLAUDE="$HOME/.claude/local/claud
 elif [ -n "$NPMG" ] && [ -x "$NPMG/bin/claude" ]; then CLAUDE="$NPMG/bin/claude"; PLEK=npm
 elif [ -x /opt/homebrew/bin/claude ]; then CLAUDE=/opt/homebrew/bin/claude; PLEK=brew
 elif [ -x /usr/local/bin/claude ]; then CLAUDE=/usr/local/bin/claude; PLEK=brew
+elif [ -x /home/linuxbrew/.linuxbrew/bin/claude ]; then CLAUDE=/home/linuxbrew/.linuxbrew/bin/claude; PLEK=brew
+elif [ -x "$HOME/.linuxbrew/bin/claude" ]; then CLAUDE="$HOME/.linuxbrew/bin/claude"; PLEK=brew
+elif [ -x /usr/bin/claude ]; then CLAUDE=/usr/bin/claude; PLEK=pakket
 fi
 if [ -z "$CLAUDE" ] && [ "$(uname -s)" = Darwin ] && [ -d "$HOME/Library/Application Support/Claude" ]; then
   E=$(find "$HOME/Library/Application Support/Claude" -maxdepth 6 -type f -name claude 2>/dev/null | nieuwste)
