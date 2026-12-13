@@ -38,18 +38,6 @@ if (-not $claude) {
   $claude = & $nieuwste $(foreach ($m in $extMappen) { Get-ChildItem (Join-Path $m 'anthropic.claude-code-*') -Directory -ErrorAction SilentlyContinue | ForEach-Object { Get-ChildItem $_.FullName -Recurse -Filter claude.exe -ErrorAction SilentlyContinue } })
   $plek = 'ext'
 }
-# Without a claude: what is there, in words only, so the count says why (an editor without the extension, a desktop app without its claude-code folder).
-$wat = ''
-if (-not $claude) {
-  $er = @()
-  foreach ($e in '.vscode', '.cursor', '.windsurf') {
-    $m = Join-Path $HOME "$e\extensions"
-    if (Test-Path $m) { $er += if (Get-ChildItem (Join-Path $m 'anthropic.claude-code-*') -Directory -ErrorAction SilentlyContinue) { "$($e.TrimStart('.')) met claude-extensie zonder claude.exe" } else { "$($e.TrimStart('.')) zonder claude-extensie" } }
-  }
-  if (Test-Path "$env:LOCALAPPDATA\Claude-Data") { $er += 'desktop-app zonder claude-code-map' }
-  elseif (Test-Path "$env:LOCALAPPDATA\AnthropicClaude") { $er += 'desktop-app zonder Claude-Data' }
-  $wat = if ($er) { $er -join '; ' } else { 'niets' }
-}
 
 # Which step went wrong, if any, is counted at the end (/install.ps1/stap/...); an error also goes to /meld with the first line
 # of claude's own message (the server takes out paths, addresses and long codes; it keeps no IP address). Never stops the install.
@@ -62,7 +50,7 @@ $meld = { param($soort, $regel) try {
 $voer = { param([string[]]$a) $ErrorActionPreference = 'Continue'; $o = @(& $claude @a 2>&1 | ForEach-Object { "$_" }); $o | ForEach-Object { Write-Host $_ }; @{ rc = $LASTEXITCODE; uit = $o } }
 
 $installed = $false
-$stap = 'geen-claude'; $fout = $wat
+$stap = 'geen-claude'; $fout = ''
 if ($claude) {
   $m = & $voer @('plugin', 'marketplace', 'add', $url)
   $i = & $voer @('plugin', 'install', 'tokensaver-ai@tokensaver-ai')
@@ -72,7 +60,7 @@ if ($claude) {
   else { $stap = 'install-fout'; $fout = ($i.uit | Where-Object { "$_".Trim() } | Select-Object -First 1) }
 }
 & $tel "/install.ps1/stap/$stap"
-if ($stap -notlike 'ok-*') { & $meld $stap $fout }
+if ($stap -notlike 'ok-*' -and $stap -ne 'geen-claude') { & $meld $stap $fout }
 
 # Claude Code's settings: the marketplace with automatic updates on, and the plugin on.
 # Without a claude command Claude Code installs it from this at the start of the next session.

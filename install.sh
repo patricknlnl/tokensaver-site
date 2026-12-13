@@ -66,22 +66,10 @@ if [ -z "$CLAUDE" ]; then
   E=$(find "$HOME/.vscode/extensions" "$HOME/.vscode-server/extensions" "$HOME/.cursor/extensions" "$HOME/.windsurf/extensions" -path '*anthropic.claude-code-*' -name claude -type f -perm -u+x 2>/dev/null | nieuwste)
   [ -n "$E" ] && { CLAUDE="$E"; PLEK=ext; }
 fi
-# Without a claude: what is there, in words only, so the count says why.
-WAT=""
-if [ -z "$CLAUDE" ]; then
-  for e in .vscode .vscode-server .cursor .windsurf; do
-    if [ -d "$HOME/$e/extensions" ]; then
-      if ls -d "$HOME/$e/extensions"/anthropic.claude-code-* >/dev/null 2>&1; then W="${e#.} met claude-extensie zonder claude"; else W="${e#.} zonder claude-extensie"; fi
-      WAT="${WAT:+$WAT; }$W"
-    fi
-  done
-  { [ -d "/Applications/Claude.app" ] || [ -d "$HOME/Library/Application Support/Claude" ]; } && WAT="${WAT:+$WAT; }desktop-app zonder claude"
-  [ -n "$WAT" ] || WAT=niets
-fi
 
 INSTALLED=0
 STAP=geen-claude
-FOUT="$WAT"
+FOUT=""
 if [ -n "$CLAUDE" ]; then
   MRC=0
   { "$CLAUDE" plugin marketplace add "$URL" </dev/null 2>&1 || echo "rc=$?" > "$UIT.m.rc"; } | tee "$UIT.m"
@@ -93,7 +81,7 @@ if [ -n "$CLAUDE" ]; then
   rm -f "$UIT.m" "$UIT.i" "$UIT.m.rc" "$UIT.i.rc" 2>/dev/null
 fi
 tel "/install.sh/stap/$STAP"
-case "$STAP" in ok-*) ;; *) meld "$STAP" "$FOUT" ;; esac
+case "$STAP" in ok-*|geen-claude) ;; *) meld "$STAP" "$FOUT" ;; esac
 
 # Claude Code's settings: the marketplace with automatic updates on, and the plugin on.
 # Without a claude command (for example only the desktop app) Claude Code installs it from this at the start of the next session.
