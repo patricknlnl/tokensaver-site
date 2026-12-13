@@ -33,11 +33,32 @@ fi
 tel() { curl -fsS -m 3 -X POST -H 'Content-Type: text/plain' --data "{\"p\":\"$1\",\"r\":\"\",\"c\":\"$C\",\"g\":\"${2:-}\"}" https://api.tokensaver.ai/tel >/dev/null 2>&1 || true; }
 tel /install.sh
 
+# Which step went wrong, if any, is counted (/install.sh/stap/...); an error also goes to /meld with the first line of claude's own
+# message (the server takes out paths, addresses and long codes; it keeps no IP address). Never stops the install.
+meld() {
+  R=$(printf '%s' "${2:-}" | tr -d '"\\' | tr -c '[:print:]' ' ' | cut -c1-200)
+  OS=$(uname -s | tr 'A-Z' 'a-z' | tr -cd 'a-z0-9-')
+  curl -fsS -m 3 -X POST -H 'Content-Type: application/json' --data "{\"v\":\"install.sh\",\"os\":\"$OS\",\"items\":[{\"d\":\"$(date -u +%F)\",\"t\":\"fout\",\"plek\":\"installatie\",\"soort\":\"$1\",\"regel\":\"$R\",\"n\":1}]}" https://api.tokensaver.ai/meld >/dev/null 2>&1 || true
+}
+# First non-empty line of a command's output, which is also shown as it comes.
+eerste() { grep -m1 '[^[:space:]]' "$1" 2>/dev/null || true; }
+UIT="${TMPDIR:-/tmp}/tokensaver-install.$$"
+
 INSTALLED=0
+STAP=geen-claude
+FOUT=""
 if command -v claude >/dev/null 2>&1; then
-  claude plugin marketplace add "$URL" </dev/null
-  claude plugin install tokensaver-ai@tokensaver-ai </dev/null && INSTALLED=1
+  MRC=0
+  { claude plugin marketplace add "$URL" </dev/null 2>&1 || echo "rc=$?" > "$UIT.m.rc"; } | tee "$UIT.m"
+  [ -f "$UIT.m.rc" ] && MRC=1
+  { claude plugin install tokensaver-ai@tokensaver-ai </dev/null 2>&1 || echo "rc=$?" > "$UIT.i.rc"; } | tee "$UIT.i"
+  if [ ! -f "$UIT.i.rc" ]; then INSTALLED=1; STAP=ok
+  elif [ "$MRC" = 1 ]; then STAP=marketplace-fout; FOUT=$(eerste "$UIT.m")
+  else STAP=install-fout; FOUT=$(eerste "$UIT.i"); fi
+  rm -f "$UIT.m" "$UIT.i" "$UIT.m.rc" "$UIT.i.rc" 2>/dev/null
 fi
+tel "/install.sh/stap/$STAP"
+[ "$STAP" = ok ] || meld "$STAP" "$FOUT"
 
 # Claude Code's settings: the marketplace with automatic updates on, and the plugin on.
 # Without a claude command (for example only the desktop app) Claude Code installs it from this at the start of the next session.

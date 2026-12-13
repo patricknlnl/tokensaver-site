@@ -30,12 +30,28 @@ if (-not $claude) {
     Sort-Object LastWriteTime -Descending | Select-Object -First 1 -ExpandProperty FullName
 }
 
+# Which step went wrong, if any, is counted at the end (/install.ps1/stap/...); an error also goes to /meld with the first line
+# of claude's own message (the server takes out paths, addresses and long codes; it keeps no IP address). Never stops the install.
+$meld = { param($soort, $regel) try {
+  $item = [ordered]@{ d = (Get-Date).ToUniversalTime().ToString('yyyy-MM-dd'); t = 'fout'; plek = 'installatie'; soort = $soort; n = 1 }
+  $r = ("$regel" -replace '\s+', ' ').Trim(); if ($r.Length -gt 200) { $r = $r.Substring(0, 200) }; if ($r) { $item.regel = $r }
+  $body = ConvertTo-Json -Compress -Depth 5 ([ordered]@{ v = 'install.ps1'; os = 'windows'; items = @($item) })
+  Invoke-RestMethod -Method Post -Uri 'https://api.tokensaver.ai/meld' -Body $body -ContentType 'application/json' -TimeoutSec 3 | Out-Null } catch {} }
+# Runs claude, shows what it says and keeps it; native error output must not stop the script here.
+$voer = { param([string[]]$a) $ErrorActionPreference = 'Continue'; $o = @(& $claude @a 2>&1 | ForEach-Object { "$_" }); $o | ForEach-Object { Write-Host $_ }; @{ rc = $LASTEXITCODE; uit = $o } }
+
 $installed = $false
+$stap = 'geen-claude'; $fout = ''
 if ($claude) {
-  & $claude plugin marketplace add $url
-  & $claude plugin install tokensaver-ai@tokensaver-ai
-  $installed = $LASTEXITCODE -eq 0
+  $m = & $voer @('plugin', 'marketplace', 'add', $url)
+  $i = & $voer @('plugin', 'install', 'tokensaver-ai@tokensaver-ai')
+  $installed = $i.rc -eq 0
+  if ($installed) { $stap = 'ok' }
+  elseif ($m.rc -ne 0) { $stap = 'marketplace-fout'; $fout = ($m.uit | Where-Object { "$_".Trim() } | Select-Object -First 1) }
+  else { $stap = 'install-fout'; $fout = ($i.uit | Where-Object { "$_".Trim() } | Select-Object -First 1) }
 }
+& $tel "/install.ps1/stap/$stap"
+if ($stap -ne 'ok') { & $meld $stap $fout }
 
 # Claude Code's settings: the marketplace with automatic updates on, and the plugin on.
 # Without a claude command Claude Code installs it from this at the start of the next session.
