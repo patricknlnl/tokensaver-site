@@ -44,21 +44,52 @@ meld() {
 eerste() { grep -m1 '[^[:space:]]' "$1" 2>/dev/null || true; }
 UIT="${TMPDIR:-/tmp}/tokensaver-install.$$"
 
+# The claude command, in the places it is always found, the first that exists: on the PATH; where Claude Code's own installer puts
+# it (a new PATH only works in a new shell); the older local install; npm's global folder; the VS Code, Cursor or Windsurf extension.
+# PLEK says which (path, local, npm, ext) and goes along with the count; never the path itself.
+CLAUDE=""; PLEK=""
+if command -v claude >/dev/null 2>&1; then CLAUDE=claude; PLEK=path
+elif [ -x "$HOME/.local/bin/claude" ]; then CLAUDE="$HOME/.local/bin/claude"; PLEK=local
+elif [ -x "$HOME/.claude/local/claude" ]; then CLAUDE="$HOME/.claude/local/claude"; PLEK=local
+else
+  NPMG=$(npm prefix -g 2>/dev/null || true)
+  if [ -n "$NPMG" ] && [ -x "$NPMG/bin/claude" ]; then CLAUDE="$NPMG/bin/claude"; PLEK=npm
+  else
+    E=""
+    for f in $(find "$HOME"/.vscode*/extensions "$HOME"/.cursor/extensions "$HOME"/.windsurf/extensions -path '*anthropic.claude-code-*' -name claude -type f 2>/dev/null | tr ' ' '?'); do
+      [ -x "$f" ] && { [ -z "$E" ] || [ "$f" -nt "$E" ]; } && E="$f"
+    done
+    [ -n "$E" ] && { CLAUDE="$E"; PLEK=ext; }
+  fi
+fi
+# Without a claude: what is there, in words only, so the count says why.
+WAT=""
+if [ -z "$CLAUDE" ]; then
+  for e in .vscode .cursor .windsurf; do
+    if [ -d "$HOME/$e/extensions" ]; then
+      if ls -d "$HOME/$e/extensions"/anthropic.claude-code-* >/dev/null 2>&1; then W="${e#.} met claude-extensie zonder claude"; else W="${e#.} zonder claude-extensie"; fi
+      WAT="${WAT:+$WAT; }$W"
+    fi
+  done
+  [ -d "/Applications/Claude.app" ] && WAT="${WAT:+$WAT; }desktop-app"
+  [ -n "$WAT" ] || WAT=niets
+fi
+
 INSTALLED=0
 STAP=geen-claude
-FOUT=""
-if command -v claude >/dev/null 2>&1; then
+FOUT="$WAT"
+if [ -n "$CLAUDE" ]; then
   MRC=0
-  { claude plugin marketplace add "$URL" </dev/null 2>&1 || echo "rc=$?" > "$UIT.m.rc"; } | tee "$UIT.m"
+  { "$CLAUDE" plugin marketplace add "$URL" </dev/null 2>&1 || echo "rc=$?" > "$UIT.m.rc"; } | tee "$UIT.m"
   [ -f "$UIT.m.rc" ] && MRC=1
-  { claude plugin install tokensaver-ai@tokensaver-ai </dev/null 2>&1 || echo "rc=$?" > "$UIT.i.rc"; } | tee "$UIT.i"
-  if [ ! -f "$UIT.i.rc" ]; then INSTALLED=1; STAP=ok
+  { "$CLAUDE" plugin install tokensaver-ai@tokensaver-ai </dev/null 2>&1 || echo "rc=$?" > "$UIT.i.rc"; } | tee "$UIT.i"
+  if [ ! -f "$UIT.i.rc" ]; then INSTALLED=1; STAP="ok-$PLEK"
   elif [ "$MRC" = 1 ]; then STAP=marketplace-fout; FOUT=$(eerste "$UIT.m")
   else STAP=install-fout; FOUT=$(eerste "$UIT.i"); fi
   rm -f "$UIT.m" "$UIT.i" "$UIT.m.rc" "$UIT.i.rc" 2>/dev/null
 fi
 tel "/install.sh/stap/$STAP"
-[ "$STAP" = ok ] || meld "$STAP" "$FOUT"
+case "$STAP" in ok-*) ;; *) meld "$STAP" "$FOUT" ;; esac
 
 # Claude Code's settings: the marketplace with automatic updates on, and the plugin on.
 # Without a claude command (for example only the desktop app) Claude Code installs it from this at the start of the next session.

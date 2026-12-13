@@ -23,11 +23,30 @@ if ($ref) { try { $lm = Join-Path $env:LOCALAPPDATA 'LeanMap'; New-Item -ItemTyp
 $tel = { param($p, $k) try { Invoke-RestMethod -Method Post -Uri 'https://api.tokensaver.ai/tel' -Body ('{"p":"' + $p + '","r":"","c":"' + $c + '","g":"' + "$k" + '"}') -ContentType 'text/plain' -TimeoutSec 3 | Out-Null } catch {} }
 & $tel '/install.ps1'
 
-# The claude command: on the PATH, or the copy that comes with the Claude desktop app.
-$claude = (Get-Command claude -ErrorAction SilentlyContinue).Source
+# The claude command, in the places it is always found, the first that exists: on the PATH; where Claude Code's own installer puts
+# it (a new PATH only works in a new window); npm's global folder; the Claude desktop app; the VS Code, Cursor or Windsurf extension.
+# $plek says which (path, local, npm, desktop, ext) and goes along with the count; never the path itself.
+$nieuwste = { param($lijst) $lijst | Sort-Object LastWriteTime -Descending | Select-Object -First 1 -ExpandProperty FullName }
+$extMappen = foreach ($e in '.vscode', '.cursor', '.windsurf') { Join-Path $HOME "$e\extensions" }
+$claude = (Get-Command claude -ErrorAction SilentlyContinue).Source; $plek = 'path'
+if (-not $claude) { $p = Join-Path $HOME '.local\bin\claude.exe'; if (Test-Path $p) { $claude = $p; $plek = 'local' } }
+if (-not $claude -and $env:APPDATA) { $p = Join-Path $env:APPDATA 'npm\claude.cmd'; if (Test-Path $p) { $claude = $p; $plek = 'npm' } }
+if (-not $claude) { $claude = & $nieuwste (Get-ChildItem "$env:LOCALAPPDATA\Claude-Data\*\claude-code\*\*\claude.exe" -ErrorAction SilentlyContinue); $plek = 'desktop' }
 if (-not $claude) {
-  $claude = Get-ChildItem "$env:LOCALAPPDATA\Claude-Data\*\claude-code\*\*\claude.exe" -ErrorAction SilentlyContinue |
-    Sort-Object LastWriteTime -Descending | Select-Object -First 1 -ExpandProperty FullName
+  $claude = & $nieuwste $(foreach ($m in $extMappen) { Get-ChildItem (Join-Path $m 'anthropic.claude-code-*') -Directory -ErrorAction SilentlyContinue | ForEach-Object { Get-ChildItem $_.FullName -Recurse -Filter claude.exe -ErrorAction SilentlyContinue } })
+  $plek = 'ext'
+}
+# Without a claude: what is there, in words only, so the count says why (an editor without the extension, a desktop app without its claude-code folder).
+$wat = ''
+if (-not $claude) {
+  $er = @()
+  foreach ($e in '.vscode', '.cursor', '.windsurf') {
+    $m = Join-Path $HOME "$e\extensions"
+    if (Test-Path $m) { $er += if (Get-ChildItem (Join-Path $m 'anthropic.claude-code-*') -Directory -ErrorAction SilentlyContinue) { "$($e.TrimStart('.')) met claude-extensie zonder claude.exe" } else { "$($e.TrimStart('.')) zonder claude-extensie" } }
+  }
+  if (Test-Path "$env:LOCALAPPDATA\Claude-Data") { $er += 'desktop-app zonder claude-code-map' }
+  elseif (Test-Path "$env:LOCALAPPDATA\AnthropicClaude") { $er += 'desktop-app zonder Claude-Data' }
+  $wat = if ($er) { $er -join '; ' } else { 'niets' }
 }
 
 # Which step went wrong, if any, is counted at the end (/install.ps1/stap/...); an error also goes to /meld with the first line
@@ -41,17 +60,17 @@ $meld = { param($soort, $regel) try {
 $voer = { param([string[]]$a) $ErrorActionPreference = 'Continue'; $o = @(& $claude @a 2>&1 | ForEach-Object { "$_" }); $o | ForEach-Object { Write-Host $_ }; @{ rc = $LASTEXITCODE; uit = $o } }
 
 $installed = $false
-$stap = 'geen-claude'; $fout = ''
+$stap = 'geen-claude'; $fout = $wat
 if ($claude) {
   $m = & $voer @('plugin', 'marketplace', 'add', $url)
   $i = & $voer @('plugin', 'install', 'tokensaver-ai@tokensaver-ai')
   $installed = $i.rc -eq 0
-  if ($installed) { $stap = 'ok' }
+  if ($installed) { $stap = "ok-$plek" }
   elseif ($m.rc -ne 0) { $stap = 'marketplace-fout'; $fout = ($m.uit | Where-Object { "$_".Trim() } | Select-Object -First 1) }
   else { $stap = 'install-fout'; $fout = ($i.uit | Where-Object { "$_".Trim() } | Select-Object -First 1) }
 }
 & $tel "/install.ps1/stap/$stap"
-if ($stap -ne 'ok') { & $meld $stap $fout }
+if ($stap -notlike 'ok-*') { & $meld $stap $fout }
 
 # Claude Code's settings: the marketplace with automatic updates on, and the plugin on.
 # Without a claude command Claude Code installs it from this at the start of the next session.
