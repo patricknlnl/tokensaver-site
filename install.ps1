@@ -28,17 +28,24 @@ $tel = { param($p, $k) try { Invoke-RestMethod -Method Post -Uri 'https://api.to
 # $plek says which (path, local, npm, scoop, winget, desktop, ext) and goes along with the count; never the path itself.
 $nieuwste = { param($lijst) $lijst | Sort-Object LastWriteTime -Descending | Select-Object -First 1 -ExpandProperty FullName }
 $extMappen = foreach ($e in '.vscode', '.cursor', '.windsurf') { Join-Path $HOME "$e\extensions" }
-$claude = (Get-Command claude -ErrorAction SilentlyContinue).Source; $plek = 'path'
-if (-not $claude) { $p = Join-Path $HOME '.local\bin\claude.exe'; if (Test-Path $p) { $claude = $p; $plek = 'local' } }
-if (-not $claude -and $env:APPDATA) { $p = Join-Path $env:APPDATA 'npm\claude.cmd'; if (Test-Path $p) { $claude = $p; $plek = 'npm' } }
-if (-not $claude) { $p = Join-Path $HOME 'scoop\shims\claude.exe'; if (Test-Path $p) { $claude = $p; $plek = 'scoop' } }
-if (-not $claude -and $env:LOCALAPPDATA) { $p = "$env:LOCALAPPDATA\Microsoft\WinGet\Links\claude.exe"; if (Test-Path $p) { $claude = $p; $plek = 'winget' } }
-if (-not $claude -and $env:LOCALAPPDATA -and (Test-Path "$env:LOCALAPPDATA\Microsoft\WinGet\Packages")) { $claude = & $nieuwste (Get-ChildItem "$env:LOCALAPPDATA\Microsoft\WinGet\Packages" -Recurse -Filter claude.exe -ErrorAction SilentlyContinue); $plek = 'winget' }
-if (-not $claude) { $claude = & $nieuwste (Get-ChildItem "$env:LOCALAPPDATA\Claude-Data\*\claude-code\*\*\claude.exe" -ErrorAction SilentlyContinue); $plek = 'desktop' }
-if (-not $claude) {
-  $claude = & $nieuwste $(foreach ($m in $extMappen) { Get-ChildItem (Join-Path $m 'anthropic.claude-code-*') -Directory -ErrorAction SilentlyContinue | ForEach-Object { Get-ChildItem $_.FullName -Recurse -Filter claude.exe -ErrorAction SilentlyContinue } })
-  $plek = 'ext'
+# A block, so the offer below (after the official installer ran) can search again the same way.
+$zoekClaude = {
+  $claude = (Get-Command claude -ErrorAction SilentlyContinue).Source; $plek = 'path'
+  if (-not $claude) { $p = Join-Path $HOME '.local\bin\claude.exe'; if (Test-Path $p) { $claude = $p; $plek = 'local' } }
+  if (-not $claude -and $env:APPDATA) { $p = Join-Path $env:APPDATA 'npm\claude.cmd'; if (Test-Path $p) { $claude = $p; $plek = 'npm' } }
+  if (-not $claude) { $p = Join-Path $HOME 'scoop\shims\claude.exe'; if (Test-Path $p) { $claude = $p; $plek = 'scoop' } }
+  if (-not $claude -and $env:LOCALAPPDATA) { $p = "$env:LOCALAPPDATA\Microsoft\WinGet\Links\claude.exe"; if (Test-Path $p) { $claude = $p; $plek = 'winget' } }
+  if (-not $claude -and $env:LOCALAPPDATA -and (Test-Path "$env:LOCALAPPDATA\Microsoft\WinGet\Packages")) { $claude = & $nieuwste (Get-ChildItem "$env:LOCALAPPDATA\Microsoft\WinGet\Packages" -Recurse -Filter claude.exe -ErrorAction SilentlyContinue); $plek = 'winget' }
+  if (-not $claude) { $claude = & $nieuwste (Get-ChildItem "$env:LOCALAPPDATA\Claude-Data\*\claude-code\*\*\claude.exe" -ErrorAction SilentlyContinue); $plek = 'desktop' }
+  if (-not $claude) {
+    $claude = & $nieuwste $(foreach ($m in $extMappen) { Get-ChildItem (Join-Path $m 'anthropic.claude-code-*') -Directory -ErrorAction SilentlyContinue | ForEach-Object { Get-ChildItem $_.FullName -Recurse -Filter claude.exe -ErrorAction SilentlyContinue } })
+    $plek = 'ext'
+  }
+  @{ claude = $claude; plek = $plek }
 }
+$gevonden = & $zoekClaude; $claude = $gevonden.claude; $plek = $gevonden.plek
+# The Claude desktop app is here (a path is checked, never shown or sent).
+$app = @("$env:LOCALAPPDATA\Packages\Claude_*", "$env:LOCALAPPDATA\AnthropicClaude", "$env:LOCALAPPDATA\Claude-Data", "$env:APPDATA\Claude") | Where-Object { Test-Path $_ }
 
 # Which step went wrong, if any, is counted at the end (/install.ps1/stap/...); an error also goes to /meld with the first line
 # of claude's own message (the server takes out paths, addresses and long codes; it keeps no IP address). Never stops the install.
@@ -49,6 +56,37 @@ $meld = { param($soort, $regel) try {
   Invoke-RestMethod -Method Post -Uri 'https://api.tokensaver.ai/meld' -Body $body -ContentType 'application/json' -TimeoutSec 3 | Out-Null } catch {} }
 # Runs claude, shows what it says and keeps it; native error output must not stop the script here.
 $voer = { param([string[]]$a) $ErrorActionPreference = 'Continue'; $o = @(& $claude @a 2>&1 | ForEach-Object { "$_" }); $o | ForEach-Object { Write-Host $_ }; @{ rc = $LASTEXITCODE; uit = $o } }
+
+# Without Claude Code and without the desktop app: offer the official installer from claude.ai. Only in an interactive console;
+# only y or yes installs. Anything else, or a failed install, keeps today's messages below. Never stops the install.
+if (-not $claude -and -not $app) { try {
+  $interactief = [Environment]::UserInteractive -and @([Environment]::GetCommandLineArgs() | Where-Object { $_ -match '^-+non' }).Count -eq 0
+  if ($interactief) {
+    & $tel '/install.ps1/stap/claude-aangeboden'
+    Write-Host ''
+    Write-Host 'tokensaver.ai needs Claude Code. Claude Code needs a paid Claude plan (Pro or higher).'
+    Write-Host 'Install Claude Code now with the official installer from claude.ai? [y/N] ' -NoNewline
+    $antwoord = Read-Host
+    if ("$antwoord".Trim() -imatch '^(y|yes)$') {
+      & $tel '/install.ps1/stap/claude-ja'
+      # Its own PowerShell, so an exit in the installer cannot end this script.
+      $exe = Join-Path $PSHOME 'powershell.exe'
+      $eerder = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
+      $ruw = & $exe -NoProfile -ExecutionPolicy Bypass -Command 'irm https://claude.ai/install.ps1 | iex' 2>&1
+      $rc = $LASTEXITCODE; $ErrorActionPreference = $eerder
+      $uit = @($ruw | ForEach-Object { "$_" }); $uit | ForEach-Object { Write-Host $_ }
+      $gevonden = & $zoekClaude; $claude = $gevonden.claude; $plek = $gevonden.plek
+      if ($rc -eq 0 -and $claude) { & $tel '/install.ps1/stap/claude-geinstalleerd' }
+      else {
+        $regel = if ($rc -ne 0) { $uit | Where-Object { "$_".Trim() } | Select-Object -First 1 } else { 'claude not found after the installer' }
+        & $tel '/install.ps1/stap/claude-mislukt'
+        & $meld 'claude-mislukt' $regel
+        $claude = $null
+      }
+    }
+    else { & $tel '/install.ps1/stap/claude-nee' }
+  }
+} catch {} }
 
 $installed = $false
 $stap = 'geen-claude'; $fout = ''
@@ -63,7 +101,6 @@ if ($claude) {
 & $tel "/install.ps1/stap/$stap" $g
 # Without Claude Code: only whether the Claude desktop app is here (yes or no), never a path or name.
 if ($stap -eq 'geen-claude') {
-  $app = @("$env:LOCALAPPDATA\Packages\Claude_*", "$env:LOCALAPPDATA\AnthropicClaude", "$env:LOCALAPPDATA\Claude-Data", "$env:APPDATA\Claude") | Where-Object { Test-Path $_ }
   & $tel $(if ($app) { '/install.ps1/geen-claude/desktop-app' } else { '/install.ps1/geen-claude/geen-app' })
 }
 if ($stap -notlike 'ok-*' -and $stap -ne 'geen-claude') { & $meld $stap $fout }

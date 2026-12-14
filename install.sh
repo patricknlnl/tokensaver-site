@@ -49,30 +49,68 @@ UIT="${TMPDIR:-/tmp}/tokensaver-install.$$"
 # PLEK says which (path, local, oud, npm, brew, pakket, desktop, ext) and goes along with the count; never the path itself.
 # Where the exact subfolder is unknown (macOS desktop app, editor extensions), find searches inside the folder.
 nieuwste() { E=""; while IFS= read -r f; do [ -x "$f" ] && { [ -z "$E" ] || [ "$f" -nt "$E" ]; } && E="$f"; done; printf '%s' "$E"; }
-CLAUDE=""; PLEK=""
 NPMG=$(npm prefix -g 2>/dev/null || true)
-if command -v claude >/dev/null 2>&1; then CLAUDE=claude; PLEK=path
-elif [ -x "$HOME/.local/bin/claude" ]; then CLAUDE="$HOME/.local/bin/claude"; PLEK=local
-elif [ -x "$HOME/.claude/local/claude" ]; then CLAUDE="$HOME/.claude/local/claude"; PLEK=oud
-elif [ -n "$NPMG" ] && [ -x "$NPMG/bin/claude" ]; then CLAUDE="$NPMG/bin/claude"; PLEK=npm
-elif [ -x /opt/homebrew/bin/claude ]; then CLAUDE=/opt/homebrew/bin/claude; PLEK=brew
-elif [ -x /usr/local/bin/claude ]; then CLAUDE=/usr/local/bin/claude; PLEK=brew
-elif [ -x /home/linuxbrew/.linuxbrew/bin/claude ]; then CLAUDE=/home/linuxbrew/.linuxbrew/bin/claude; PLEK=brew
-elif [ -x "$HOME/.linuxbrew/bin/claude" ]; then CLAUDE="$HOME/.linuxbrew/bin/claude"; PLEK=brew
-elif [ -x /usr/bin/claude ]; then CLAUDE=/usr/bin/claude; PLEK=pakket
-fi
-if [ -z "$CLAUDE" ] && [ "$(uname -s)" = Darwin ] && [ -d "$HOME/Library/Application Support/Claude" ]; then
-  E=$(find "$HOME/Library/Application Support/Claude" -maxdepth 6 -type f -name claude 2>/dev/null | nieuwste)
-  [ -n "$E" ] && { CLAUDE="$E"; PLEK=desktop; }
-fi
-if [ -z "$CLAUDE" ]; then
-  E=$(find "$HOME/.vscode/extensions" "$HOME/.vscode-server/extensions" "$HOME/.cursor/extensions" "$HOME/.windsurf/extensions" -path '*anthropic.claude-code-*' -name claude -type f -perm -u+x 2>/dev/null | nieuwste)
-  [ -n "$E" ] && { CLAUDE="$E"; PLEK=ext; }
-fi
+# Looks for the claude command and sets CLAUDE and PLEK. Run again after Claude Code's own installer, so it is found there too.
+zoek() {
+  CLAUDE=""; PLEK=""
+  if command -v claude >/dev/null 2>&1; then CLAUDE=claude; PLEK=path
+  elif [ -x "$HOME/.local/bin/claude" ]; then CLAUDE="$HOME/.local/bin/claude"; PLEK=local
+  elif [ -x "$HOME/.claude/local/claude" ]; then CLAUDE="$HOME/.claude/local/claude"; PLEK=oud
+  elif [ -n "$NPMG" ] && [ -x "$NPMG/bin/claude" ]; then CLAUDE="$NPMG/bin/claude"; PLEK=npm
+  elif [ -x /opt/homebrew/bin/claude ]; then CLAUDE=/opt/homebrew/bin/claude; PLEK=brew
+  elif [ -x /usr/local/bin/claude ]; then CLAUDE=/usr/local/bin/claude; PLEK=brew
+  elif [ -x /home/linuxbrew/.linuxbrew/bin/claude ]; then CLAUDE=/home/linuxbrew/.linuxbrew/bin/claude; PLEK=brew
+  elif [ -x "$HOME/.linuxbrew/bin/claude" ]; then CLAUDE="$HOME/.linuxbrew/bin/claude"; PLEK=brew
+  elif [ -x /usr/bin/claude ]; then CLAUDE=/usr/bin/claude; PLEK=pakket
+  fi
+  if [ -z "$CLAUDE" ] && [ "$(uname -s)" = Darwin ] && [ -d "$HOME/Library/Application Support/Claude" ]; then
+    E=$(find "$HOME/Library/Application Support/Claude" -maxdepth 6 -type f -name claude 2>/dev/null | nieuwste)
+    [ -n "$E" ] && { CLAUDE="$E"; PLEK=desktop; }
+  fi
+  if [ -z "$CLAUDE" ]; then
+    E=$(find "$HOME/.vscode/extensions" "$HOME/.vscode-server/extensions" "$HOME/.cursor/extensions" "$HOME/.windsurf/extensions" -path '*anthropic.claude-code-*' -name claude -type f -perm -u+x 2>/dev/null | nieuwste)
+    [ -n "$E" ] && { CLAUDE="$E"; PLEK=ext; }
+  fi
+}
+zoek
+# Whether the Claude desktop app is here (the same places as the count below). Without Claude Code and without the app, the offer is made.
+APP=0
+if [ -d /Applications/Claude.app ] || [ -d "$HOME/Applications/Claude.app" ] || [ -d "$HOME/Library/Application Support/Claude" ]; then APP=1; fi
 
+# Offer to install Claude Code with its official installer. Asked only when /dev/tty can be opened (never when there is no terminal).
+# Returns 0 only when claude is found after the installer; every other outcome keeps today's messages. Never stops the install.
+aanbied() {
+  ( exec </dev/tty ) 2>/dev/null || return 1
+  tel /install.sh/stap/claude-aangeboden
+  echo
+  echo "tokensaver.ai needs Claude Code. Claude Code needs a paid Claude plan (Pro or higher)."
+  printf '%s' "Install Claude Code now with the official installer from claude.ai? [y/N] "
+  ANS=""
+  read -r ANS </dev/tty || ANS=""
+  case "$ANS" in
+    y|Y|yes|Yes|YES) tel /install.sh/stap/claude-ja ;;
+    *) tel /install.sh/stap/claude-nee; return 1 ;;
+  esac
+  rm -f "$UIT.dl" "$UIT.ci" "$UIT.ci.rc" 2>/dev/null
+  { curl -fsSL https://claude.ai/install.sh 2>"$UIT.dl" | bash 2>&1 || echo "rc=$?" > "$UIT.ci.rc"; } | tee "$UIT.ci"
+  zoek
+  if [ -n "$CLAUDE" ] && [ ! -f "$UIT.ci.rc" ]; then
+    tel /install.sh/stap/claude-geinstalleerd
+    rm -f "$UIT.dl" "$UIT.ci" "$UIT.ci.rc" 2>/dev/null
+    return 0
+  fi
+  CLAUDE=""; PLEK=""
+  FOUT=$(eerste "$UIT.dl"); [ -n "$FOUT" ] || FOUT=$(eerste "$UIT.ci")
+  [ -n "$FOUT" ] || FOUT="Claude Code was not found after the installer"
+  tel /install.sh/stap/claude-mislukt
+  meld claude-mislukt "$FOUT"
+  rm -f "$UIT.dl" "$UIT.ci" "$UIT.ci.rc" 2>/dev/null
+  return 1
+}
 INSTALLED=0
 STAP=geen-claude
 FOUT=""
+if [ -z "$CLAUDE" ] && [ "$APP" = 0 ]; then aanbied || true; fi
 if [ -n "$CLAUDE" ]; then
   MRC=0
   { "$CLAUDE" plugin marketplace add "$URL" </dev/null 2>&1 || echo "rc=$?" > "$UIT.m.rc"; } | tee "$UIT.m"
@@ -86,7 +124,7 @@ fi
 tel "/install.sh/stap/$STAP" "$G"
 # Without Claude Code: only whether the Claude desktop app is here (yes or no), never a path or name.
 if [ "$STAP" = geen-claude ]; then
-  if [ -d /Applications/Claude.app ] || [ -d "$HOME/Applications/Claude.app" ] || [ -d "$HOME/Library/Application Support/Claude" ]; then tel /install.sh/geen-claude/desktop-app; else tel /install.sh/geen-claude/geen-app; fi
+  if [ "$APP" = 1 ]; then tel /install.sh/geen-claude/desktop-app; else tel /install.sh/geen-claude/geen-app; fi
 fi
 case "$STAP" in ok-*|geen-claude) ;; *) meld "$STAP" "$FOUT" ;; esac
 
