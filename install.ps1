@@ -60,7 +60,7 @@ if ($claude) {
   elseif ($m.rc -ne 0) { $stap = 'marketplace-fout'; $fout = ($m.uit | Where-Object { "$_".Trim() } | Select-Object -First 1) }
   else { $stap = 'install-fout'; $fout = ($i.uit | Where-Object { "$_".Trim() } | Select-Object -First 1) }
 }
-& $tel "/install.ps1/stap/$stap"
+& $tel "/install.ps1/stap/$stap" $g
 # Without Claude Code: only whether the Claude desktop app is here (yes or no), never a path or name.
 if ($stap -eq 'geen-claude') {
   $app = @("$env:LOCALAPPDATA\Packages\Claude_*", "$env:LOCALAPPDATA\AnthropicClaude", "$env:LOCALAPPDATA\Claude-Data", "$env:APPDATA\Claude") | Where-Object { Test-Path $_ }

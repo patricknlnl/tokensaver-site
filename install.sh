@@ -83,7 +83,7 @@ if [ -n "$CLAUDE" ]; then
   else STAP=install-fout; FOUT=$(eerste "$UIT.i"); fi
   rm -f "$UIT.m" "$UIT.i" "$UIT.m.rc" "$UIT.i.rc" 2>/dev/null
 fi
-tel "/install.sh/stap/$STAP"
+tel "/install.sh/stap/$STAP" "$G"
 # Without Claude Code: only whether the Claude desktop app is here (yes or no), never a path or name.
 if [ "$STAP" = geen-claude ]; then
   if [ -d /Applications/Claude.app ] || [ -d "$HOME/Applications/Claude.app" ] || [ -d "$HOME/Library/Application Support/Claude" ]; then tel /install.sh/geen-claude/desktop-app; else tel /install.sh/geen-claude/geen-app; fi
