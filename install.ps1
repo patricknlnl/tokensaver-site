@@ -61,6 +61,11 @@ if ($claude) {
   else { $stap = 'install-fout'; $fout = ($i.uit | Where-Object { "$_".Trim() } | Select-Object -First 1) }
 }
 & $tel "/install.ps1/stap/$stap"
+# Without Claude Code: only whether the Claude desktop app is here (yes or no), never a path or name.
+if ($stap -eq 'geen-claude') {
+  $app = @("$env:LOCALAPPDATA\Packages\Claude_*", "$env:LOCALAPPDATA\AnthropicClaude", "$env:LOCALAPPDATA\Claude-Data", "$env:APPDATA\Claude") | Where-Object { Test-Path $_ }
+  & $tel $(if ($app) { '/install.ps1/geen-claude/desktop-app' } else { '/install.ps1/geen-claude/geen-app' })
+}
 if ($stap -notlike 'ok-*' -and $stap -ne 'geen-claude') { & $meld $stap $fout }
 
 # Claude Code's settings: the marketplace with automatic updates on, and the plugin on.

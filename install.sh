@@ -84,6 +84,10 @@ if [ -n "$CLAUDE" ]; then
   rm -f "$UIT.m" "$UIT.i" "$UIT.m.rc" "$UIT.i.rc" 2>/dev/null
 fi
 tel "/install.sh/stap/$STAP"
+# Without Claude Code: only whether the Claude desktop app is here (yes or no), never a path or name.
+if [ "$STAP" = geen-claude ]; then
+  if [ -d /Applications/Claude.app ] || [ -d "$HOME/Applications/Claude.app" ] || [ -d "$HOME/Library/Application Support/Claude" ]; then tel /install.sh/geen-claude/desktop-app; else tel /install.sh/geen-claude/geen-app; fi
+fi
 case "$STAP" in ok-*|geen-claude) ;; *) meld "$STAP" "$FOUT" ;; esac
 
 # Claude Code's settings: the marketplace with automatic updates on, and the plugin on.
