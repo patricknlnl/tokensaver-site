@@ -98,11 +98,12 @@ if ($claude) {
   elseif ($m.rc -ne 0) { $stap = 'marketplace-fout'; $fout = ($m.uit | Where-Object { "$_".Trim() } | Select-Object -First 1) }
   else { $stap = 'install-fout'; $fout = ($i.uit | Where-Object { "$_".Trim() } | Select-Object -First 1) }
 }
+# Without the claude command but with the Claude desktop app, the settings written below are enough:
+# the plugin installs itself when the Code tab opens. That counts as done, not as a missing Claude Code.
+if ($stap -eq 'geen-claude' -and $app) { $stap = 'ok-desktop-app' }
 & $tel "/install.ps1/stap/$stap" $g
-# Without Claude Code: only whether the Claude desktop app is here (yes or no), never a path or name.
-if ($stap -eq 'geen-claude') {
-  & $tel $(if ($app) { '/install.ps1/geen-claude/desktop-app' } else { '/install.ps1/geen-claude/geen-app' })
-}
+# Without Claude Code and without the desktop app (only yes or no is sent, never a path or name).
+if ($stap -eq 'geen-claude') { & $tel '/install.ps1/geen-claude/geen-app' }
 if ($stap -notlike 'ok-*' -and $stap -ne 'geen-claude') { & $meld $stap $fout }
 
 # Claude Code's settings: the marketplace with automatic updates on, and the plugin on.
@@ -121,7 +122,8 @@ $s.extraKnownMarketplaces | Add-Member -Force -NotePropertyName 'tokensaver-ai' 
 $s.enabledPlugins | Add-Member -Force -NotePropertyName 'tokensaver-ai@tokensaver-ai' -NotePropertyValue $true
 [IO.File]::WriteAllText($file, ($s | ConvertTo-Json -Depth 50), (New-Object Text.UTF8Encoding $false))
 if ($installed) { Write-Host 'tokensaver.ai is installed, with automatic updates. Start a new Claude Code session to use it.' }
-elseif ($stap -eq 'geen-claude') { Write-Host ''; Write-Host 'Claude Code was not found on this computer. tokensaver.ai works in Claude Code (in the terminal, the Code tab of the Claude desktop app, or VS Code), not in the regular Claude chat.'; Write-Host 'Install Claude Code first: https://code.claude.com/docs/en/setup - then run this command again.'; Write-Host 'Already use Claude Code in the desktop app? Then tokensaver.ai is added and installs itself in your next Code session.' }
+elseif ($stap -eq 'ok-desktop-app') { Write-Host 'tokensaver.ai is added, with automatic updates. Open the Code tab in the Claude desktop app: it installs itself there.' }
+elseif ($stap -eq 'geen-claude') { Write-Host '';Write-Host 'Claude Code was not found on this computer. tokensaver.ai works in Claude Code (in the terminal, the Code tab of the Claude desktop app, or VS Code), not in the regular Claude chat.'; Write-Host 'Install Claude Code first: https://code.claude.com/docs/en/setup - then run this command again.'; Write-Host 'Already use Claude Code in the desktop app? Then tokensaver.ai is added and installs itself in your next Code session.' }
 else { Write-Host 'tokensaver.ai is added, with automatic updates. Restart Claude (or start a new session) and it installs itself.' }
 & $tel '/install.ps1/klaar' $g
 }

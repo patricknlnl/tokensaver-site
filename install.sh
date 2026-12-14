@@ -121,6 +121,9 @@ if [ -n "$CLAUDE" ]; then
   else STAP=install-fout; FOUT=$(eerste "$UIT.i"); fi
   rm -f "$UIT.m" "$UIT.i" "$UIT.m.rc" "$UIT.i.rc" 2>/dev/null
 fi
+# Without the claude command but with the Claude desktop app, the settings written below are enough:
+# the plugin installs itself when the Code tab opens. That counts as done, if the settings can be written.
+if [ "$STAP" = geen-claude ] && [ "$APP" = 1 ] && { command -v python3 >/dev/null 2>&1 || command -v node >/dev/null 2>&1; }; then STAP=ok-desktop-app; fi
 tel "/install.sh/stap/$STAP" "$G"
 # Without Claude Code: only whether the Claude desktop app is here (yes or no), never a path or name.
 if [ "$STAP" = geen-claude ]; then
@@ -154,6 +157,8 @@ cp "$SET" "$SET.bak-tokensaver"
 if python3 -c "$PY" "$SET" "$URL" 2>/dev/null || node -e "$JS" "$SET" "$URL" 2>/dev/null; then
   if [ "$INSTALLED" = 1 ]; then
     echo "tokensaver.ai is installed, with automatic updates. Start a new Claude Code session to use it."
+  elif [ "$STAP" = ok-desktop-app ]; then
+    echo "tokensaver.ai is added, with automatic updates. Open the Code tab in the Claude desktop app: it installs itself there."
   elif [ "$STAP" = geen-claude ]; then
     geenclaude
   else
