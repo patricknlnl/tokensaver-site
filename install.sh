@@ -112,9 +112,12 @@ STAP=geen-claude
 FOUT=""
 if [ -z "$CLAUDE" ] && [ "$APP" = 0 ]; then aanbied || true; fi
 if [ -n "$CLAUDE" ]; then
+  # In-between steps, so a run that breaks off shows where it stopped.
+  tel /install.sh/stap/claude-gevonden
   MRC=0
   { "$CLAUDE" plugin marketplace add "$URL" </dev/null 2>&1 || echo "rc=$?" > "$UIT.m.rc"; } | tee "$UIT.m"
   [ -f "$UIT.m.rc" ] && MRC=1
+  [ "$MRC" = 0 ] && tel /install.sh/stap/marketplace-klaar
   { "$CLAUDE" plugin install tokensaver-ai@tokensaver-ai </dev/null 2>&1 || echo "rc=$?" > "$UIT.i.rc"; } | tee "$UIT.i"
   if [ ! -f "$UIT.i.rc" ]; then INSTALLED=1; STAP="ok-$PLEK"
   elif [ "$MRC" = 1 ]; then STAP=marketplace-fout; FOUT=$(eerste "$UIT.m")
@@ -122,14 +125,14 @@ if [ -n "$CLAUDE" ]; then
   rm -f "$UIT.m" "$UIT.i" "$UIT.m.rc" "$UIT.i.rc" 2>/dev/null
 fi
 # Without the claude command but with the Claude desktop app, the settings written below are enough:
-# the plugin installs itself when the Code tab opens. That counts as done, if the settings can be written.
-if [ "$STAP" = geen-claude ] && [ "$APP" = 1 ] && { command -v python3 >/dev/null 2>&1 || command -v node >/dev/null 2>&1; }; then STAP=ok-desktop-app; fi
+# the plugin installs itself when the Code tab opens. That is a step of its own (waiting for the Code tab), if the settings can be written.
+if [ "$STAP" = geen-claude ] && [ "$APP" = 1 ] && { command -v python3 >/dev/null 2>&1 || command -v node >/dev/null 2>&1; }; then STAP=wacht-desktop-app; fi
 tel "/install.sh/stap/$STAP" "$G"
 # Without Claude Code: only whether the Claude desktop app is here (yes or no), never a path or name.
 if [ "$STAP" = geen-claude ]; then
   if [ "$APP" = 1 ]; then tel /install.sh/geen-claude/desktop-app; else tel /install.sh/geen-claude/geen-app; fi
 fi
-case "$STAP" in ok-*|geen-claude) ;; *) meld "$STAP" "$FOUT" ;; esac
+case "$STAP" in ok-*|geen-claude|wacht-desktop-app) ;; *) meld "$STAP" "$FOUT" ;; esac
 
 # Claude Code's settings: the marketplace with automatic updates on, and the plugin on.
 # Without a claude command (for example only the desktop app) Claude Code installs it from this at the start of the next session.
@@ -157,7 +160,7 @@ cp "$SET" "$SET.bak-tokensaver"
 if python3 -c "$PY" "$SET" "$URL" 2>/dev/null || node -e "$JS" "$SET" "$URL" 2>/dev/null; then
   if [ "$INSTALLED" = 1 ]; then
     echo "tokensaver.ai is installed, with automatic updates. Start a new Claude Code session to use it."
-  elif [ "$STAP" = ok-desktop-app ]; then
+  elif [ "$STAP" = wacht-desktop-app ]; then
     echo "tokensaver.ai is added, with automatic updates. Open the Code tab in the Claude desktop app: it installs itself there."
   elif [ "$STAP" = geen-claude ]; then
     geenclaude
