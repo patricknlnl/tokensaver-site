@@ -15,10 +15,12 @@ Remove-Item Env:TS_C -ErrorAction SilentlyContinue
 $ref = if ("$env:TS_REF" -cmatch '^[A-Z0-9]{8}$') { $env:TS_REF } else { '' }
 Remove-Item Env:TS_REF -ErrorAction SilentlyContinue
 # After a click on a Google ad the command also carries Google's click id (TS_G): it is sent once, with the count at the end, so
-# Google Ads can be told the click led to an install. It is not kept on this computer.
+# Google Ads can be told the click led to an install. It is also kept in one small file,
+# LeanMap\klik, so the plugin can send it along when it asks for the welcome credit.
 $g = if ("$env:TS_G" -cmatch '^[A-Za-z0-9_-]{10,200}$') { $env:TS_G } else { '' }
 Remove-Item Env:TS_G -ErrorAction SilentlyContinue
 if ($c) { try { $lm = Join-Path $env:LOCALAPPDATA 'LeanMap'; New-Item -ItemType Directory -Force -Path $lm | Out-Null; [IO.File]::WriteAllText((Join-Path $lm 'campagne'), $c) } catch {} }
+if ($g) { try { $lm = Join-Path $env:LOCALAPPDATA 'LeanMap'; New-Item -ItemType Directory -Force -Path $lm | Out-Null; [IO.File]::WriteAllText((Join-Path $lm 'klik'), $g) } catch {} }
 if ($ref) { try { $lm = Join-Path $env:LOCALAPPDATA 'LeanMap'; New-Item -ItemType Directory -Force -Path $lm | Out-Null; [IO.File]::WriteAllText((Join-Path $lm 'ref'), $ref) } catch {} }
 $tel = { param($p, $k) try { Invoke-RestMethod -Method Post -Uri 'https://api.tokensaver.ai/tel' -Body ('{"p":"' + $p + '","r":"","c":"' + $c + '","g":"' + "$k" + '"}') -ContentType 'text/plain' -TimeoutSec 3 | Out-Null } catch {} }
 & $tel '/install.ps1'

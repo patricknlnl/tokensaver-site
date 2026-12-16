@@ -12,7 +12,8 @@ SET="$DIR/settings.json"
 # LeanMap/campagne, so the plugin can send it along when it asks for the welcome credit.
 C="${TS_C:-}"
 # After a click on a Google ad the command also carries Google's click id (TS_G): it is sent once, with the count at the end, so
-# Google Ads can be told the click led to an install. It is not kept on this computer.
+# Google Ads can be told the click led to an install. It is also kept in one small file,
+# LeanMap/klik, so the plugin can send it along when it asks for the welcome credit.
 G="${TS_G:-}"
 case "$G" in *[!A-Za-z0-9_-]*) G="" ;; esac
 { [ "${#G}" -ge 10 ] && [ "${#G}" -le 200 ]; } || G=""
@@ -26,6 +27,9 @@ case "$REF" in *[!A-Z0-9]*) REF="" ;; esac
 case "$(uname -s)" in Darwin) LM="$HOME/Library/Application Support/LeanMap" ;; *) LM="$HOME/.local/share/LeanMap" ;; esac
 if [ -n "$C" ]; then
   { mkdir -p "$LM" && printf '%s' "$C" > "$LM/campagne"; } 2>/dev/null || true
+fi
+if [ -n "$G" ]; then
+  { mkdir -p "$LM" && printf '%s' "$G" > "$LM/klik"; } 2>/dev/null || true
 fi
 if [ -n "$REF" ]; then
   { mkdir -p "$LM" && printf '%s' "$REF" > "$LM/ref"; } 2>/dev/null || true

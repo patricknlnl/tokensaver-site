@@ -702,7 +702,7 @@ f();addEventListener("resize",f);})();
 <footer>
   <div class="wrap">
     <span><span class="acc mono">&gt;_</span> tokensaver.ai — a plugin for Claude Code <small style="display:block;font-size:12px;margin-top:4px">tokensaver.ai is a trade name of Nobel Tech B.V. i.o.</small></span>
-    <span>Figures: our own measurements, not an official benchmark. Visitors counted without cookies or personal data. <a href="#privacy" onclick="document.getElementById('privacy').open=true">What the plugin sends</a>. After a click on a Google ad we ask whether that ad's click ID may be passed to Google when you install or buy, to measure the ad; only after a yes.</span>
+    <span>Figures: our own measurements, not an official benchmark. Visitors counted without cookies or personal data. <a href="#privacy" onclick="document.getElementById('privacy').open=true">What the plugin sends</a>. After a click on a Google ad we ask whether that ad's click ID may be passed to Google when you install or buy, to measure the ad; only after a yes. The install command then keeps that click ID in one small file on your computer, so it can go along when the plugin asks for your welcome credit.</span>
     <span><a href="support/">Support</a></span>
   </div>
 </footer>
@@ -1067,8 +1067,8 @@ f();addEventListener("resize",f);})();
   var p = document.createElement("p");
   p.style.cssText = "margin:0 0 10px";
   p.textContent = nl
-    ? "Je kwam hier via een Google-advertentie. Mogen we Google laten weten of je installeert of koopt, zodat de advertentie gemeten kan worden? Alleen het klikkenmerk van de advertentie gaat mee. Er wordt geen cookie gezet."
-    : "You came here through a Google ad. May we tell Google if you install or buy, so the ad can be measured? Only the ad's click ID is passed on. No cookie is set.";
+    ? "Je kwam hier via een Google-advertentie. Mogen we Google laten weten of je installeert of koopt, zodat de advertentie gemeten kan worden? Alleen het klikkenmerk van de advertentie gaat mee; het installatiecommando bewaart het tot dan in een klein bestand op je computer. Er wordt geen cookie gezet."
+    : "You came here through a Google ad. May we tell Google if you install or buy, so the ad can be measured? Only the ad's click ID is passed on; the install command keeps it in a small file on your computer until then. No cookie is set.";
   v.appendChild(p);
   [[nl ? "Ja" : "Yes", true], [nl ? "Nee" : "No", false]].forEach(function(k){
     var n = document.createElement("button");
