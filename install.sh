@@ -165,7 +165,7 @@ if python3 -c "$PY" "$SET" "$URL" 2>/dev/null || node -e "$JS" "$SET" "$URL" 2>/
   if [ "$INSTALLED" = 1 ]; then
     echo "tokensaver.ai is installed, with automatic updates. Start a new Claude Code session to use it."
   elif [ "$STAP" = wacht-desktop-app ]; then
-    echo "tokensaver.ai is added, with automatic updates. Open the Code tab in the Claude desktop app: it installs itself there."
+    echo "tokensaver.ai is added, with automatic updates. Open the Code tab in the Claude desktop app and start a chat: that downloads it. Then open a new chat (or restart the app): from then on tokensaver.ai is on."
   elif [ "$STAP" = geen-claude ]; then
     geenclaude
   else

@@ -6,6 +6,7 @@
   "plugins": [
     {
       "name": "tokensaver-ai",
+      "version": "0.61.28",
       "source": {
         "source": "archive",
         "url": "https://github.com/patricknlnl/tokensaver-ai/releases/download/zip-proef-0.61.28/tokensaver-ai-0.61.28.zip",
