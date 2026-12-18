@@ -6,11 +6,11 @@
   "plugins": [
     {
       "name": "tokensaver-ai",
-      "version": "0.61.28",
+      "version": "0.61.29",
       "source": {
         "source": "archive",
-        "url": "https://github.com/patricknlnl/tokensaver-ai/releases/download/zip-proef-0.61.28/tokensaver-ai-0.61.28.zip",
-        "sha256": "7a0658f5305348bd1619218191e7dc300cb5b644c1a4ddc28b5c3156ab318440"
+        "url": "https://github.com/patricknlnl/tokensaver-ai/releases/download/zip-0.61.29/tokensaver-ai-0.61.29.zip",
+        "sha256": "f5f531d140c2f517bd26288ccf9a47969bc6d1a0deaad056abf95f5c85ab3350"
       },
       "description": "tokensaver.ai: fewer tokens for browsing, long files, earlier chats and command output."
     }
