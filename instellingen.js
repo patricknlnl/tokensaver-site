@@ -5,7 +5,7 @@
    ===================================================================== */
 window.INSTELLINGEN = {
   besparingPct: 61,      // standaard besparing in de rekenhulp en in de teksten (%); SWE mini, Opus 5.5 op denkniveau max, plugin 0.60.5 met max-instructie
-  afdrachtPct: 5,        // deel van de gemeten besparing dat van het tegoed af gaat (%)
+  afdrachtPct: 10,       // deel van de gemeten besparing dat van het tegoed af gaat (%)
   beeldFactor: 5.2,      // "bestand als afbeelding": zoveel keer minder tokens op Fable
   meting: { bedrag: 82, dagen: 5 },   // eigen meting: ~$ bespaard in ~dagen
   staffel: [             // vanaf dit bedrag ($) krijg je zoveel % tegoed extra
