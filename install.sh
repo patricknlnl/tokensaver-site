@@ -46,6 +46,11 @@ meld() {
 }
 # First non-empty line of a command's output, which is also shown as it comes.
 eerste() { grep -m1 '[^[:space:]]' "$1" 2>/dev/null || true; }
+# The line that says what went wrong, not the progress lines before it; else the first non-empty line.
+foutregel() {
+  L=$(grep -m1 -iE 'failed to|error|cannot|not support|denied|not found|no such file|not permitted|invalid' "$1" 2>/dev/null || true)
+  if [ -n "$L" ]; then printf '%s' "$L"; else eerste "$1"; fi
+}
 UIT="${TMPDIR:-/tmp}/tokensaver-install.$$"
 
 # The claude command, in the places it is always found, the first that exists: on the PATH; where Claude Code's own installer puts
@@ -114,6 +119,12 @@ aanbied() {
 INSTALLED=0
 STAP=geen-claude
 FOUT=""
+OUD=0
+teoud() {
+  echo
+  echo "tokensaver.ai is not installed yet: your Claude Code is too old for it. Update Claude Code first with: claude update"
+  echo "Then run this command again."
+}
 if [ -z "$CLAUDE" ] && [ "$APP" = 0 ]; then aanbied || true; fi
 if [ -n "$CLAUDE" ]; then
   # In-between steps, so a run that breaks off shows where it stopped.
@@ -124,8 +135,10 @@ if [ -n "$CLAUDE" ]; then
   [ "$MRC" = 0 ] && tel /install.sh/stap/marketplace-klaar
   { "$CLAUDE" plugin install tokensaver-ai@tokensaver-ai </dev/null 2>&1 || echo "rc=$?" > "$UIT.i.rc"; } | tee "$UIT.i"
   if [ ! -f "$UIT.i.rc" ]; then INSTALLED=1; STAP="ok-$PLEK"
-  elif [ "$MRC" = 1 ]; then STAP=marketplace-fout; FOUT=$(eerste "$UIT.m")
-  else STAP=install-fout; FOUT=$(eerste "$UIT.i"); fi
+  elif [ "$MRC" = 1 ]; then STAP=marketplace-fout; FOUT=$(foutregel "$UIT.m")
+  else STAP=install-fout; FOUT=$(foutregel "$UIT.i"); fi
+  # An older Claude Code does not know the zip source of the plugin (2.1.213 does not, 2.1.226 does).
+  if [ "$INSTALLED" = 0 ] && cat "$UIT.m" "$UIT.i" 2>/dev/null | grep -qE 'source type your Claude Code version does not support|Invalid marketplace schema'; then OUD=1; fi
   rm -f "$UIT.m" "$UIT.i" "$UIT.m.rc" "$UIT.i.rc" 2>/dev/null
 fi
 # Without the claude command but with the Claude desktop app, the settings written below are enough:
@@ -168,6 +181,8 @@ if python3 -c "$PY" "$SET" "$URL" 2>/dev/null || node -e "$JS" "$SET" "$URL" 2>/
     echo "tokensaver.ai is added, with automatic updates. Open the Code tab in the Claude desktop app and start a chat: that downloads it. Then open a new chat (or restart the app): from then on tokensaver.ai is on."
   elif [ "$STAP" = geen-claude ]; then
     geenclaude
+  elif [ "$OUD" = 1 ]; then
+    teoud
   else
     echo "tokensaver.ai is added, with automatic updates. Restart Claude (or start a new session) and it installs itself."
   fi
@@ -176,6 +191,9 @@ elif [ "$INSTALLED" = 1 ]; then
   echo "Automatic updates could not be turned on (needs python3 or node): turn them on in /tokensaver settings."
 elif [ "$STAP" = geen-claude ]; then
   geenclaude kort
+  return 1
+elif [ "$OUD" = 1 ]; then
+  teoud
   return 1
 else
   echo "Could not change $SET (needs python3 or node). In Claude Code, run: /plugin marketplace add $URL" >&2
