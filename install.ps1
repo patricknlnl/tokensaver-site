@@ -43,6 +43,8 @@ $zoekClaude = {
     $claude = & $nieuwste $(foreach ($m in $extMappen) { Get-ChildItem (Join-Path $m 'anthropic.claude-code-*') -Directory -ErrorAction SilentlyContinue | ForEach-Object { Get-ChildItem $_.FullName -Recurse -Filter claude.exe -ErrorAction SilentlyContinue } })
     $plek = 'ext'
   }
+  # npm puts claude.ps1 and claude.cmd side by side; Windows blocks .ps1 files by default, the .cmd always runs.
+  if ("$claude" -like '*.ps1') { $p = [IO.Path]::ChangeExtension($claude, '.cmd'); if (Test-Path -LiteralPath $p) { $claude = $p } }
   @{ claude = $claude; plek = $plek }
 }
 $gevonden = & $zoekClaude; $claude = $gevonden.claude; $plek = $gevonden.plek
@@ -56,8 +58,15 @@ $meld = { param($soort, $regel) try {
   $r = ("$regel" -replace '\s+', ' ').Trim(); if ($r.Length -gt 200) { $r = $r.Substring(0, 200) }; if ($r) { $item.regel = $r }
   $body = ConvertTo-Json -Compress -Depth 5 ([ordered]@{ v = 'install.ps1'; os = 'windows'; items = @($item) })
   Invoke-RestMethod -Method Post -Uri 'https://api.tokensaver.ai/meld' -Body $body -ContentType 'application/json' -TimeoutSec 3 | Out-Null } catch {} }
-# Runs claude, shows what it says and keeps it; native error output must not stop the script here.
-$voer = { param([string[]]$a) $ErrorActionPreference = 'Continue'; $o = @(& $claude @a 2>&1 | ForEach-Object { "$_" }); $o | ForEach-Object { Write-Host $_ }; @{ rc = $LASTEXITCODE; uit = $o } }
+# Runs claude, shows what it says and keeps it; native error output must not stop the script here. When Windows cannot start claude
+# at all (blocked or damaged), its reason is the output and the run counts as failed.
+$voer = { param([string[]]$a) $ErrorActionPreference = 'Continue'
+  try { $o = @(& $claude @a 2>&1 | ForEach-Object { "$_" }); $rc = $LASTEXITCODE } catch { $o = @("$($_.Exception.Message)"); $rc = 1 }
+  $o | ForEach-Object { Write-Host $_ }; @{ rc = $rc; uit = $o } }
+# The line that says what went wrong, not the progress lines before it; else the first line. The home folder is taken out here already.
+$foutregel = { param($uit) $r = @($uit | Where-Object { "$_".Trim() })
+  $f = @($r | Where-Object { $_ -match 'failed to|error|cannot|not support|denied|not recognized|invalid' }) + $r | Select-Object -First 1
+  "$f".Replace($HOME, '~') }
 
 # Without Claude Code and without the desktop app: offer the official installer from claude.ai. Only in an interactive console;
 # only y or yes installs. Anything else, or a failed install, keeps today's messages below. Never stops the install.
@@ -91,7 +100,7 @@ if (-not $claude -and -not $app) { try {
 } catch {} }
 
 $installed = $false
-$stap = 'geen-claude'; $fout = ''
+$stap = 'geen-claude'; $fout = ''; $oud = $false
 if ($claude) {
   # In-between steps, so a run that breaks off shows where it stopped.
   & $tel '/install.ps1/stap/claude-gevonden'
@@ -100,8 +109,10 @@ if ($claude) {
   $i = & $voer @('plugin', 'install', 'tokensaver-ai@tokensaver-ai')
   $installed = $i.rc -eq 0
   if ($installed) { $stap = "ok-$plek" }
-  elseif ($m.rc -ne 0) { $stap = 'marketplace-fout'; $fout = ($m.uit | Where-Object { "$_".Trim() } | Select-Object -First 1) }
-  else { $stap = 'install-fout'; $fout = ($i.uit | Where-Object { "$_".Trim() } | Select-Object -First 1) }
+  elseif ($m.rc -ne 0) { $stap = 'marketplace-fout'; $fout = & $foutregel $m.uit }
+  else { $stap = 'install-fout'; $fout = & $foutregel $i.uit }
+  # An older Claude Code does not know the zip source of the plugin (2.1.213 does not, 2.1.226 does).
+  $oud = -not $installed -and "$($m.uit) $($i.uit)" -match 'source type your Claude Code version does not support|Invalid marketplace schema'
 }
 # Without the claude command but with the Claude desktop app, the settings written below are enough:
 # the plugin installs itself when the Code tab opens. That is a step of its own (waiting for the Code tab): not done yet, and not a missing Claude Code.
@@ -129,6 +140,7 @@ $s.enabledPlugins | Add-Member -Force -NotePropertyName 'tokensaver-ai@tokensave
 if ($installed) { Write-Host 'tokensaver.ai is installed, with automatic updates. Start a new Claude Code session to use it.' }
 elseif ($stap -eq 'wacht-desktop-app') { Write-Host 'tokensaver.ai is added, with automatic updates. Open the Code tab in the Claude desktop app and start a chat: that downloads it. Then open a new chat (or restart the app): from then on tokensaver.ai is on.' }
 elseif ($stap -eq 'geen-claude') { Write-Host '';Write-Host 'Claude Code was not found on this computer. tokensaver.ai works in Claude Code (in the terminal, the Code tab of the Claude desktop app, or VS Code), not in the regular Claude chat.'; Write-Host 'Install Claude Code first: https://code.claude.com/docs/en/setup - then run this command again.'; Write-Host 'Already use Claude Code in the desktop app? Then tokensaver.ai is added and installs itself in your next Code session.' }
+elseif ($oud) { Write-Host ''; Write-Host 'tokensaver.ai is not installed yet: your Claude Code is too old for it. Update Claude Code first with: claude update'; Write-Host 'Then run this command again.' }
 else { Write-Host 'tokensaver.ai is added, with automatic updates. Restart Claude (or start a new session) and it installs itself.' }
 & $tel '/install.ps1/klaar' $g
 }
