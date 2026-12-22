@@ -92,7 +92,7 @@ aanbied() {
   ( exec </dev/tty ) 2>/dev/null || return 1
   tel /install.sh/stap/claude-aangeboden
   echo
-  echo "tokensaver.ai needs Claude Code. Claude Code needs a paid Claude plan (Pro or higher)."
+  echo "tokensaver.ai needs Claude Code. Claude Code needs a paid Claude plan (Pro or higher) or an Anthropic Console account; the free plan does not include it."
   printf '%s' "Install Claude Code now with the official installer from claude.ai? [y/N] "
   ANS=""
   read -r ANS </dev/tty || ANS=""
@@ -104,6 +104,7 @@ aanbied() {
   { curl -fsSL https://claude.ai/install.sh 2>"$UIT.dl" | bash 2>&1 || echo "rc=$?" > "$UIT.ci.rc"; } | tee "$UIT.ci"
   zoek
   if [ -n "$CLAUDE" ] && [ ! -f "$UIT.ci.rc" ]; then
+    NIEUW=1
     tel /install.sh/stap/claude-geinstalleerd
     rm -f "$UIT.dl" "$UIT.ci" "$UIT.ci.rc" 2>/dev/null
     return 0
@@ -117,9 +118,17 @@ aanbied() {
   return 1
 }
 INSTALLED=0
+NIEUW=0
 STAP=geen-claude
 FOUT=""
 OUD=0
+# How to start a freshly installed Claude Code. Its installer does not put ~/.local/bin on the PATH, so then the whole path is given.
+start() {
+  if [ "$PLEK" = path ]; then echo "Open a new terminal, type claude and press Enter, then sign in."; return 0; fi
+  echo "To start Claude Code, type this and press Enter, then sign in:"
+  case "$CLAUDE" in "$HOME"/*) echo "  ~${CLAUDE#"$HOME"}" ;; *) echo "  $CLAUDE" ;; esac
+  echo "To start it later with just claude, add its folder to your PATH as shown above."
+}
 teoud() {
   echo
   echo "tokensaver.ai is not installed yet: your Claude Code is too old for it. Update Claude Code first with: claude update"
@@ -175,7 +184,9 @@ mkdir -p "$DIR" || return 1
 [ -s "$SET" ] || echo '{}' > "$SET"
 cp "$SET" "$SET.bak-tokensaver"
 if python3 -c "$PY" "$SET" "$URL" 2>/dev/null || node -e "$JS" "$SET" "$URL" 2>/dev/null; then
-  if [ "$INSTALLED" = 1 ]; then
+  if [ "$INSTALLED" = 1 ] && [ "$NIEUW" = 1 ]; then
+    echo "Claude Code and tokensaver.ai are installed, with automatic updates."; start
+  elif [ "$INSTALLED" = 1 ]; then
     echo "tokensaver.ai is installed, with automatic updates. Start a new Claude Code session to use it."
   elif [ "$STAP" = wacht-desktop-app ]; then
     echo "tokensaver.ai is added, with automatic updates. Open the Code tab in the Claude desktop app and start a chat: that downloads it. Then open a new chat (or restart the app): from then on tokensaver.ai is on."
@@ -187,7 +198,8 @@ if python3 -c "$PY" "$SET" "$URL" 2>/dev/null || node -e "$JS" "$SET" "$URL" 2>/
     echo "tokensaver.ai is added, with automatic updates. Restart Claude (or start a new session) and it installs itself."
   fi
 elif [ "$INSTALLED" = 1 ]; then
-  echo "tokensaver.ai is installed. Start a new Claude Code session to use it."
+  if [ "$NIEUW" = 1 ]; then echo "Claude Code and tokensaver.ai are installed."; start
+  else echo "tokensaver.ai is installed. Start a new Claude Code session to use it."; fi
   echo "Automatic updates could not be turned on (needs python3 or node): turn them on in /tokensaver settings."
 elif [ "$STAP" = geen-claude ]; then
   geenclaude kort

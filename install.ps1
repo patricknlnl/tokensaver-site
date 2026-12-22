@@ -70,12 +70,13 @@ $foutregel = { param($uit) $r = @($uit | Where-Object { "$_".Trim() })
 
 # Without Claude Code and without the desktop app: offer the official installer from claude.ai. Only in an interactive console;
 # only y or yes installs. Anything else, or a failed install, keeps today's messages below. Never stops the install.
+$nieuw = $false
 if (-not $claude -and -not $app) { try {
   $interactief = [Environment]::UserInteractive -and @([Environment]::GetCommandLineArgs() | Where-Object { $_ -match '^-+non' }).Count -eq 0
   if ($interactief) {
     & $tel '/install.ps1/stap/claude-aangeboden'
     Write-Host ''
-    Write-Host 'tokensaver.ai needs Claude Code. Claude Code needs a paid Claude plan (Pro or higher).'
+    Write-Host 'tokensaver.ai needs Claude Code. Claude Code needs a paid Claude plan (Pro or higher) or an Anthropic Console account; the free plan does not include it.'
     Write-Host 'Install Claude Code now with the official installer from claude.ai? [y/N] ' -NoNewline
     $antwoord = Read-Host
     if ("$antwoord".Trim() -imatch '^(y|yes)$') {
@@ -87,7 +88,7 @@ if (-not $claude -and -not $app) { try {
       $rc = $LASTEXITCODE; $ErrorActionPreference = $eerder
       $uit = @($ruw | ForEach-Object { "$_" }); $uit | ForEach-Object { Write-Host $_ }
       $gevonden = & $zoekClaude; $claude = $gevonden.claude; $plek = $gevonden.plek
-      if ($rc -eq 0 -and $claude) { & $tel '/install.ps1/stap/claude-geinstalleerd' }
+      if ($rc -eq 0 -and $claude) { $nieuw = $true; & $tel '/install.ps1/stap/claude-geinstalleerd' }
       else {
         $regel = if ($rc -ne 0) { $uit | Where-Object { "$_".Trim() } | Select-Object -First 1 } else { 'claude not found after the installer' }
         & $tel '/install.ps1/stap/claude-mislukt'
@@ -137,7 +138,10 @@ foreach ($k in 'extraKnownMarketplaces', 'enabledPlugins') {
 $s.extraKnownMarketplaces | Add-Member -Force -NotePropertyName 'tokensaver-ai' -NotePropertyValue ([pscustomobject]@{ source = [pscustomobject]@{ source = 'url'; url = $url }; autoUpdate = $true })
 $s.enabledPlugins | Add-Member -Force -NotePropertyName 'tokensaver-ai@tokensaver-ai' -NotePropertyValue $true
 [IO.File]::WriteAllText($file, ($s | ConvertTo-Json -Depth 50), (New-Object Text.UTF8Encoding $false))
-if ($installed) { Write-Host 'tokensaver.ai is installed, with automatic updates. Start a new Claude Code session to use it.' }
+# Claude Code's own installer does not put its folder on the PATH, so then the whole path is given (~ works in PowerShell).
+if ($installed -and $nieuw -and $plek -eq 'path') { Write-Host 'Claude Code and tokensaver.ai are installed, with automatic updates. Open a new terminal, type claude and press Enter, then sign in.' }
+elseif ($installed -and $nieuw) { Write-Host 'Claude Code and tokensaver.ai are installed, with automatic updates.'; Write-Host 'To start Claude Code, type this in PowerShell and press Enter, then sign in:'; Write-Host ('  ' + "$claude".Replace($HOME, '~')); Write-Host 'To start it later with just claude, add its folder to your PATH as shown above.' }
+elseif ($installed) { Write-Host 'tokensaver.ai is installed, with automatic updates. Start a new Claude Code session to use it.' }
 elseif ($stap -eq 'wacht-desktop-app') { Write-Host 'tokensaver.ai is added, with automatic updates. Open the Code tab in the Claude desktop app and start a chat: that downloads it. Then open a new chat (or restart the app): from then on tokensaver.ai is on.' }
 elseif ($stap -eq 'geen-claude') { Write-Host '';Write-Host 'Claude Code was not found on this computer. tokensaver.ai works in Claude Code (in the terminal, the Code tab of the Claude desktop app, or VS Code), not in the regular Claude chat.'; Write-Host 'Install Claude Code first: https://code.claude.com/docs/en/setup - then run this command again.'; Write-Host 'Already use Claude Code in the desktop app? Then tokensaver.ai is added and installs itself in your next Code session.' }
 # With npm's claude.cmd the message names that file: plain claude is claude.ps1 in PowerShell, which Windows may block.
