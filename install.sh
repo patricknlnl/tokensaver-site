@@ -37,19 +37,60 @@ fi
 tel() { curl -fsS -m 3 -X POST -H 'Content-Type: text/plain' --data "{\"p\":\"$1\",\"r\":\"\",\"c\":\"$C\",\"g\":\"${2:-}\"}" https://api.tokensaver.ai/tel >/dev/null 2>&1 || true; }
 tel /install.sh
 
-# Which step went wrong, if any, is counted (/install.sh/stap/...); an error also goes to /meld with the first line of claude's own
-# message (the server takes out paths, addresses and long codes; it keeps no IP address). Never stops the install.
+# A JSON string of a text for /meld: no quotes or backslashes, one line, 200 characters at most.
+js() { printf '%s' "$1" | tr -d '"\\' | tr -c '[:print:]' ' ' | cut -c1-200; }
+# One report to /meld per step (see install.ps1): max 3 s, never stops the install and shows nothing. $1 actie or fout, $2 the
+# step, $3 the error text (fout only). After one failed request no more are sent, so a server that does not answer costs one wait.
 meld() {
-  R=$(printf '%s' "${2:-}" | tr -d '"\\' | tr -c '[:print:]' ' ' | cut -c1-200)
-  OS=$(uname -s | tr 'A-Z' 'a-z' | tr -cd 'a-z0-9-')
-  curl -fsS -m 3 -X POST -H 'Content-Type: application/json' --data "{\"v\":\"install.sh\",\"os\":\"$OS\",\"items\":[{\"d\":\"$(date -u +%F)\",\"t\":\"fout\",\"plek\":\"installatie\",\"soort\":\"$1\",\"regel\":\"$R\",\"n\":1}]}" https://api.tokensaver.ai/meld >/dev/null 2>&1 || true
+  if [ "$MELD_AAN" = 1 ] && [ "$MELD_FOUT" = 0 ]; then
+    ITEM="{\"d\":\"$(date -u +%F)\",\"t\":\"$1\",\"plek\":\"installatie\",\"soort\":\"$2\",\"n\":1"
+    if [ "$1" = fout ]; then ITEM="$ITEM,\"regel\":\"$(js "$3")\""; fi
+    curl -fsS -m 3 -X POST -H 'Content-Type: application/json' --data "{\"v\":\"install.sh\",\"i\":\"$MNR\",\"os\":\"$OS\",\"osv\":\"$(js "$OSV")\",\"sh\":\"$(js "$SHN")\",\"cc\":\"$CC\",\"s\":\"$PLEK\",\"items\":[$ITEM}]}" https://api.tokensaver.ai/meld >/dev/null 2>&1 || MELD_FOUT=1
+  fi
+  return 0
 }
+# The installation number (the same as the plugin's meld-id): kept in LeanMap/meld-id once made. With LeanMap/meld-uit there is
+# no report and no number.
+MELD_AAN=1; MELD_FOUT=0; MNR=""; CC=""; PLEK=""
+if [ -e "$LM/meld-uit" ]; then MELD_AAN=0; fi
+if [ "$MELD_AAN" = 1 ]; then
+  MNR=$(cat "$LM/meld-id" 2>/dev/null | tr -d ' \t\r\n')
+  if ! printf '%s' "$MNR" | grep -qxE '[A-Za-z0-9_-]{16,32}'; then
+    # 16 random bytes as base64url; kept for the next run when it can be written, else for this run only
+    MNR=$(head -c 16 /dev/urandom 2>/dev/null | base64 | tr '+/' '-_' | tr -d '=\n')
+    { mkdir -p "$LM" && printf '%s' "$MNR" > "$LM/meld-id"; } 2>/dev/null || true
+  fi
+  printf '%s' "$MNR" | grep -qxE '[A-Za-z0-9_-]{16,32}' || MELD_AAN=0
+fi
+OS=$(uname -s | tr 'A-Z' 'a-z' | tr -cd 'a-z0-9-')
+OSV=$(uname -r 2>/dev/null)
+if [ "$(uname -s)" = Darwin ]; then OSV=$(sw_vers -productVersion 2>/dev/null); fi
+SHN=sh
+if [ -n "${BASH_VERSION:-}" ]; then SHN="bash $BASH_VERSION"; elif [ -n "${ZSH_VERSION:-}" ]; then SHN="zsh $ZSH_VERSION"; fi
+meld actie gestart ""
+
+# Which step went wrong, if any, is counted (/install.sh/stap/...). Each step also goes to /meld (see meld above): the server
+# keeps only the step and the cleaned error text, never the chat or the settings.
 # First non-empty line of a command's output, which is also shown as it comes.
 eerste() { grep -m1 '[^[:space:]]' "$1" 2>/dev/null || true; }
 # The line that says what went wrong, not the progress lines before it; else the first non-empty line.
 foutregel() {
   L=$(grep -m1 -iE 'failed to|error|cannot|not support|denied|not found|no such file|not permitted|invalid' "$1" 2>/dev/null || true)
   if [ -n "$L" ]; then printf '%s' "$L"; else eerste "$1"; fi
+}
+# The exit code of a command, from its .rc file (empty when there is none).
+rcVan() { sed -n 's/^rc=//p' "$1" 2>/dev/null | head -n 1; }
+# The text of a failed command for /meld, in REGEL: $1 the line the script picked, $2 its output file, $3 its exit code. The last
+# output line goes after it when it differs, the home folder shows as ~, at most 200 characters, never empty.
+regelVan() {
+  RG="$1"; RL=""
+  [ -f "$2" ] && RL=$(grep -v '^[[:space:]]*$' "$2" 2>/dev/null | tail -n 1)
+  if [ -n "$RL" ] && [ "$RL" != "$RG" ]; then if [ -n "$RG" ]; then RG="$RG | $RL"; else RG="$RL"; fi; fi
+  [ -n "$RG" ] || RG="exit code ${3:-?}, no output"
+  if [ -n "$HOME" ] && [ "$HOME" != / ]; then
+    while case "$RG" in *"$HOME"*) true;; *) false;; esac; do RG="${RG%%"$HOME"*}~${RG#*"$HOME"}"; done
+  fi
+  REGEL=$(printf '%s' "$RG" | cut -c1-200)
 }
 UIT="${TMPDIR:-/tmp}/tokensaver-install.$$"
 
@@ -59,9 +100,10 @@ UIT="${TMPDIR:-/tmp}/tokensaver-install.$$"
 # Where the exact subfolder is unknown (macOS desktop app, editor extensions), find searches inside the folder.
 nieuwste() { E=""; while IFS= read -r f; do [ -x "$f" ] && { [ -z "$E" ] || [ "$f" -nt "$E" ]; } && E="$f"; done; printf '%s' "$E"; }
 NPMG=$(npm prefix -g 2>/dev/null || true)
-# Looks for the claude command and sets CLAUDE and PLEK. Run again after Claude Code's own installer, so it is found there too.
+# Looks for the claude command and sets CLAUDE and PLEK, and CC (its version, only the number). Run again after Claude Code's own
+# installer, so it is found there too.
 zoek() {
-  CLAUDE=""; PLEK=""
+  CLAUDE=""; PLEK=""; CC=""
   if command -v claude >/dev/null 2>&1; then CLAUDE=claude; PLEK=path
   elif [ -x "$HOME/.local/bin/claude" ]; then CLAUDE="$HOME/.local/bin/claude"; PLEK=local
   elif [ -x "$HOME/.claude/local/claude" ]; then CLAUDE="$HOME/.claude/local/claude"; PLEK=oud
@@ -80,6 +122,8 @@ zoek() {
     E=$(find "$HOME/.vscode/extensions" "$HOME/.vscode-server/extensions" "$HOME/.cursor/extensions" "$HOME/.windsurf/extensions" -path '*anthropic.claude-code-*' -name claude -type f -perm -u+x 2>/dev/null | nieuwste)
     [ -n "$E" ] && { CLAUDE="$E"; PLEK=ext; }
   fi
+  # claude --version once, with its input closed; only the number is kept.
+  if [ -n "$CLAUDE" ]; then CC=$("$CLAUDE" --version </dev/null 2>/dev/null | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | head -n 1); fi
 }
 zoek
 # Whether the Claude desktop app is here (the same places as the count below). Without Claude Code and without the app, the offer is made.
@@ -91,14 +135,15 @@ if [ -d /Applications/Claude.app ] || [ -d "$HOME/Applications/Claude.app" ] || 
 aanbied() {
   ( exec </dev/tty ) 2>/dev/null || return 1
   tel /install.sh/stap/claude-aangeboden
+  meld actie claude-aangeboden ""
   echo
   echo "tokensaver.ai needs Claude Code. Claude Code needs a paid Claude plan (Pro or higher) or an Anthropic Console account; the free plan does not include it."
   printf '%s' "Install Claude Code now with the official installer from claude.ai? [y/N] "
   ANS=""
   read -r ANS </dev/tty || ANS=""
   case "$ANS" in
-    y|Y|yes|Yes|YES) tel /install.sh/stap/claude-ja ;;
-    *) tel /install.sh/stap/claude-nee; return 1 ;;
+    y|Y|yes|Yes|YES) tel /install.sh/stap/claude-ja; meld actie claude-ja "" ;;
+    *) tel /install.sh/stap/claude-nee; meld actie claude-nee ""; return 1 ;;
   esac
   rm -f "$UIT.dl" "$UIT.ci" "$UIT.ci.rc" 2>/dev/null
   { curl -fsSL https://claude.ai/install.sh 2>"$UIT.dl" | bash 2>&1 || echo "rc=$?" > "$UIT.ci.rc"; } | tee "$UIT.ci"
@@ -106,14 +151,16 @@ aanbied() {
   if [ -n "$CLAUDE" ] && [ ! -f "$UIT.ci.rc" ]; then
     NIEUW=1
     tel /install.sh/stap/claude-geinstalleerd
+    meld actie claude-geinstalleerd ""
     rm -f "$UIT.dl" "$UIT.ci" "$UIT.ci.rc" 2>/dev/null
     return 0
   fi
   CLAUDE=""; PLEK=""
   FOUT=$(eerste "$UIT.dl"); [ -n "$FOUT" ] || FOUT=$(eerste "$UIT.ci")
   [ -n "$FOUT" ] || FOUT="Claude Code was not found after the installer"
+  regelVan "$FOUT" "$UIT.ci" "$(rcVan "$UIT.ci.rc")"
   tel /install.sh/stap/claude-mislukt
-  meld claude-mislukt "$FOUT"
+  meld fout claude-mislukt "$REGEL"
   rm -f "$UIT.dl" "$UIT.ci" "$UIT.ci.rc" 2>/dev/null
   return 1
 }
@@ -138,14 +185,15 @@ if [ -z "$CLAUDE" ] && [ "$APP" = 0 ]; then aanbied || true; fi
 if [ -n "$CLAUDE" ]; then
   # In-between steps, so a run that breaks off shows where it stopped.
   tel /install.sh/stap/claude-gevonden
+  meld actie claude-gevonden ""
   MRC=0
   { "$CLAUDE" plugin marketplace add "$URL" </dev/null 2>&1 || echo "rc=$?" > "$UIT.m.rc"; } | tee "$UIT.m"
   [ -f "$UIT.m.rc" ] && MRC=1
-  [ "$MRC" = 0 ] && tel /install.sh/stap/marketplace-klaar
+  if [ "$MRC" = 0 ]; then tel /install.sh/stap/marketplace-klaar; meld actie marketplace-klaar ""; fi
   { "$CLAUDE" plugin install tokensaver-ai@tokensaver-ai </dev/null 2>&1 || echo "rc=$?" > "$UIT.i.rc"; } | tee "$UIT.i"
   if [ ! -f "$UIT.i.rc" ]; then INSTALLED=1; STAP="ok-$PLEK"
-  elif [ "$MRC" = 1 ]; then STAP=marketplace-fout; FOUT=$(foutregel "$UIT.m")
-  else STAP=install-fout; FOUT=$(foutregel "$UIT.i"); fi
+  elif [ "$MRC" = 1 ]; then STAP=marketplace-fout; FOUT=$(foutregel "$UIT.m"); regelVan "$FOUT" "$UIT.m" "$(rcVan "$UIT.m.rc")"; FOUT="$REGEL"
+  else STAP=install-fout; FOUT=$(foutregel "$UIT.i"); regelVan "$FOUT" "$UIT.i" "$(rcVan "$UIT.i.rc")"; FOUT="$REGEL"; fi
   # An older Claude Code does not know the zip source of the plugin (2.1.213 does not, 2.1.226 does).
   if [ "$INSTALLED" = 0 ] && cat "$UIT.m" "$UIT.i" 2>/dev/null | grep -qE 'source type your Claude Code version does not support|Invalid marketplace schema'; then OUD=1; fi
   rm -f "$UIT.m" "$UIT.i" "$UIT.m.rc" "$UIT.i.rc" 2>/dev/null
@@ -158,7 +206,10 @@ tel "/install.sh/stap/$STAP" "$G"
 if [ "$STAP" = geen-claude ]; then
   if [ "$APP" = 1 ]; then tel /install.sh/geen-claude/desktop-app; else tel /install.sh/geen-claude/geen-app; fi
 fi
-case "$STAP" in ok-*|geen-claude|wacht-desktop-app) ;; *) meld "$STAP" "$FOUT" ;; esac
+case "$STAP" in
+  ok-*|geen-claude|wacht-desktop-app) meld actie "$STAP" "" ;;
+  *) meld fout "$STAP" "$FOUT" ;;
+esac
 
 # Claude Code's settings: the marketplace with automatic updates on, and the plugin on.
 # Without a claude command (for example only the desktop app) Claude Code installs it from this at the start of the next session.
@@ -180,16 +231,34 @@ geenclaude() {
   echo "Install Claude Code first: https://code.claude.com/docs/en/setup - then run this command again."
   [ -n "$1" ] || echo "Already use Claude Code in the desktop app? Then tokensaver.ai is added and installs itself in your next Code session."
 }
-mkdir -p "$DIR" || return 1
+# A failed settings step is reported with a fixed text only: the content of settings.json is never sent.
+instfout() {
+  if ! command -v python3 >/dev/null 2>&1 && ! command -v node >/dev/null 2>&1; then T="needs python3 or node"
+  elif [ -f "$SET" ] && ! { python3 -c 'import json,sys; json.load(open(sys.argv[1], encoding="utf-8"))' "$SET" || node -e 'JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"))' "$SET"; } >/dev/null 2>&1; then T="settings.json is not valid JSON"
+  else T="settings.json could not be written"; fi
+  meld fout instellingen-fout "$T"
+}
+mkdir -p "$DIR" || { meld fout instellingen-fout "settings.json could not be written"; return 1; }
 [ -s "$SET" ] || echo '{}' > "$SET"
 cp "$SET" "$SET.bak-tokensaver"
+SETOK=0
 if python3 -c "$PY" "$SET" "$URL" 2>/dev/null || node -e "$JS" "$SET" "$URL" 2>/dev/null; then
+  SETOK=1
+  meld actie instellingen-klaar ""
+else
+  instfout
+fi
+if [ "$SETOK" = 1 ]; then
   if [ "$INSTALLED" = 1 ] && [ "$NIEUW" = 1 ]; then
     echo "Claude Code and tokensaver.ai are installed, with automatic updates."; start
   elif [ "$INSTALLED" = 1 ]; then
     echo "tokensaver.ai is installed, with automatic updates. Start a new Claude Code session to use it."
   elif [ "$STAP" = wacht-desktop-app ]; then
-    echo "tokensaver.ai is added, with automatic updates. Open the Code tab in the Claude desktop app and start a chat: that downloads it. Then open a new chat (or restart the app): from then on tokensaver.ai is on."
+    echo "tokensaver.ai is added, but not on yet. Two steps are left:"
+    echo "  1. Open the Code tab in the Claude desktop app (at the top of the sidebar) and start a chat: that downloads tokensaver.ai."
+    echo "  2. Open a new chat there, or restart the app: from then on tokensaver.ai is on, with automatic updates."
+    echo "The Code tab needs a paid Claude plan (Pro or higher). If the app asks you to upgrade, your plan does not include it yet."
+    echo "tokensaver.ai works in Claude Code only, not in the regular Claude chat."
   elif [ "$STAP" = geen-claude ]; then
     geenclaude
   elif [ "$OUD" = 1 ]; then
@@ -212,5 +281,6 @@ else
   return 1
 fi
 tel /install.sh/klaar "$G"
+meld actie klaar ""
 }
 tokensaver_install
